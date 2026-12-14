@@ -3,7 +3,7 @@
   "engine": "1",
   "id": "ae-202",
   "code": "AE-202",
-  "version": "2027.2.0",
+  "version": "2027.3.0",
   "lang": "en",
   "title": {
     "en": "Deep Learning and Generative AI Fundamentals",
@@ -61,15 +61,21 @@
     },
     {
       "id": "LO6",
-      "text": "Measure how temperature, nucleus sampling and the instruction change the outputs of a small open-weight language model, given a locally run model and 20 fixed prompts sampled five times each",
+      "text": "Measure how temperature, nucleus sampling, the seed and a constrained-decoding mask change the outputs of a small open-weight language model, given a locally run model, its next-token scores and 20 fixed prompts sampled five times each",
       "level": "Applied",
-      "evidence": "a table of variation, length and rule violations per setting, with an explanation of one surprising result"
+      "evidence": "a table of variation, length and rule violations per setting, the share of valid and of right answers with and without a mask, and an explanation of one surprising result"
     },
     {
       "id": "LO7",
       "text": "Evaluate model families for three stated use cases on quality, size, latency, licence terms and cost, and recommend one per use case, given a supplied shortlist of open-weight and hosted models and results measured in the labs",
       "level": "Performance",
       "evidence": "a model-choice table with a two-line justification per use case, defended in the capstone"
+    },
+    {
+      "id": "LO8",
+      "text": "Choose the output head, the loss and the decision threshold for single-label, multi-label and numeric targets, and count the weights of a head, given frozen image features, a validation set and a stated recall floor",
+      "level": "Applied",
+      "evidence": "a comparison of a softmax and a sigmoid head on the same features, a corrected threshold on the right scale, and one threshold per label with its measured test recall"
     }
   ],
   "case_study": {
@@ -434,44 +440,46 @@
       "sessions": [
         {
           "title": "Tokens, including Arabic",
-          "summary": "How a tokeniser cuts text, why Arabic costs more tokens, and what that changes downstream",
+          "summary": "How a tokeniser cuts text, why Arabic costs more tokens, how normalisation folds spelling variants, and what the count changes downstream",
           "outcomes": [
             "Tokenise a sentence and read its pieces",
             "Compare token counts of Arabic and English text across tokenisers",
-            "Explain what the token count changes: the window, the time and the price"
+            "Normalise Arabic spelling variants and say what a rule merges",
+            "Price what the token count changes: the window, the time and the cost"
           ],
           "lo": [
-            "LO1"
+            "LO1",
+            "LO5"
           ],
           "lab": {
             "id": "3.1",
             "title": "Three tokenisers",
-            "summary": "Tokenise the same Arabic and English product sentences with three tokenisers and compare the token counts.",
+            "summary": "Tokenise the same Arabic and English product sentences with three tokenisers, compare the token counts, write an Arabic normaliser and price the difference.",
             "minutes": 25,
             "href": "D3_1_three_tokenisers.ipynb",
             "steps": [
               {
                 "text": "One sentence pair, three tokenisers",
-                "minutes": 5
+                "minutes": 4
               },
               {
                 "text": "Token counts for twelve pairs",
-                "minutes": 6
+                "minutes": 5
               },
               {
                 "text": "Tokens per word, Arabic against English",
-                "minutes": 5
-              },
-              {
-                "text": "Diacritics, Arabizi and digits",
-                "minutes": 5
-              },
-              {
-                "text": "What the count changes",
                 "minutes": 4
+              },
+              {
+                "text": "Variants, dialect and a normaliser",
+                "minutes": 7
+              },
+              {
+                "text": "What the count changes: the window and the price",
+                "minutes": 5
               }
             ],
-            "stretch": "Measure what tatweel and spelling variants do to the count"
+            "stretch": "Normalise the twelve Arabic descriptions and find the rule that saves the most tokens"
           }
         },
         {
@@ -602,12 +610,12 @@
       "deck": "slides/day4.html",
       "sessions": [
         {
-          "title": "Next-token prediction and sampling",
-          "summary": "A language model as a distribution over the next token, and what temperature and nucleus sampling do to it",
+          "title": "Sampling mechanics",
+          "summary": "Temperature, top-p and top-k at engineering depth, what makes a run repeatable, and how constrained decoding masks tokens",
           "outcomes": [
-            "Turn logits into probabilities at a given temperature",
-            "Apply nucleus sampling to a distribution by hand",
-            "Measure variation, length and rule violations across samples"
+            "Turn logits into probabilities at a given temperature and cut them with top-p or top-k",
+            "Explain what a seed, greedy decoding and batching do to repeatability",
+            "Apply a constrained-decoding mask and separate a valid answer from a right one"
           ],
           "lo": [
             "LO1",
@@ -615,8 +623,8 @@
           ],
           "lab": {
             "id": "4.1",
-            "title": "Four temperatures",
-            "summary": "Apply temperature and nucleus sampling to a real next-token distribution, then measure variation, length and rule violations of a small model across five samples at four temperatures.",
+            "title": "Sampling mechanics",
+            "summary": "Apply temperature, top-p and top-k to a real next-token distribution, test what a seed and a batch change, mask the scores to allowed answers, then measure rule violations of a small model across eight settings.",
             "minutes": 25,
             "href": "D4_1_four_temperatures.ipynb",
             "steps": [
@@ -625,23 +633,23 @@
                 "minutes": 5
               },
               {
-                "text": "Nucleus sampling by hand",
+                "text": "Top-p and top-k by hand",
                 "minutes": 4
               },
               {
-                "text": "Variation across five samples",
+                "text": "Seeds, greedy decoding and batches",
+                "minutes": 5
+              },
+              {
+                "text": "A constrained-decoding mask",
                 "minutes": 6
               },
               {
-                "text": "Length, rule violations and one surprise",
-                "minutes": 6
-              },
-              {
-                "text": "A live run of your own",
-                "minutes": 4
+                "text": "Variation, length and rule violations",
+                "minutes": 5
               }
             ],
-            "stretch": "Draw 1,000 next tokens from your own distribution and compare the frequencies"
+            "stretch": "Run the model yourself: five drafts at a temperature and seed of your choice, then the same five again"
           }
         },
         {
@@ -684,46 +692,46 @@
           }
         },
         {
-          "title": "Limits: fabrication, cut-off and context",
-          "summary": "Why a model answers when it cannot know, what a knowledge cut-off is, and what happens past the context window",
+          "title": "Output heads, losses and thresholds",
+          "summary": "Softmax or a sigmoid per label, the loss that goes with each, the weights a head costs, and thresholds set on the right scale from validation data",
           "outcomes": [
-            "Separate an abstention from a fabricated answer",
-            "Show what a runtime does with a prompt longer than its window",
-            "Write the limits of a generated output before a customer sees it"
+            "Match the output and the loss to single-label, multi-label and numeric targets",
+            "Count the weights of an averaged and a flattened head",
+            "Apply a threshold on the right scale and choose one per label from validation data"
           ],
           "lo": [
-            "LO1",
-            "LO6"
+            "LO2",
+            "LO8"
           ],
           "lab": {
             "id": "4.3",
-            "title": "Probe the limits",
-            "summary": "Probe the model with questions it cannot know, questions beyond its cut-off and inputs beyond its context window, in Arabic and English, and record the failures.",
+            "title": "Heads, losses and thresholds",
+            "summary": "Put a softmax head and a sigmoid head on the same frozen image features of two-motif pieces, count their weights, correct a threshold applied to logits, and choose one threshold per motif for a recall floor.",
             "minutes": 25,
-            "href": "D4_3_probe_limits.ipynb",
+            "href": "D4_3_heads_and_thresholds.ipynb",
             "steps": [
               {
-                "text": "Questions it cannot know",
-                "minutes": 7
-              },
-              {
-                "text": "Beyond the cut-off",
+                "text": "Count two heads before you train",
                 "minutes": 4
               },
               {
-                "text": "Beyond the context window",
+                "text": "Softmax or one sigmoid per motif",
                 "minutes": 7
               },
               {
-                "text": "Arabic against English",
-                "minutes": 4
+                "text": "Logits or probabilities at threshold time",
+                "minutes": 5
               },
               {
-                "text": "The limits note",
+                "text": "One threshold per motif from validation data",
+                "minutes": 6
+              },
+              {
+                "text": "Match the head to the task",
                 "minutes": 3
               }
             ],
-            "stretch": "Put the missing fact in the prompt and measure again"
+            "stretch": "Train the sigmoid head on batches sorted by motif and read the loss log"
           }
         },
         {
@@ -769,7 +777,7 @@
           }
         }
       ],
-      "subtitle": "How a language model writes one token at a time, what tuning adds, where it fails, and how to choose a model"
+      "subtitle": "How a language model chooses one token at a time, what tuning adds, which head and threshold a task needs, and how to choose a model"
     },
     {
       "id": "capstone",
@@ -875,6 +883,10 @@
           "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.BCEWithLogitsLoss.html"
         },
         {
+          "title": "PyTorch documentation: reproducibility",
+          "url": "https://docs.pytorch.org/docs/stable/notes/randomness.html"
+        },
+        {
           "title": "PyTorch documentation: the scaled dot-product attention function",
           "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html"
         },
@@ -959,6 +971,14 @@
         {
           "title": "Holtzman et al., The Curious Case of Neural Text Degeneration (2019)",
           "url": "https://arxiv.org/abs/1904.09751"
+        },
+        {
+          "title": "Fan, Lewis and Dauphin, Hierarchical Neural Story Generation (2018)",
+          "url": "https://arxiv.org/abs/1805.04833"
+        },
+        {
+          "title": "Willard and Louf, Efficient Guided Generation for Large Language Models (2023)",
+          "url": "https://arxiv.org/abs/2307.09702"
         },
         {
           "title": "Wang et al., Multilingual E5 Text Embeddings: A Technical Report (2024)",

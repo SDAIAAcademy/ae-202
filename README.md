@@ -34,7 +34,7 @@ Participants go from tensors to a working generative model and learn what each l
 | Day 1 | Tensors and training | Tensors, shapes and gradients; Writing the training loop; Learning rates, batches and regularisation; When training goes wrong | [`slides/day1.html`](slides/day1.html) |
 | Day 2 | Vision and transfer | Convolutions and what they detect; Pretrained backbones; Fine-tuning with little data; Evaluating a deep model | [`slides/day2.html`](slides/day2.html) |
 | Day 3 | Transformers and embeddings | Tokens, including Arabic; Attention step by step; Sentence embeddings; Multilingual search and its failures | [`slides/day3.html`](slides/day3.html) |
-| Day 4 | Generation and model choice | Next-token prediction and sampling; From base models to assistants; Limits: fabrication, cut-off and context; Choosing a model family | [`slides/day4.html`](slides/day4.html) |
+| Day 4 | Generation and model choice | Sampling mechanics; From base models to assistants; Output heads, losses and thresholds; Choosing a model family | [`slides/day4.html`](slides/day4.html) |
 | Capstone | Capstone: a small model for the cooperative, defended live |  | [`slides/capstone.html`](slides/capstone.html) |
 <!-- /academy:units -->
 
@@ -63,9 +63,9 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 | 3.2 | Day 3 · Session 2 | Attention by hand | [`D3_2_attention.ipynb`](labs/D3_2_attention.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D3_2_attention.ipynb) |
 | 3.3 | Day 3 · Session 3 | Catalogue search | [`D3_3_catalogue_search.ipynb`](labs/D3_3_catalogue_search.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D3_3_catalogue_search.ipynb) |
 | 3.4 | Day 3 · Session 4 | Failures by language | [`D3_4_failures_by_language.ipynb`](labs/D3_4_failures_by_language.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D3_4_failures_by_language.ipynb) |
-| 4.1 | Day 4 · Session 1 | Four temperatures | [`D4_1_four_temperatures.ipynb`](labs/D4_1_four_temperatures.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D4_1_four_temperatures.ipynb) |
+| 4.1 | Day 4 · Session 1 | Sampling mechanics | [`D4_1_four_temperatures.ipynb`](labs/D4_1_four_temperatures.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D4_1_four_temperatures.ipynb) |
 | 4.2 | Day 4 · Session 2 | Base against instruction-tuned | [`D4_2_base_and_instruct.ipynb`](labs/D4_2_base_and_instruct.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D4_2_base_and_instruct.ipynb) |
-| 4.3 | Day 4 · Session 3 | Probe the limits | [`D4_3_probe_limits.ipynb`](labs/D4_3_probe_limits.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D4_3_probe_limits.ipynb) |
+| 4.3 | Day 4 · Session 3 | Heads, losses and thresholds | [`D4_3_heads_and_thresholds.ipynb`](labs/D4_3_heads_and_thresholds.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D4_3_heads_and_thresholds.ipynb) |
 | 4.4 | Day 4 · Session 4 | The model-choice table | [`D4_4_model_choice.ipynb`](labs/D4_4_model_choice.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D4_4_model_choice.ipynb) |
 <!-- /academy:labs -->
 
@@ -85,7 +85,7 @@ Four teaching days of four sessions, then a capstone day. A session is about 25 
 
 **AI policy.** No AI assistance in the supervised checks and in the first attempt at the training-loop lab (1.2) and the attention lab (3.2). In the other labs an assistant may explain and hint, one step at a time. In the capstone any assistant may be used, and the participant defends the work live.
 
-**Responsible use.** Every model and dataset goes through a licence and provenance check that is recorded in the capstone README. Lab 4.3 probes the language model for fabricated answers and for different quality in Arabic and in English, and participants write the limits of a generated output before it may be shown to a customer. The national references are listed under Sources.
+**Responsible use.** Every model and dataset goes through a licence and provenance check that is recorded in the capstone README. Lab 3.4 measures the search separately for Arabic and English queries, and Lab 4.1 states what its checks of generated text cannot see, which participants write down before a generated output may be shown to a customer. The national references are listed under Sources.
 
 ## Prerequisites
 
@@ -115,6 +115,7 @@ Each line is a capability; the examples are interchangeable.
 - [PyTorch documentation: automatic differentiation with torch.autograd](https://docs.pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html)
 - [PyTorch documentation: torch.nn.CrossEntropyLoss](https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html)
 - [PyTorch documentation: torch.nn.BCEWithLogitsLoss](https://docs.pytorch.org/docs/stable/generated/torch.nn.BCEWithLogitsLoss.html)
+- [PyTorch documentation: reproducibility](https://docs.pytorch.org/docs/stable/notes/randomness.html)
 - [PyTorch documentation: the scaled dot-product attention function](https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html)
 - [torchvision: models and pretrained weights](https://docs.pytorch.org/vision/stable/models.html)
 - [Sentence Transformers documentation](https://sbert.net/)
@@ -140,6 +141,8 @@ Each line is a capability; the examples are interchangeable.
 - [Kingma and Ba, Adam: A Method for Stochastic Optimization (2014)](https://arxiv.org/abs/1412.6980)
 - [Yosinski et al., How transferable are features in deep neural networks? (2014)](https://arxiv.org/abs/1411.1792)
 - [Holtzman et al., The Curious Case of Neural Text Degeneration (2019)](https://arxiv.org/abs/1904.09751)
+- [Fan, Lewis and Dauphin, Hierarchical Neural Story Generation (2018)](https://arxiv.org/abs/1805.04833)
+- [Willard and Louf, Efficient Guided Generation for Large Language Models (2023)](https://arxiv.org/abs/2307.09702)
 - [Wang et al., Multilingual E5 Text Embeddings: A Technical Report (2024)](https://arxiv.org/abs/2402.05672)
 - [Karpathy, A Recipe for Training Neural Networks (2019)](https://karpathy.github.io/2019/04/25/recipe/)
 - [Ouyang et al., Training language models to follow instructions with human feedback (2022)](https://arxiv.org/abs/2203.02155)
