@@ -51,22 +51,22 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 
 | | Session | Lab | File |
 |---|---|---|---|
-| 1.1 | Day 1 · Session 1 | A gradient by hand and by autograd | [`D1_1_gradient_by_hand.ipynb`](labs/D1_1_gradient_by_hand.ipynb) |
-| 1.2 | Day 1 · Session 2 | The training loop | [`D1_2_training_loop.ipynb`](labs/D1_2_training_loop.ipynb) |
-| 1.3 | Day 1 · Session 3 | Three learning rates and dropout | [`D1_3_learning_rates_dropout.ipynb`](labs/D1_3_learning_rates_dropout.ipynb) |
-| 1.4 | Day 1 · Session 4 | Three faults in a training script | [`D1_4_three_faults.ipynb`](labs/D1_4_three_faults.ipynb) |
-| 2.1 | Day 2 · Session 1 | A small convolutional network | [`D2_1_small_cnn.ipynb`](labs/D2_1_small_cnn.ipynb) |
-| 2.2 | Day 2 · Session 2 | Frozen features | [`D2_2_frozen_features.ipynb`](labs/D2_2_frozen_features.ipynb) |
-| 2.3 | Day 2 · Session 3 | Fine-tune the last block | [`D2_3_fine_tune.ipynb`](labs/D2_3_fine_tune.ipynb) |
-| 2.4 | Day 2 · Session 4 | Errors and near-duplicates | [`D2_4_errors_duplicates.ipynb`](labs/D2_4_errors_duplicates.ipynb) |
-| 3.1 | Day 3 · Session 1 | Three tokenisers | [`D3_1_three_tokenisers.ipynb`](labs/D3_1_three_tokenisers.ipynb) |
-| 3.2 | Day 3 · Session 2 | Attention by hand | [`D3_2_attention.ipynb`](labs/D3_2_attention.ipynb) |
-| 3.3 | Day 3 · Session 3 | Catalogue search | [`D3_3_catalogue_search.ipynb`](labs/D3_3_catalogue_search.ipynb) |
-| 3.4 | Day 3 · Session 4 | Failures by language | [`D3_4_failures_by_language.ipynb`](labs/D3_4_failures_by_language.ipynb) |
-| 4.1 | Day 4 · Session 1 | Four temperatures | [`D4_1_four_temperatures.ipynb`](labs/D4_1_four_temperatures.ipynb) |
-| 4.2 | Day 4 · Session 2 | Base against instruction-tuned | [`D4_2_base_and_instruct.ipynb`](labs/D4_2_base_and_instruct.ipynb) |
-| 4.3 | Day 4 · Session 3 | Probe the limits | [`D4_3_probe_limits.ipynb`](labs/D4_3_probe_limits.ipynb) |
-| 4.4 | Day 4 · Session 4 | The model-choice table | [`D4_4_model_choice.ipynb`](labs/D4_4_model_choice.ipynb) |
+| 1.1 | Day 1 · Session 1 | A gradient by hand and by autograd | [`D1_1_gradient_by_hand.ipynb`](labs/D1_1_gradient_by_hand.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D1_1_gradient_by_hand.ipynb) |
+| 1.2 | Day 1 · Session 2 | The training loop | [`D1_2_training_loop.ipynb`](labs/D1_2_training_loop.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D1_2_training_loop.ipynb) |
+| 1.3 | Day 1 · Session 3 | Three learning rates and dropout | [`D1_3_learning_rates_dropout.ipynb`](labs/D1_3_learning_rates_dropout.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D1_3_learning_rates_dropout.ipynb) |
+| 1.4 | Day 1 · Session 4 | Three faults in a training script | [`D1_4_three_faults.ipynb`](labs/D1_4_three_faults.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D1_4_three_faults.ipynb) |
+| 2.1 | Day 2 · Session 1 | A small convolutional network | [`D2_1_small_cnn.ipynb`](labs/D2_1_small_cnn.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D2_1_small_cnn.ipynb) |
+| 2.2 | Day 2 · Session 2 | Frozen features | [`D2_2_frozen_features.ipynb`](labs/D2_2_frozen_features.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D2_2_frozen_features.ipynb) |
+| 2.3 | Day 2 · Session 3 | Fine-tune the last block | [`D2_3_fine_tune.ipynb`](labs/D2_3_fine_tune.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D2_3_fine_tune.ipynb) |
+| 2.4 | Day 2 · Session 4 | Errors and near-duplicates | [`D2_4_errors_duplicates.ipynb`](labs/D2_4_errors_duplicates.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D2_4_errors_duplicates.ipynb) |
+| 3.1 | Day 3 · Session 1 | Three tokenisers | [`D3_1_three_tokenisers.ipynb`](labs/D3_1_three_tokenisers.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D3_1_three_tokenisers.ipynb) |
+| 3.2 | Day 3 · Session 2 | Attention by hand | [`D3_2_attention.ipynb`](labs/D3_2_attention.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D3_2_attention.ipynb) |
+| 3.3 | Day 3 · Session 3 | Catalogue search | [`D3_3_catalogue_search.ipynb`](labs/D3_3_catalogue_search.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D3_3_catalogue_search.ipynb) |
+| 3.4 | Day 3 · Session 4 | Failures by language | [`D3_4_failures_by_language.ipynb`](labs/D3_4_failures_by_language.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D3_4_failures_by_language.ipynb) |
+| 4.1 | Day 4 · Session 1 | Four temperatures | [`D4_1_four_temperatures.ipynb`](labs/D4_1_four_temperatures.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D4_1_four_temperatures.ipynb) |
+| 4.2 | Day 4 · Session 2 | Base against instruction-tuned | [`D4_2_base_and_instruct.ipynb`](labs/D4_2_base_and_instruct.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D4_2_base_and_instruct.ipynb) |
+| 4.3 | Day 4 · Session 3 | Probe the limits | [`D4_3_probe_limits.ipynb`](labs/D4_3_probe_limits.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D4_3_probe_limits.ipynb) |
+| 4.4 | Day 4 · Session 4 | The model-choice table | [`D4_4_model_choice.ipynb`](labs/D4_4_model_choice.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D4_4_model_choice.ipynb) |
 <!-- /academy:labs -->
 
 ## Capstone
