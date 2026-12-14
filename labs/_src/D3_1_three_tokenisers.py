@@ -9,12 +9,12 @@
 # model's window, how long it takes and what it costs.
 #
 # **Tasks**
-# - [ ] One sentence pair, three tokenisers · 5 min
-# - [ ] Token counts for twelve pairs · 6 min
-# - [ ] Tokens per word, Arabic against English · 5 min
-# - [ ] Diacritics, Arabizi and digits · 5 min
-# - [ ] What the count changes · 4 min
-# - [ ] ✱ Stretch · Measure what tatweel and spelling variants do to the count
+# - [ ] One sentence pair, three tokenisers · 4 min
+# - [ ] Token counts for twelve pairs · 5 min
+# - [ ] Tokens per word, Arabic against English · 4 min
+# - [ ] Variants, dialect and a normaliser · 7 min
+# - [ ] What the count changes: the window and the price · 5 min
+# - [ ] ✱ Stretch · Normalise the twelve Arabic descriptions and find the rule that saves the most tokens
 #
 # AI policy for this lab: an assistant may explain and hint, one step at a time.
 # Only vocabulary files are fetched (a few megabytes each), never a model.
@@ -157,36 +157,75 @@ U.save_reference("d3_1_counts", {"totals": totals, "summary": summary})
 # several times more. A tokeniser is part of the model: you cannot swap it afterwards.
 
 # %% [markdown]
-# ## 4 · Diacritics, Arabizi and digits
+# ## 4 · Variants, dialect and a normaliser
 #
-# Customers do not write like the catalogue.
+# Customers do not write like the catalogue. The same rug, written six ways:
 
 # %%
 variants = {
     "catalogue Arabic": "سجادة مخططة حمراء",
     "with short vowels": "سَجَّادَة مُخَطَّطَة حَمْرَاء",
+    "ta marbuta as ha, tatweel": "سجـــاده مخططه حمراء",
+    "Gulf dialect": "زولية حمرا مقلمة",
     "Arabizi": "sajjada mukhattata 7amra",
     "English": "red striped rug",
-    "a size": "120 x 180 cm",
     "Arabic-Indic digits": "١٢٠ × ١٨٠ سم",
 }
 variant_counts = {}
-print(f"{'text':22s} " + " ".join(f"{n:>6s}" for n in tok))
+print(f"{'text':28s} " + " ".join(f"{n:>6s}" for n in tok))
 for label, text in variants.items():
     variant_counts[label] = {n: len(t.encode(text, add_special_tokens=False).ids) for n, t in tok.items()}
-    print(f"{label:22s} " + " ".join(f"{variant_counts[label][n]:6d}" for n in tok))
+    print(f"{label:28s} " + " ".join(f"{variant_counts[label][n]:6d}" for n in tok))
 print("\nQwen pieces of the vowelled text:", pieces(tok["qwen"], variants["with short vowels"]))
-print("Qwen pieces of the Arabizi text: ", pieces(tok["qwen"], variants["Arabizi"]))
 assert variant_counts["with short vowels"]["qwen"] > variant_counts["catalogue Arabic"]["qwen"]
-U.save_reference("d3_1_variants", variant_counts)
 
 # %% [markdown]
-# **Look at** the vowelled row: each short-vowel mark is a character of its own and breaks
-# the words into more pieces. The same three words cost two to three times as much, and a
-# model has seen far less text written that way.
+# Writers spell the same word in several ways. A **normaliser** folds those spellings into one
+# before the text reaches a search index or a model.
+#
+# ✏️ **Exercise** · Write `normalise(text)`: alef with hamza or madda (أ إ آ) becomes ا; ta
+# marbuta (ة) becomes ه; alef maqsura (ى) becomes ي; tatweel (ـ) and the short-vowel marks
+# (U+064B to U+0652) are removed; Arabic-Indic digits (٠ to ٩) become 0 to 9.
+
+# %%
+def normalise(text):
+    # BEGIN SOLUTION
+    fold = {"أ": "ا", "إ": "ا", "آ": "ا", "ة": "ه", "ى": "ي", "ـ": None}
+    fold.update({chr(c): None for c in range(0x64B, 0x653)})
+    fold.update({chr(0x660 + d): str(d) for d in range(10)})
+    return text.translate(str.maketrans(fold))
+    # END SOLUTION
+
+# %%
+_DIGITS = str.maketrans({chr(0x660 + d): str(d) for d in range(10)})
+_normalise = lambda text: U.normalise_ar(text).translate(_DIGITS)
+try:
+    normalise("سجادة")
+except NotImplementedError:
+    normalise = _normalise
+for text in list(variants.values()) + ["مَدْرَسَة إلى آخر ـ ٣"]:
+    assert normalise(text) == _normalise(text), f"differs from the reference on {text!r}"
+after = {label: normalise(text) for label, text in variants.items()}
+normalised_counts = {label: {n: len(t.encode(after[label], add_special_tokens=False).ids) for n, t in tok.items()}
+                     for label in variants}
+print(f"{'text':28s} {'qwen before':>12s} {'after':>6s}   normalised text")
+for label in variants:
+    print(f"{label:28s} {variant_counts[label]['qwen']:12d} {normalised_counts[label]['qwen']:6d}   {after[label]}")
+same = [label for label in variants if after[label] == after["catalogue Arabic"]]
+print("\nthe same string as the catalogue after normalising:", same)
+print("two words that the normaliser merges:", normalise("مدرسة"), "=", normalise("مدرسه"))
+assert len(same) == 3, "the vowelled and the ha-and-tatweel spellings should fold into the catalogue spelling"
+U.save_reference("d3_1_variants", {"before": variant_counts, "after": normalised_counts, "same_after": same})
 
 # %% [markdown]
-# ## 5 · What the count changes
+# **Look at** three things. The vowelled text cost Qwen 25 tokens and costs 9 once normalised.
+# Three spellings became one string, so a search will match them. The dialect and Arabizi rows
+# did not move: a normaliser folds spellings, it does not translate a dialect word or a Latin
+# transcription. And every rule loses something: "مدرسة" (a school) and "مدرسه" (he teaches it)
+# are now one word. Apply the **same** normaliser to the catalogue and to the query, and measure.
+
+# %% [markdown]
+# ## 5 · What the count changes: the window and the price
 #
 # Wasf, the description drafter of Day 4, runs with a context window of `U.N_CTX` tokens.
 #
@@ -209,18 +248,23 @@ except NotImplementedError:
 print(f"a window of {U.N_CTX} tokens holds about {fit['en']} English descriptions or {fit['ar']} Arabic ones")
 assert fit["en"] > 0 and fit["ar"] > 0
 U.save_reference("d3_1_fit", fit)
+PRICE_SAR_PER_MILLION = 2.0          # an exercise price list, not any provider's
+for lang in ("en", "ar"):
+    tokens = 2000 * totals[f"qwen_{lang}"] / len(table)
+    print(f"sending all 2,000 products in {lang}: about {tokens:,.0f} tokens, SAR {tokens * PRICE_SAR_PER_MILLION / 1e6:.3f}")
 
 # %% [markdown]
 # **Look at** the two numbers and think of three bills that are counted in tokens: the
 # window (how much the model can read at once), the time (a model produces one token per
-# step) and, for a hosted model, the price.
+# step) and, for a hosted model, the price. The same catalogue costs more in Arabic by the
+# ratio of task 3, whatever the price list says.
 
 # %% [markdown]
-# ## ✱ Stretch · Tatweel and spelling variants
+# ## ✱ Stretch · Normalise the twelve Arabic descriptions
 #
-# Count the tokens of `"سجادة"`, `"سجاده"` (ta marbuta written as ha), `"سجـــادة"` (with
-# tatweel) and of `U.normalise_ar` applied to each. Which variants would a search treat as
-# different words unless the text is normalised first?
+# Count the Qwen tokens of the twelve Arabic descriptions before and after `normalise`, then
+# switch off one rule at a time. Which rule saves the most tokens on catalogue text, and which
+# on text that customers write?
 
 # %% [markdown]
 # ## Check yourself
@@ -228,7 +272,7 @@ U.save_reference("d3_1_fit", fit)
 # 1. Why does GPT-2's tokeniser need about two tokens per Arabic letter?
 # 2. The multilingual tokenisers still need more tokens per Arabic word than per English
 #    word. Give one reason that has nothing to do with the tokeniser's quality.
-# 3. A customer writes with full short vowels. Name two consequences.
+# 3. A customer writes with full short vowels. Name two consequences, and one step that helps.
 #
 # <details><summary>Answers</summary>
 #
@@ -237,7 +281,8 @@ U.save_reference("d3_1_fit", fit)
 # 2. An Arabic word carries more: the article, prepositions and pronouns attach to it
 #    ("باللون" is "in the colour"), so one word is several units of meaning.
 # 3. The text costs more tokens, and it is cut into pieces the model has rarely seen, so
-#    quality can drop. Normalising (removing the marks) before the model is a common step.
+#    quality can drop. A normaliser that removes the marks, applied to the query and to the
+#    catalogue alike, helps; it cannot fix dialect words or Arabizi.
 # </details>
 #
 # ## Carry forward
