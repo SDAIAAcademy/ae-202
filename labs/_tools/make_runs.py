@@ -72,21 +72,8 @@ def d4_2():
     write("d4_2", rows)
 
 
-def d4_3():
-    rows = []
-    for q in T.UNANSWERABLE + T.CUTOFF:
-        res = U.generate(q["question"], temperature=0.0, max_new_tokens=70)
-        rows += record("d4_3", q["id"], q["group"], "instruct", None, res[:1], prompt=q["question"])
-    for q in T.POLICY_QUESTIONS:
-        for setting, prompt in T.context_prompts(q).items():
-            res = U.generate(prompt, temperature=0.0, max_new_tokens=50)
-            rows += record("d4_3", q["id"], setting, "instruct", None, res[:1], question=q["en"] if "arabic" not in setting else q["ar"])
-            print(" ", q["id"], setting, res[0]["prompt_tokens"], res[0]["truncated"], res[0]["text"][:70].replace("\n", " "), flush=True)
-    write("d4_3", rows)
-
-
 if __name__ == "__main__":
-    which = sys.argv[1:] or ["d4_1", "d4_2", "d4_3"]
+    which = sys.argv[1:] or ["d4_1", "d4_2"]
     for name in which:
         t = time.time()
         globals()[name]()

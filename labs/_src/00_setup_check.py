@@ -62,7 +62,7 @@ check(len(docs) == 4000 and len(queries) == 50 and v.shape == (1, 384),
       f"the catalogue of Day 3: {len(docs):,} descriptions, {len(queries)} queries, supplied vectors of {v.shape[1]} numbers")
 
 # %%
-rows = U.runs("d4_1") + U.runs("d4_2") + U.runs("d4_3")
+rows = U.runs("d4_1") + U.runs("d4_2")
 check(len(rows) > 800, f"the logged runs of Day 4: {len(rows)} generations of two small open-weight models")
 
 # %%

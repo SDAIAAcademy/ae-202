@@ -1,0 +1,123 @@
+{
+ "map": [
+  512,
+  2,
+  4
+ ],
+ "head_weights": {
+  "average": 4104,
+  "flatten": 32776
+ },
+ "pieces": {
+  "train": 1200,
+  "val": 400,
+  "test": 600,
+  "two_motif_share_train": 0.604
+ },
+ "heads": {
+  "softmax": {
+   "precision": 0.787,
+   "recall": 0.424,
+   "exact": 0.3,
+   "both_found": 0.0,
+   "train_loss": 0.572,
+   "most_motifs_over_half": 1
+  },
+  "sigmoid": {
+   "precision": 0.71,
+   "recall": 0.678,
+   "exact": 0.377,
+   "both_found": 0.326,
+   "train_loss": 0.125,
+   "most_motifs_over_half": 4
+  }
+ },
+ "threshold_scale": {
+  "changed": 136,
+  "decisions": 4800,
+  "right": {
+   "precision": 0.71,
+   "recall": 0.678,
+   "exact": 0.377,
+   "both_found": 0.326
+  },
+  "logit_cut": {
+   "precision": 0.771,
+   "recall": 0.628,
+   "exact": 0.403,
+   "both_found": 0.259
+  }
+ },
+ "per_motif": [
+  {
+   "motif": "stripe",
+   "threshold": 0.95,
+   "recall": 0.911,
+   "precision": 0.982,
+   "recall_at_0.5": 0.976,
+   "precision_at_0.5": 0.976
+  },
+  {
+   "motif": "chevron",
+   "threshold": 0.1,
+   "recall": 0.939,
+   "precision": 0.422,
+   "recall_at_0.5": 0.614,
+   "precision_at_0.5": 0.648
+  },
+  {
+   "motif": "diamond",
+   "threshold": 0.1,
+   "recall": 0.849,
+   "precision": 0.349,
+   "recall_at_0.5": 0.421,
+   "precision_at_0.5": 0.582
+  },
+  {
+   "motif": "check",
+   "threshold": 0.25,
+   "recall": 0.891,
+   "precision": 0.658,
+   "recall_at_0.5": 0.836,
+   "precision_at_0.5": 0.78
+  },
+  {
+   "motif": "triangle",
+   "threshold": 0.1,
+   "recall": 0.897,
+   "precision": 0.442,
+   "recall_at_0.5": 0.64,
+   "precision_at_0.5": 0.744
+  },
+  {
+   "motif": "dot",
+   "threshold": 0.2,
+   "recall": 0.813,
+   "precision": 0.431,
+   "recall_at_0.5": 0.607,
+   "precision_at_0.5": 0.596
+  },
+  {
+   "motif": "wave",
+   "threshold": 0.3,
+   "recall": 0.803,
+   "precision": 0.537,
+   "recall_at_0.5": 0.65,
+   "precision_at_0.5": 0.598
+  },
+  {
+   "motif": "star",
+   "threshold": 0.05,
+   "recall": 0.911,
+   "precision": 0.32,
+   "recall_at_0.5": 0.699,
+   "precision_at_0.5": 0.717
+  }
+ ],
+ "own_thresholds": {
+  "precision": 0.458,
+  "recall": 0.879,
+  "exact": 0.072,
+  "both_found": 0.706
+ }
+}

@@ -4,8 +4,9 @@ and one label against several labels per photograph.
     uv run python _tools/make_heads_and_order.py      (from labs/)
 
 Writes data/reference/heads_and_order.json. Every number on the slides `batches-by-class`,
-`batches-by-class-fix`, `head-average-or-flatten`, `several-labels` and `sigmoid-per-label`
-comes from that file.
+`batches-by-class-fix`, `head-average-or-flatten` and `several-labels` comes from that file,
+except the ResNet-18 row of `head-average-or-flatten`, which comes from Lab 4.3
+(data/reference/d4_3_heads.json, as do the measured numbers of `sigmoid-per-label`).
 """
 
 from __future__ import annotations

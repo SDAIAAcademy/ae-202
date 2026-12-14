@@ -511,6 +511,32 @@ def partial_backbone(m):
     return Partial(m)
 
 
+def pieces(split: str, n: int, seed: int = 0, two_share: float = 0.6):
+    """Lab 4.3: n two-panel pieces drawn from one split of the photographs. Each piece is two
+    photographs side by side (N x 3 x 48 x 96). With probability two_share the panels carry two
+    different motifs, otherwise the same motif twice. Returns (X, Y) with Y an N x 8 table of 0
+    and 1: one column per motif, 1 when the piece carries it."""
+    import torch
+    d = textiles()
+    idx, y = d[split], d["y"]
+    by_class = [idx[y[idx] == c] for c in range(len(CLASSES))]
+    rng = np.random.default_rng(seed)
+    left, right, Y = [], [], np.zeros((n, len(CLASSES)), dtype=np.float32)
+    for k in range(n):
+        if rng.random() < two_share:
+            a, b = rng.choice(len(CLASSES), 2, replace=False)
+        else:
+            a = b = rng.integers(len(CLASSES))
+        i, j = rng.choice(by_class[a]), rng.choice(by_class[b])
+        while j == i:
+            j = rng.choice(by_class[b])
+        left.append(i)
+        right.append(j)
+        Y[k, a] = Y[k, b] = 1.0
+    X = np.concatenate([d["X"][left], d["X"][right]], axis=2)        # N x 48 x 96 x 3
+    return torch.from_numpy(X).permute(0, 3, 1, 2).float() / 255.0, torch.from_numpy(Y)
+
+
 def thumbs(X):
     """Colour 24 x 24 thumbnails of images (N x 3 x 48 x 48), each scaled to mean 0 and length 1:
     a cheap fingerprint for finding the same photograph uploaded twice."""

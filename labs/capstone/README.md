@@ -53,7 +53,7 @@ the evidence, and the change made in the defence is yours alone.
 ## Responsible use
 
 Every model and dataset goes through the licence and provenance check of Lab 4.4, and the result is in your
-README. Text written by a model is shown as a draft with its limits note (Lab 4.3) and is read by a person
+README. Text written by a model is shown as a draft with its limits written down (what the checks of Lab 4.1 do not see) and is read by a person
 before a customer sees it. Report results for Arabic and for English apart. The cooperative and its data are
 invented; if you add data of your own, it holds nothing about a real person.
 
