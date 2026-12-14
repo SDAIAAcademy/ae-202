@@ -156,7 +156,7 @@ Lab 3.1 · 25 min
 
 Tokenise the same Arabic and English product sentences with three tokenisers and compare the token counts.
 
-[D3_1_three_tokenisers.ipynb](https://sdaiaacademy.github.io/ae-202/labs/D3_1_three_tokenisers.ipynb)
+[D3_1_three_tokenisers.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D3_1_three_tokenisers.ipynb)
 
 - [ ] One sentence pair, three tokenisers (5 min)
 - [ ] Token counts for twelve pairs (6 min)
@@ -272,7 +272,7 @@ Lab 3.2 · 25 min
 
 Implement scaled dot-product attention for a toy sequence and check it against the library function.
 
-[D3_2_attention.ipynb](https://sdaiaacademy.github.io/ae-202/labs/D3_2_attention.ipynb)
+[D3_2_attention.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D3_2_attention.ipynb)
 
 - [ ] Scores: queries against keys (6 min)
 - [ ] Weights: a softmax per row (4 min)
@@ -385,7 +385,7 @@ Lab 3.3 · 25 min
 
 Embed the product descriptions, build a brute-force search and measure recall at 5 on the 50 labelled queries.
 
-[D3_3_catalogue_search.ipynb](https://sdaiaacademy.github.io/ae-202/labs/D3_3_catalogue_search.ipynb)
+[D3_3_catalogue_search.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D3_3_catalogue_search.ipynb)
 
 - [ ] Embed and compare six sentences (5 min)
 - [ ] Brute-force search over the catalogue (7 min)
@@ -487,7 +487,7 @@ Lab 3.4 · 25 min
 
 Compare Arabic, English and mixed queries, find where the relevant descriptions rank and collect three failure cases with a likely cause.
 
-[D3_4_failures_by_language.ipynb](https://sdaiaacademy.github.io/ae-202/labs/D3_4_failures_by_language.ipynb)
+[D3_4_failures_by_language.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D3_4_failures_by_language.ipynb)
 
 - [ ] Recall at 5 by query language (5 min)
 - [ ] Same-language and cross-language hits (6 min)

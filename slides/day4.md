@@ -201,7 +201,7 @@ Lab 4.1 · 25 min
 
 Apply temperature and nucleus sampling to a real next-token distribution, then measure variation, length and rule violations of a small model across five samples at four temperatures.
 
-[D4_1_four_temperatures.ipynb](https://sdaiaacademy.github.io/ae-202/labs/D4_1_four_temperatures.ipynb)
+[D4_1_four_temperatures.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D4_1_four_temperatures.ipynb)
 
 - [ ] Temperature on a real distribution (5 min)
 - [ ] Nucleus sampling by hand (4 min)
@@ -344,7 +344,7 @@ Lab 4.2 · 25 min
 
 Compare a base model and an instruction-tuned model of the same size on ten tasks, then rescue the base model with a few-shot prompt.
 
-[D4_2_base_and_instruct.ipynb](https://sdaiaacademy.github.io/ae-202/labs/D4_2_base_and_instruct.ipynb)
+[D4_2_base_and_instruct.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D4_2_base_and_instruct.ipynb)
 
 - [ ] What each model receives (5 min)
 - [ ] Ten tasks, scored by code (8 min)
@@ -479,7 +479,7 @@ Lab 4.3 · 25 min
 
 Probe the model with questions it cannot know, questions beyond its cut-off and inputs beyond its context window, in Arabic and English, and record the failures.
 
-[D4_3_probe_limits.ipynb](https://sdaiaacademy.github.io/ae-202/labs/D4_3_probe_limits.ipynb)
+[D4_3_probe_limits.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D4_3_probe_limits.ipynb)
 
 - [ ] Questions it cannot know (7 min)
 - [ ] Beyond the cut-off (4 min)
@@ -612,7 +612,7 @@ Lab 4.4 · 25 min
 
 Fill a model-choice table for three cooperative use cases from supplied lab measurements of latency, size and quality and each model's licence, then choose the capstone task.
 
-[D4_4_model_choice.ipynb](https://sdaiaacademy.github.io/ae-202/labs/D4_4_model_choice.ipynb)
+[D4_4_model_choice.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D4_4_model_choice.ipynb)
 
 - [ ] Read the shortlist and the measurements (4 min)
 - [ ] Licence and data constraints first (5 min)
