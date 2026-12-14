@@ -1,4 +1,4 @@
-"""The data generator of the Al-Nawl Crafts Cooperative case study.
+"""The data generator of the case study: a fictional cooperative of weavers and basket makers.
 
 Everything is synthetic and drawn from fixed seeds: the same bytes on every run.
 
@@ -6,7 +6,7 @@ Everything is synthetic and drawn from fixed seeds: the same bytes on every run.
     uv run python prepare_data.py --text     # rewrite data/descriptions.jsonl and data/queries.jsonl
     uv run python prepare_data.py --second   # the second image set of the follow-up task
 
-The image pack is drawn the first time a lab asks for it (nawl.ensure_data). The text files
+The image pack is drawn the first time a lab asks for it (cooperative.ensure_data). The text files
 are small and are committed.
 """
 

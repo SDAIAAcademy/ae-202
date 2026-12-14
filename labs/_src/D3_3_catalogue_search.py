@@ -3,7 +3,7 @@
 #
 # Day 3 · Session 3 (Sentence embeddings) · 25 min.
 #
-# The online shop manager wants customers to find products by describing them. You build Khayt, the
+# The online shop manager wants customers to find products by describing them. You build the catalogue
 # search over the cooperative's 4,000 descriptions: one vector per description, cosine
 # similarity, a brute-force search, and recall at 5 on 50 queries that the shop's team labelled.
 # Then you compare it with the simpler alternative: matching keywords.
@@ -36,7 +36,7 @@ else:
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
-import nawl as U
+import cooperative as U
 
 docs = U.descriptions()
 queries = U.queries()

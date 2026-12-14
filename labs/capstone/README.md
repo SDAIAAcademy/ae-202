@@ -1,6 +1,6 @@
 # Capstone: a small model for the cooperative, defended live
 
-You build, measure and defend one small model for Al-Nawl Crafts Cooperative, alone. Eight minutes to
+You build, measure and defend one small model for a fictional cooperative of weavers and basket makers (the case organisation), alone. Eight minutes to
 present, four minutes of questions. In the questions the assessor names one hyperparameter; you say what the
 curve or the table will do, change it in front of the room, and explain what came out.
 
@@ -11,17 +11,17 @@ that your model must be compared with.
 
 | Task | You build | The simpler alternative | Measured on |
 |---|---|---|---|
-| Naqsh | A classifier of textile patterns from the 800 labelled photographs | The small convolutional network trained from scratch | The 1,000 test photographs, with the near-duplicates removed and the wrong labels reported |
-| Khayt | A search over the 4,000 Arabic and English descriptions | Keyword search | Recall at 5, for English, Arabic and mixed queries apart: the 50 labelled queries, and 20 queries that you write and label before you run them |
-| Wasf | One product line of at most 20 words from a product's attributes, by a small open-weight language model | A sentence template filled with the attributes | Rule violations, length and variation on 20 products with five samples each, and 20 drafts that you read and judge yourself |
+| Pattern classifier | A classifier of textile patterns from the 800 labelled photographs | The small convolutional network trained from scratch | The 1,000 test photographs, with the near-duplicates removed and the wrong labels reported |
+| Catalogue search | A search over the 4,000 Arabic and English descriptions | Keyword search | Recall at 5, for English, Arabic and mixed queries apart: the 50 labelled queries, and 20 queries that you write and label before you run them |
+| Description drafter | One product line of at most 20 words from a product's attributes, by a small open-weight language model | A sentence template filled with the attributes | Rule violations, length and variation on 20 products with five samples each, and 20 drafts that you read and judge yourself |
 
-Wasf needs a live model: Colab, or a free hosted endpoint for a small open-weight model. Naqsh and Khayt run
+The description drafter needs a live model: Colab, or a free hosted endpoint for a small open-weight model. The pattern classifier and the catalogue search run
 on a laptop processor.
 
 `starter.py` loads the data of a task and prints what the first hour needs:
 
 ```
-uv run python capstone/starter.py naqsh
+uv run python capstone/starter.py classifier
 ```
 
 ## What you submit

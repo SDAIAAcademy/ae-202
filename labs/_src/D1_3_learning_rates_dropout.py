@@ -34,7 +34,7 @@ sys.path.insert(0, os.getcwd())
 
 import math
 import torch
-import nawl as U
+import cooperative as U
 
 Xtr, ytr, Xva, yva, Xte, yte = U.swatches()
 print(f"mode {U.MODE}")

@@ -24,7 +24,7 @@ sys.path.insert(0, os.getcwd())
 
 import importlib
 import numpy as np
-import nawl as U
+import cooperative as U
 
 ok = 0
 

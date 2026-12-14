@@ -38,7 +38,7 @@ else:
 sys.path.insert(0, os.getcwd())
 
 import json
-import nawl as U
+import cooperative as U
 
 short = json.loads((U.DATA / "shortlist.json").read_text(encoding="utf-8"))
 meas = json.loads((U.DATA / "measurements.json").read_text(encoding="utf-8"))
@@ -119,7 +119,7 @@ def _screen(option, use_case):
     return reasons
 
 try:
-    screen(cases["naqsh"]["options"][0], "naqsh")
+    screen(cases["classifier"]["options"][0], "classifier")
 except NotImplementedError:
     screen = _screen
 
@@ -179,13 +179,13 @@ def _cost(option, requests, tokens):
 
 by_id = {o["id"]: o for case in cases.values() for o in case["options"]}
 try:
-    cost(by_id["wasf-hosted"], 1000, {"prompt": 100, "output": 20})
+    cost(by_id["drafter-hosted"], 1000, {"prompt": 100, "output": 20})
 except NotImplementedError:
     cost = _cost
-assert abs(cost(by_id["wasf-hosted"], 1000, {"prompt": 100, "output": 20}) - 0.36) < 1e-9, "1,000 requests of 100 and 20 tokens at 2 and 8 riyals per million cost 0.36 riyals"
-assert cost(by_id["wasf-small"], 1000, {"prompt": 100, "output": 20}) == 0
+assert abs(cost(by_id["drafter-hosted"], 1000, {"prompt": 100, "output": 20}) - 0.36) < 1e-9, "1,000 requests of 100 and 20 tokens at 2 and 8 riyals per million cost 0.36 riyals"
+assert cost(by_id["drafter-small"], 1000, {"prompt": 100, "output": 20}) == 0
 
-VOLUME = {"wasf": (2000, "one product line for each of the 2,000 products"), "khayt": (30000, "a month of 30,000 searches")}
+VOLUME = {"drafter": (2000, "one product line for each of the 2,000 products"), "search": (30000, "a month of 30,000 searches")}
 for name, (requests, what) in VOLUME.items():
     tokens = cases[name]["tokens_per_request"]
     hosted = next(o for o in cases[name]["options"] if models[o["model"]]["kind"] == "hosted")
@@ -205,13 +205,13 @@ for name, options in eligible.items():
 # %% [markdown]
 # **Look at** each block with one question: what decides?
 #
-# - **Naqsh.** Both pretrained options beat the small network by 30 points. Between them
+# - **The pattern classifier.** Both pretrained options beat the small network by 30 points. Between them
 #   the gap is 0.788 against 0.774: 14 photographs in 1,000, and 0.779 once the
 #   near-duplicates are out. Latency does not decide either: 35 ms is far inside 200 ms.
-# - **Khayt.** Pairing the results by product takes recall at 5 from 0.225 to 0.335 at the
+# - **The catalogue search.** Pairing the results by product takes recall at 5 from 0.225 to 0.335 at the
 #   same latency and with the same model. The best row still finds the product in one
 #   search of three, and half as often in Arabic as in English.
-# - **Wasf.** The template scores 1.000: it cannot break a rule, by construction. The
+# - **The description drafter.** The template scores 1.000: it cannot break a rule, by construction. The
 #   measure counts rule violations; it does not see that 2,000 product lines read alike. The
 #   small model with the strict instruction is at 0.950 and takes about 6.5 seconds a draft
 #   on a processor: 2,000 drafts are a night's batch of under four hours.
@@ -231,13 +231,13 @@ for name, options in eligible.items():
 def recommend():
     # BEGIN SOLUTION
     return {
-        "naqsh": {"choice": "naqsh-frozen",
+        "classifier": {"choice": "classifier-frozen",
                   "because": "Frozen features reach 0.774 on the 1,000 test photographs against 0.476 for the small network trained from scratch, in a 45 MB file and well inside the latency budget. Fine-tuning adds 14 photographs in 1,000, which this test cannot tell from none.",
                   "but": "The backbone was trained on ImageNet photographs: the licensing officer signs off before the shop uses it, and the small network is the fallback. The accuracy is reported without the near-duplicates."},
-        "khayt": {"choice": "khayt-embeddings-paired",
+        "search": {"choice": "search-embeddings-paired",
                   "because": "Recall at 5 of 0.335 against 0.175 for keyword search, with an MIT licence, on the shop's server and inside the latency budget.",
                   "but": "Two searches in three still miss, Arabic queries do worse than English ones, and the pairing was designed on the same 50 queries: it is confirmed on new queries before launch."},
-        "wasf": {"choice": "wasf-small-strict",
+        "drafter": {"choice": "drafter-small-strict",
                  "because": "With the strict instruction 95% of the drafts break no rule, against 56% without it, from a model of 1 GB with an Apache 2.0 licence that runs on the shop's server.",
                  "but": "The checks do not test whether a draft is true to the product, and Arabic was not measured: a member of the team reads every line, a note of these limits goes with it, and the template is the fallback."},
     }
@@ -271,10 +271,10 @@ U.save_reference("d4_4_table", {"table": table, "recommendation": rec})
 
 # %%
 capstone = {
-    "task": "naqsh",                       # "naqsh", "khayt" or "wasf"
+    "task": "classifier",                  # "classifier", "search" or "drafter"
     "simpler_alternative": "the small convolutional network trained from scratch",
     "measure": "test accuracy without near-duplicates, per class",
-    "first_hour": "uv run python capstone/starter.py naqsh",
+    "first_hour": "uv run python capstone/starter.py classifier",
 }
 assert capstone["task"] in cases, "one of the three use cases"
 assert all(len(str(v)) > 3 for v in capstone.values())
@@ -285,7 +285,7 @@ print("the brief and the rubric: capstone/README.md")
 # ## ✱ Stretch · Change one constraint
 #
 # Set `C["max_model_file_mb"] = 20000` and run the screen again. Which options change their
-# reason, and does any become eligible? Then set a latency budget of 5 ms for Naqsh. Which
+# reason, and does any become eligible? Then set a latency budget of 5 ms for the pattern classifier. Which
 # choice flips, and what would you tell the director?
 
 # %% [markdown]

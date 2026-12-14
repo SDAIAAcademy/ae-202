@@ -1,11 +1,11 @@
 """The first hour of the capstone: load the data of one task and print what you need to start.
 
-    uv run python capstone/starter.py naqsh      # image classifier
-    uv run python capstone/starter.py khayt      # bilingual search
-    uv run python capstone/starter.py wasf       # constrained text generation
-    uv run python capstone/starter.py naqsh --second   # the second dataset of the follow-up task
+    uv run python capstone/starter.py classifier # image classifier
+    uv run python capstone/starter.py search     # bilingual search
+    uv run python capstone/starter.py drafter    # constrained text generation
+    uv run python capstone/starter.py classifier --second   # the second dataset of the follow-up task
 
-Run it from labs/. Copy what you need into your own repository; `nawl.py`, `llm_tasks.py` and
+Run it from labs/. Copy what you need into your own repository; `cooperative.py`, `llm_tasks.py` and
 `prepare_data.py` may be copied with it (say so in your README).
 """
 import sys
@@ -14,12 +14,12 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import nawl as U  # noqa: E402
+import cooperative as U  # noqa: E402
 
-task = next((a for a in sys.argv[1:] if not a.startswith("-")), "naqsh")
+task = next((a for a in sys.argv[1:] if not a.startswith("-")), "classifier")
 second = "--second" in sys.argv
 
-if task == "naqsh":
+if task == "classifier":
     if second:
         import prepare_data
         f = U.CACHE / "textiles_second.npz"
@@ -38,7 +38,7 @@ if task == "naqsh":
     print("train on `small` (the 800 labelled photographs), choose on `val`, report on `test` once")
     print("the simpler alternative: U.small_cnn() trained from scratch with U.fit (Lab 2.1)")
     print("before you report: near-duplicates between `small` and `test`, and wrong labels (Lab 2.4)")
-elif task == "khayt":
+elif task == "search":
     docs, queries = U.descriptions(), U.queries()
     print(f"{len(docs):,} descriptions of {len({d['product'] for d in docs}):,} products; "
           f"{len(queries)} labelled queries: " + str({k: sum(q['lang'] == k for q in queries) for k in ('en', 'ar', 'mixed')}))
@@ -49,7 +49,7 @@ elif task == "khayt":
     print("write and label 20 queries of your own before you run them: the 50 were used to design the fixes of Lab 3.4")
     if second:
         print("the second dataset of the follow-up: 30 new queries, 10 per language group, written by a colleague")
-elif task == "wasf":
+elif task == "drafter":
     import llm_tasks as T
     products = [d for d in U.descriptions() if d["lang"] == "en"]
     chosen = products[20:40] if second else T.products()
@@ -59,4 +59,4 @@ elif task == "wasf":
     print("the simpler alternative: a sentence template filled with the attributes")
     print("a live model here:", U.llm_backend() or "none: open the work in Colab, or set LLM_API_KEY, LLM_BASE_URL and LLM_MODEL")
 else:
-    raise SystemExit("choose one of: naqsh, khayt, wasf")
+    raise SystemExit("choose one of: classifier, search, drafter")

@@ -35,7 +35,7 @@ else:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
-import nawl as U
+import cooperative as U
 
 NAMES = {"gpt2": "GPT-2 (byte-level BPE, English text, 2019)",
          "e5": "multilingual-e5 (SentencePiece, 100 languages)",
@@ -227,7 +227,7 @@ U.save_reference("d3_1_variants", {"before": variant_counts, "after": normalised
 # %% [markdown]
 # ## 5 · What the count changes: the window and the price
 #
-# Wasf, the description drafter of Day 4, runs with a context window of `U.N_CTX` tokens.
+# The description drafter of Day 4 runs with a context window of `U.N_CTX` tokens.
 #
 # ✏️ **Exercise** · Return how many whole descriptions of the given language fit in a window
 # of `window` tokens with the Qwen tokeniser: use the mean number of tokens per description
@@ -287,5 +287,5 @@ for lang in ("en", "ar"):
 #
 # ## Carry forward
 #
-# The Qwen tokeniser is the one Wasf uses on Day 4; the e5 tokeniser is the one behind the
+# The Qwen tokeniser is the one the description drafter uses on Day 4; the e5 tokeniser is the one behind the
 # search of Labs 3.3 and 3.4.

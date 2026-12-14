@@ -23,7 +23,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-import nawl as U
+import cooperative as U
 
 
 # 1 · Batches stored by class --------------------------------------------------------------------

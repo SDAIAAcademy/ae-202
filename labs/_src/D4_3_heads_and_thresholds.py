@@ -44,7 +44,7 @@ import numpy as np
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-import nawl as U
+import cooperative as U
 
 M = U.CLASSES
 Xtr, Ytr = U.pieces("train", U.pick(1200, 240), seed=1)

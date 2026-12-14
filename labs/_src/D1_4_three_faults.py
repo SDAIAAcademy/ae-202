@@ -3,7 +3,7 @@
 #
 # Day 1 · Session 4 (When training goes wrong) · 25 min.
 #
-# The master weaver's first script for Naqsh, `broken/train_swatches.py`, runs without an
+# The master weaver's first script for the pattern classifier, `broken/train_swatches.py`, runs without an
 # error and learns nothing. Three things are wrong in it: one in what the loss receives, one
 # in the learning rate, one in the order of the data. You find them with a checklist that
 # starts with the cheapest test there is, and you keep a log of each fault and its fix.
@@ -38,7 +38,7 @@ sys.path.insert(0, os.getcwd())
 import inspect
 import torch
 import torch.nn.functional as F
-import nawl as U
+import cooperative as U
 
 sys.path.insert(0, "broken")
 import train_swatches as B

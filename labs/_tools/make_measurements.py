@@ -16,7 +16,7 @@ import torch
 os.environ.setdefault("AE202_MODELS", "load")
 os.environ.setdefault("AE202_LLM", "runtime")
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import nawl as U  # noqa: E402
+import cooperative as U  # noqa: E402
 import llm_tasks as T  # noqa: E402
 
 ref = U.reference
@@ -57,49 +57,49 @@ m = {
     "measured_on": "a laptop processor, one request at a time, " + time.strftime("%Y-%m-%d"),
     "note": "quality figures are the reference results of the labs; latencies are medians of repeated single requests",
     "use_cases": {
-        "naqsh": {
+        "classifier": {
             "task": "name the pattern of a textile photograph on the shop's upload page",
             "quality_measure": "test accuracy, 1,000 photographs, trained on the 800 labelled ones",
             "options": [
-                {"id": "naqsh-scratch", "model": "small-cnn", "what": "small convolutional network trained from scratch",
+                {"id": "classifier-scratch", "model": "small-cnn", "what": "small convolutional network trained from scratch",
                  "quality": round(d2[0]["test_accuracy"], 3), "latency_ms": round(ms_cnn, 1)},
-                {"id": "naqsh-frozen", "model": "resnet18-imagenet", "what": "frozen ResNet-18 features and a linear layer",
+                {"id": "classifier-frozen", "model": "resnet18-imagenet", "what": "frozen ResNet-18 features and a linear layer",
                  "quality": round(d2[1]["test_accuracy"], 3), "latency_ms": round(ms_res, 1)},
-                {"id": "naqsh-finetuned", "model": "resnet18-imagenet", "what": "ResNet-18 with its last block fine-tuned",
+                {"id": "classifier-finetuned", "model": "resnet18-imagenet", "what": "ResNet-18 with its last block fine-tuned",
                  "quality": round(d2[2]["test_accuracy"], 3), "latency_ms": round(ms_res, 1),
                  "quality_without_near_duplicates": round(d24["accuracy_without"], 3)},
-                {"id": "naqsh-hosted", "model": "hosted-vision-language", "what": "a hosted vision-language model asked to name the pattern",
+                {"id": "classifier-hosted", "model": "hosted-vision-language", "what": "a hosted vision-language model asked to name the pattern",
                  "quality": None, "latency_ms": None},
             ],
         },
-        "khayt": {
+        "search": {
             "task": "find products in the bilingual catalogue from a customer's words",
             "quality_measure": "recall at 5 on the 50 labelled queries",
             "options": [
-                {"id": "khayt-keywords", "model": "no-model", "what": "keyword search", "quality": round(d33["keywords"]["all"], 3),
+                {"id": "search-keywords", "model": "no-model", "what": "keyword search", "quality": round(d33["keywords"]["all"], 3),
                  "latency_ms": round(ms_keyword, 1), "quality_by_language": langs(d33["keywords"])},
-                {"id": "khayt-embeddings", "model": "multilingual-e5-small", "what": "sentence embeddings, brute-force search",
+                {"id": "search-embeddings", "model": "multilingual-e5-small", "what": "sentence embeddings, brute-force search",
                  "quality": round(d34["plain"]["all"], 3), "latency_ms": round(ms_embed + ms_search, 1), "quality_by_language": langs(d34["plain"])},
-                {"id": "khayt-embeddings-paired", "model": "multilingual-e5-small", "what": "sentence embeddings, results paired by product",
+                {"id": "search-embeddings-paired", "model": "multilingual-e5-small", "what": "sentence embeddings, results paired by product",
                  "quality": round(d34["pair_by_product"]["all"], 3), "latency_ms": round(ms_embed + ms_search, 1),
                  "quality_by_language": langs(d34["pair_by_product"])},
-                {"id": "khayt-hosted", "model": "hosted-embedding", "what": "a hosted multilingual embedding service", "quality": None, "latency_ms": None},
+                {"id": "search-hosted", "model": "hosted-embedding", "what": "a hosted multilingual embedding service", "quality": None, "latency_ms": None},
             ],
             "tokens_per_request": {"prompt": query_tokens, "output": 0},
         },
-        "wasf": {
+        "drafter": {
             "task": "draft one product line of at most 20 words from a product's attributes",
             "quality_measure": "share of 100 drafts (20 products, 5 samples) that break none of the four rules",
             "options": [
-                {"id": "wasf-template", "model": "no-model", "what": "a sentence template filled with the attributes", "quality": 1.0,
+                {"id": "drafter-template", "model": "no-model", "what": "a sentence template filled with the attributes", "quality": 1.0,
                  "latency_ms": 0.1, "note": "every product line has the same shape"},
-                {"id": "wasf-small", "model": "qwen2.5-0.5b-instruct", "what": "small model, plain instruction, temperature 0.7",
+                {"id": "drafter-small", "model": "qwen2.5-0.5b-instruct", "what": "small model, plain instruction, temperature 0.7",
                  "quality": clean("T=0.7"), "latency_ms": round(1000 * s_llm)},
-                {"id": "wasf-small-strict", "model": "qwen2.5-0.5b-instruct", "what": "small model, strict instruction, temperature 0.7",
+                {"id": "drafter-small-strict", "model": "qwen2.5-0.5b-instruct", "what": "small model, strict instruction, temperature 0.7",
                  "quality": clean("T=0.7 strict"), "latency_ms": round(1000 * s_llm)},
-                {"id": "wasf-3b", "model": "qwen2.5-3b-instruct", "what": "a model six times larger of the same family", "quality": None, "latency_ms": None},
-                {"id": "wasf-7b", "model": "qwen2.5-7b-instruct", "what": "a model fifteen times larger of the same family", "quality": None, "latency_ms": None},
-                {"id": "wasf-hosted", "model": "hosted-language-model", "what": "a hosted large language model", "quality": None, "latency_ms": None},
+                {"id": "drafter-3b", "model": "qwen2.5-3b-instruct", "what": "a model six times larger of the same family", "quality": None, "latency_ms": None},
+                {"id": "drafter-7b", "model": "qwen2.5-7b-instruct", "what": "a model fifteen times larger of the same family", "quality": None, "latency_ms": None},
+                {"id": "drafter-hosted", "model": "hosted-language-model", "what": "a hosted large language model", "quality": None, "latency_ms": None},
             ],
             "tokens_per_second": round(tok_per_s, 1),
             "tokens_per_request": {"prompt": out[0]["prompt_tokens"], "output": round(sum(o["new_tokens"] for o in out) / 5)},

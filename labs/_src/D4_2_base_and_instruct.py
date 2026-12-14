@@ -3,7 +3,7 @@
 #
 # Day 4 · Session 2 (From base models to assistants) · 25 min.
 #
-# Wasf's model is published twice: as a base model, trained only to continue text, and as
+# The description drafter's model is published twice: as a base model, trained only to continue text, and as
 # an instruction-tuned model, trained further on conversations. The junior engineer downloaded
 # the wrong one last week and concluded that "the model is broken". You give both the same
 # ten small tasks, score them by code, and then make the base model do the work with a
@@ -38,7 +38,7 @@ else:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
-import nawl as U
+import cooperative as U
 import llm_tasks as T
 
 rows = U.runs("d4_2")

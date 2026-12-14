@@ -174,7 +174,7 @@ masked[allowed] = scores[allowed]</code></pre>
     <tr><td>Temperature 1.5, strict instruction</td><td class="num">21.8</td><td class="num">0.55</td><td class="num">0.88</td><td class="num">0.95</td></tr>
   </table>
   <div class="callout tip mt"><b>The instruction changes the scores;</b> sampling only chooses among them.</div>
-  <aside class="notes"><p>Lab 4.1, task 5: six of the eight settings; the lab also has temperature 1.0 (0.45) and temperature 1.5 with top_p 0.9 (0.87). Twenty products, five samples each, four rules checked by code: one sentence, at most 20 words, English only, no price. The evidence of the outcome is this table "with an explanation of one surprising result": ask each participant which row surprised them before you say which one surprised you. An instruction cannot repair a distribution that temperature has flattened (the last row). The drafts themselves: at temperature 1.5 a draft reads "Coasters adorned in the muted blue color are coupé them beyond narrvcournoise ..."; words shared by two drafts of one product fall from 1.00 at temperature 0 to 0.20 at 0.7 and 0.01 at 1.5. A wide tail is not creative; it is noise. And what the table cannot see: a draft at 0.7 says "35 inches" for a product 35 cm wide. The four checks count sentences, words, scripts and price words; none reads the draft against the product, and 20 English products say nothing about Arabic. This share is Wasf's quality column in Lab 4.4; checking generated text against its source is AE-203.</p></aside>
+  <aside class="notes"><p>Lab 4.1, task 5: six of the eight settings; the lab also has temperature 1.0 (0.45) and temperature 1.5 with top_p 0.9 (0.87). Twenty products, five samples each, four rules checked by code: one sentence, at most 20 words, English only, no price. The evidence of the outcome is this table "with an explanation of one surprising result": ask each participant which row surprised them before you say which one surprised you. An instruction cannot repair a distribution that temperature has flattened (the last row). The drafts themselves: at temperature 1.5 a draft reads "Coasters adorned in the muted blue color are coupé them beyond narrvcournoise ..."; words shared by two drafts of one product fall from 1.00 at temperature 0 to 0.20 at 0.7 and 0.01 at 1.5. A wide tail is not creative; it is noise. And what the table cannot see: a draft at 0.7 says "35 inches" for a product 35 cm wide. The four checks count sentences, words, scripts and price words; none reads the draft against the product, and 20 English products say nothing about Arabic. This share is the description drafter's quality column in Lab 4.4; checking generated text against its source is AE-203.</p></aside>
 </section>
 
 
@@ -361,12 +361,12 @@ Capital:</code></pre>
   <h2>The last layer and the loss decide what is asked</h2>
   <table class="t">
     <tr><th>Each example has</th><th>Last layer gives</th><th>Read with</th><th>Loss</th></tr>
-    <tr><td>One pattern of eight (Naqsh)</td><td class="num">8 scores</td><td>softmax</td><td>cross-entropy</td></tr>
+    <tr><td>One pattern of eight (the pattern classifier)</td><td class="num">8 scores</td><td>softmax</td><td>cross-entropy</td></tr>
     <tr class="hl"><td>Any number of motifs</td><td class="num">8 scores</td><td>a sigmoid per motif</td><td>binary cross-entropy</td></tr>
     <tr><td>A width in centimetres</td><td class="num">1 number</td><td>nothing</td><td>squared or absolute error</td></tr>
-    <tr><td>The next token (Wasf)</td><td class="num">151,936 scores</td><td>softmax</td><td>cross-entropy</td></tr>
+    <tr><td>The next token (the description drafter)</td><td class="num">151,936 scores</td><td>softmax</td><td>cross-entropy</td></tr>
   </table>
-  <aside class="notes"><p>One table for the whole week: the same nn.Linear can end any of these networks; what changes is how its numbers are read and which loss trains them. Wasf's head is a linear layer from 896 numbers to the vocabulary, and its training is cross-entropy on the next token: session 1 sampled from that very softmax. Ask the room for a fifth row (the price band of a product, three ordered classes) and let them argue softmax against one number. Sources: PyTorch documentation, torch.nn.CrossEntropyLoss and torch.nn.BCEWithLogitsLoss.</p></aside>
+  <aside class="notes"><p>One table for the whole week: the same nn.Linear can end any of these networks; what changes is how its numbers are read and which loss trains them. The description drafter's head is a linear layer from 896 numbers to the vocabulary, and its training is cross-entropy on the next token: session 1 sampled from that very softmax. Ask the room for a fifth row (the price band of a product, three ordered classes) and let them argue softmax against one number. Sources: PyTorch documentation, torch.nn.CrossEntropyLoss and torch.nn.BCEWithLogitsLoss.</p></aside>
 </section>
 
 <section class="slide" id="head-average-or-flatten" data-lo="LO8">
@@ -378,7 +378,7 @@ Capital:</code></pre>
     <tr class="hl"><td>ResNet-18 on a two-panel piece, 512 × 2 × 4</td><td class="num">4,104</td><td class="num">32,776</td></tr>
   </table>
   <div class="callout tip mt"><b>Count it.</b> Flatten: channels × height × width inputs; average: channels. Flattened, the head takes one image size: a 64 × 64 panel (512 × 2 × 2) fails.</div>
-  <aside class="notes"><p>Lab 4.3, task 1 for the second row. The first row is a parallel network: two pooled convolution blocks (16, then 32 kernels of 3 by 3) on the grey 24 by 24 swatches of Day 1, counted by labs/_tools/make_heads_and_order.py; the convolutions hold 4,800 weights, so the flattened head is two thirds of the network. Ask the room to count 512 × 8 × 8 + 8 before showing the table. The decision: average when the question is "does the motif occur anywhere?", when labels are few and when sizes vary; flatten only when position itself carries the answer. Lab 2.1's stretch asks the same count for Naqsh's network.</p></aside>
+  <aside class="notes"><p>Lab 4.3, task 1 for the second row. The first row is a parallel network: two pooled convolution blocks (16, then 32 kernels of 3 by 3) on the grey 24 by 24 swatches of Day 1, counted by labs/_tools/make_heads_and_order.py; the convolutions hold 4,800 weights, so the flattened head is two thirds of the network. Ask the room to count 512 × 8 × 8 + 8 before showing the table. The decision: average when the question is "does the motif occur anywhere?", when labels are few and when sizes vary; flatten only when position itself carries the answer. Lab 2.1's stretch asks the same count for the pattern classifier's network.</p></aside>
 </section>
 
 <section class="slide" id="several-labels" data-lo="LO8">
@@ -497,11 +497,11 @@ tags = torch.sigmoid(head(f)) &gt; 0.5</code></pre>
   <h2>The family follows from what goes in and what must come out</h2>
   <table class="t small">
     <tr><th>Family</th><th>Reads</th><th>Produces</th><th>This week</th></tr>
-    <tr><td>Convolutional network</td><td>An image</td><td>A class or a feature vector</td><td>Naqsh: ResNet-18, 11.7 million weights</td></tr>
-    <tr><td>Encoder</td><td>A text</td><td>One vector, or a label</td><td>Khayt: multilingual-e5-small, 118 million</td></tr>
-    <tr><td>Decoder</td><td>A text</td><td>The next token, again and again</td><td>Wasf: Qwen2.5-0.5B, 494 million</td></tr>
+    <tr><td>Convolutional network</td><td>An image</td><td>A class or a feature vector</td><td>Pattern classifier: ResNet-18, 11.7 million weights</td></tr>
+    <tr><td>Encoder</td><td>A text</td><td>One vector, or a label</td><td>Catalogue search: multilingual-e5-small, 118 million</td></tr>
+    <tr><td>Decoder</td><td>A text</td><td>The next token, again and again</td><td>Description drafter: Qwen2.5-0.5B, 494 million</td></tr>
     <tr><td>Diffusion model</td><td>Noise and a text</td><td>An image</td><td>Not used</td></tr>
-    <tr><td>Vision-language model</td><td>Images and text</td><td>Text</td><td>Shortlisted for Naqsh, not measured</td></tr>
+    <tr><td>Vision-language model</td><td>Images and text</td><td>Text</td><td>Shortlisted for the pattern classifier, not measured</td></tr>
   </table>
   <div class="callout tip mt"><b>Start from the task:</b> only drafting needs generation.</div>
   <aside class="notes"><p>The first screen of any model choice. Yesterday's slide on encoder, decoder and encoder-decoder was the text half of this table. The weight counts are from the model cards. Ask: which of the cooperative's three use cases could a large decoder do alone? All three, in principle, which is why the next slides are about what that would cost.</p></aside>
@@ -511,7 +511,7 @@ tags = torch.sigmoid(head(f)) &gt; 0.5</code></pre>
   <h2>One makes images by removing noise; one reads images as tokens</h2>
   <div class="cols cols-2">
     <div class="card c-cyan"><h4>Diffusion model</h4><p class="small mb0">From noise, a network predicts the noise and removes some, tens of times, guided by text. Illustrations, never a real product.</p></div>
-    <div class="card c-purple"><h4>Vision-language model</h4><p class="small mb0">An image encoder gives a vector per patch, read beside the text tokens. For Naqsh: not measured, and photographs would leave the server.</p></div>
+    <div class="card c-purple"><h4>Vision-language model</h4><p class="small mb0">An image encoder gives a vector per patch, read beside the text tokens. For the pattern classifier: not measured, and photographs would leave the server.</p></div>
   </div>
   <aside class="notes"><p>Diffusion: trained on images with added noise, the network predicts the noise (a regression loss); generation starts from noise and removes it step by step, each step guided by the text. Vision-language: the image encoder is trained on pictures with their captions, matching pairs pulled together as for Day 3's sentence embeddings; its patch vectors are projected to the decoder's width. The responsible-use point: a generated picture of a hand-made rug shows a rug nobody wove. The honest position on the vision-language shortlist is "not measured": it may well beat 0.774, a test for later with the data protection officer's sign-off. Building and evaluating such systems, speech included, is AE-408. Sources: Ho, Jain and Abbeel, Denoising Diffusion Probabilistic Models (2020); Radford et al., Learning Transferable Visual Models From Natural Language Supervision (2021).</p></aside>
 </section>
@@ -572,9 +572,9 @@ tags = torch.sigmoid(head(f)) &gt; 0.5</code></pre>
   <h2>In each use case something other than the top score decides</h2>
   <table class="t small">
     <tr><th>Use case</th><th>Eligible options and their quality</th><th>What decides</th></tr>
-    <tr><td><b>Naqsh</b> · test accuracy</td><td>From scratch 0.476 · frozen features 0.774 · fine-tuned 0.788</td><td>14 of 1,000 photographs separate the top two</td></tr>
-    <tr><td><b>Khayt</b> · recall at 5</td><td>Keywords 0.175 · embeddings 0.225 · paired by product 0.335</td><td>The best misses two searches in three</td></tr>
-    <tr><td><b>Wasf</b> · drafts breaking no rule</td><td>Template 1.00 · small model 0.56 · strict instruction 0.95</td><td>Template lines all read alike</td></tr>
+    <tr><td><b>Pattern classifier</b> · test accuracy</td><td>From scratch 0.476 · frozen features 0.774 · fine-tuned 0.788</td><td>14 of 1,000 photographs separate the top two</td></tr>
+    <tr><td><b>Catalogue search</b> · recall at 5</td><td>Keywords 0.175 · embeddings 0.225 · paired by product 0.335</td><td>The best misses two searches in three</td></tr>
+    <tr><td><b>Description drafter</b> · drafts breaking no rule</td><td>Template 1.00 · small model 0.56 · strict instruction 0.95</td><td>Template lines all read alike</td></tr>
   </table>
   <div class="callout tip mt"><b>Keep the row without a model:</b> the simpler alternative.</div>
   <aside class="notes"><p>Lab 4.4, task 3, with the week's reference results. The reference recommendation is frozen features, paired embeddings and the small model with the strict instruction, each with a "but"; other choices pass when they are eligible and argued with numbers. Evidence of the outcome: the model-choice table with a two-line justification per use case, defended tomorrow.</p></aside>
@@ -584,7 +584,7 @@ tags = torch.sigmoid(head(f)) &gt; 0.5</code></pre>
   <div class="kicker">Checkpoint</div>
   <h2>What is the first reply?</h2>
   <div class="quiz" data-type="single" data-lo="LO7">
-    <p class="lead">A colleague proposes Qwen2.5-3B-Instruct for Wasf: "six times the weights, same family, better lines". What do you say first?</p>
+    <p class="lead">A colleague proposes Qwen2.5-3B-Instruct for the description drafter: "six times the weights, same family, better lines". What do you say first?</p>
     <div class="opts">
       <div class="opt" data-why="Quality first makes it the favourite; a model the shop may not use cannot be chosen however well it writes">"Let us measure its drafts first, then decide"</div>
       <div class="opt" data-ok>"Licence first: this size has a research licence, unlike its siblings, so a shop may not use it"</div>
@@ -604,9 +604,9 @@ tags = torch.sigmoid(head(f)) &gt; 0.5</code></pre>
   <div class="kicker">Tomorrow</div>
   <h2>One small model for one use case, built alone and defended live</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Naqsh</h4><p class="small mb0">A pattern classifier, against the small network from scratch.</p></div>
-    <div class="card c-cyan"><h4>Khayt</h4><p class="small mb0">A bilingual search, against keyword search.</p></div>
-    <div class="card c-coral"><h4>Wasf</h4><p class="small mb0">Product lines under rules, against a sentence template.</p></div>
+    <div class="card c-teal"><h4>Pattern classifier</h4><p class="small mb0">Eight patterns from photographs, against the small network from scratch.</p></div>
+    <div class="card c-cyan"><h4>Catalogue search</h4><p class="small mb0">A bilingual search, against keyword search.</p></div>
+    <div class="card c-coral"><h4>Description drafter</h4><p class="small mb0">Product lines under rules, against a sentence template.</p></div>
   </div>
   <ul class="bullets mt">
     <li>A <b>public repository</b> with a README: curves, test results, the simpler alternative, latency, licences</li>

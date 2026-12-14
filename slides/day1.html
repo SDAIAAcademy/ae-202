@@ -8,11 +8,11 @@
   <div class="kicker">The case study</div>
   <h2>One cooperative, three small models</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Naqsh · the pattern classifier</h4><p class="small mb0">Names the pattern in a photograph: eight classes. Days 1 and 2.</p></div>
-    <div class="card c-cyan"><h4>Khayt · the catalogue search</h4><p class="small mb0">Searches 4,000 Arabic and English descriptions. Day 3.</p></div>
-    <div class="card c-coral"><h4>Wasf · the description drafter</h4><p class="small mb0">A small language model that writes one product line. Day 4.</p></div>
+    <div class="card c-teal"><h4>The pattern classifier</h4><p class="small mb0">Names the pattern in a photograph: eight classes. Days 1 and 2.</p></div>
+    <div class="card c-cyan"><h4>The catalogue search</h4><p class="small mb0">Searches 4,000 Arabic and English descriptions. Day 3.</p></div>
+    <div class="card c-coral"><h4>The description drafter</h4><p class="small mb0">A small language model that writes one product line. Day 4.</p></div>
   </div>
-  <div class="callout note mt"><b>The cooperative is fictional.</b> All data is synthetic, from fixed seeds. You are its junior machine learning engineer.</div>
+  <div class="callout note mt"><b>A fictional cooperative of weavers and basket makers.</b> All data is synthetic, from fixed seeds. You are its junior machine learning engineer.</div>
   <aside class="notes"><p>Introduce the roles once: the cooperative's director decides; the master weaver owns the pattern labels and wrote the first training script; the online shop manager owns search; the licensing and data protection officer checks licences and data protection. The three models are also the three use cases of the last lab and the three capstone options.</p></aside>
 </section>
 
@@ -48,7 +48,7 @@ X.dtype    # torch.float32
 X.device   # cpu
 W1.requires_grad   # True</code></pre>
   </div>
-  <div class="callout tip mt"><b>At Al-Nawl.</b> Four grey swatches of 24 by 24 pixels: shape <code>(4, 576)</code>.</div>
+  <div class="callout tip mt"><b>At the cooperative.</b> Four grey swatches of 24 by 24 pixels: shape <code>(4, 576)</code>.</div>
   <aside class="notes"><p>Everyone has used NumPy arrays (the pre-work). The new parts are the device and the recorded history. Do not go into graphics processors: every lab of this course runs on a laptop processor.</p></aside>
 </section>
 
@@ -326,7 +326,7 @@ with torch.no_grad():
     <li>Validation loss stops when the rest is <b>particular to the training examples</b></li>
     <li>The gap grows with a larger network, less data, more epochs</li>
   </ul>
-  <div class="callout tip mt"><b>At Al-Nawl.</b> With 400 swatches and 256 hidden units: training loss 0.52, validation loss 0.95 after 60 epochs. A gap of 0.43 (Lab 1.3).</div>
+  <div class="callout tip mt"><b>At the cooperative.</b> With 400 swatches and 256 hidden units: training loss 0.52, validation loss 0.95 after 60 epochs. A gap of 0.43 (Lab 1.3).</div>
   <aside class="notes"><p>AE-201 taught overfitting with classical models; the picture is the same, the knob "more epochs" is new. The 400-swatch run is the plain run of task 3.</p></aside>
 </section>
 

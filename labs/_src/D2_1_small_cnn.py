@@ -5,7 +5,7 @@
 #
 # The catalogue photographs are not laid straight: every cloth is turned and shifted. You see
 # what that does to yesterday's network, compute one convolution by hand, build a small
-# convolutional network for Naqsh, continue its training from a supplied checkpoint and look
+# convolutional network for the pattern classifier, continue its training from a supplied checkpoint and look
 # at what its first layer learnt.
 #
 # **Tasks**
@@ -37,7 +37,7 @@ sys.path.insert(0, os.getcwd())
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-import nawl as U
+import cooperative as U
 
 Xtr, ytr = U.images("train", U.pick(None, 1500))
 Xva, yva = U.images("val", U.pick(None, 500))

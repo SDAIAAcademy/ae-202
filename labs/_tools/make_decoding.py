@@ -18,7 +18,7 @@ sys.path.insert(0, str(LABS))
 
 import torch  # noqa: E402
 
-import nawl as U  # noqa: E402
+import cooperative as U  # noqa: E402
 import llm_tasks as T  # noqa: E402
 
 SOURCE = "run in process with the Transformers library on a laptop processor, " + time.strftime("%Y-%m-%d")

@@ -39,7 +39,7 @@ import time
 import numpy as np
 import torch
 import torch.nn as nn
-import nawl as U
+import cooperative as U
 
 Xsm, ysm = U.images("small", U.pick(None, 240))
 Xva, yva = U.images("val", U.pick(500, 200))

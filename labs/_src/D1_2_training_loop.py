@@ -3,7 +3,7 @@
 #
 # Day 1 · Session 2 (Writing the training loop) · 25 min.
 #
-# You write the loop that trains Naqsh on 3,000 grey swatches: batches, a loss, an optimiser
+# You write the loop that trains the pattern classifier on 3,000 grey swatches: batches, a loss, an optimiser
 # and a validation pass. The starter has no training code. Your curves are then compared with
 # the reference curves within a stated tolerance: that comparison is the evidence for this
 # outcome.
@@ -38,7 +38,7 @@ sys.path.insert(0, os.getcwd())
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-import nawl as U
+import cooperative as U
 
 Xtr, ytr, Xva, yva, Xte, yte = U.swatches()
 EPOCHS = U.pick(12, 6)
@@ -220,5 +220,5 @@ fig = U.plot_curves({"yours": history, "reference": {key: v[:EPOCHS] for key, v 
 #
 # ## Carry forward
 #
-# Your loop is in `nawl` as `U.fit` and `U.evaluate` from here on. Your curves are in
+# Your loop is in `cooperative` as `U.fit` and `U.evaluate` from here on. Your curves are in
 # `runs/d1_2_curves.json`.

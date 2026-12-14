@@ -1,6 +1,6 @@
 """The fixed prompts, tasks and checks of the Day 4 labs (import llm_tasks as T).
 
-Wasf is the cooperative's description drafter: a small open-weight language model that turns
+The description drafter is the cooperative's model for product lines: a small open-weight language model that turns
 the attributes of a product into one line for the shop page. The prompts are fixed so that
 your live runs can be compared with the supplied logged runs.
 """
@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import re
 
-import nawl as U
+import cooperative as U
 
 # --------------------------------------------------------------------------- Lab 4.1: sampling
 

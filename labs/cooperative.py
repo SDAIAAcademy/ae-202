@@ -1,6 +1,6 @@
-"""Helpers shared by the labs of AE-202 (import nawl as U).
+"""Helpers shared by the labs of AE-202 (import cooperative as U).
 
-The case study is the Al-Nawl Crafts Cooperative: textile-pattern images, a bilingual
+The case study is a fictional cooperative of weavers and basket makers (the case organisation): textile-pattern images, a bilingual
 catalogue of product descriptions and a small open-weight language model. Everything here is
 plain PyTorch and NumPy that you could write yourself after Day 1.
 """

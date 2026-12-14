@@ -38,7 +38,7 @@ sys.path.insert(0, os.getcwd())
 import math
 import torch
 import torch.nn.functional as F
-import nawl as U
+import cooperative as U
 
 tokens = ["red", "striped", "wool", "rug", "."]
 torch.manual_seed(7)

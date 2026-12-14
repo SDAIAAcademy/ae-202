@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import nawl as U  # noqa: E402
+import cooperative as U  # noqa: E402
 
 docs = [d["text"] for d in U.descriptions()]
 qs = [q["text"] for q in U.queries()]

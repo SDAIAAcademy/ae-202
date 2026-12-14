@@ -3,7 +3,7 @@
 #
 # Day 3 · Session 4 (Multilingual search and its failures) · 25 min.
 #
-# Khayt's recall at 5 is low. A number does not say why. You split it by the language of
+# The catalogue search's recall at 5 is low. A number does not say why. You split it by the language of
 # the query, look at which language the results come back in, try two fixes and measure
 # both, and write up three failure cases with a likely cause each: the evidence this
 # outcome asks for.
@@ -35,7 +35,7 @@ else:
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
-import nawl as U
+import cooperative as U
 
 docs = U.descriptions()
 queries = U.queries()

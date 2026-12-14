@@ -3,7 +3,7 @@
 #
 # Day 4 · Session 1 (Sampling mechanics) · 25 min.
 #
-# The online shop manager wants Wasf to draft one line for each of the shop's 2,000 products, and
+# The online shop manager wants the description drafter to write one line for each of the shop's 2,000 products, and
 # the search team wants the small model to name the pattern a customer asks for. Before anyone
 # picks a setting, you take the draw apart: temperature, top-p and top-k on one real next-token
 # distribution of the small model; what a seed and a batch do to repeatability; a mask that
@@ -44,7 +44,7 @@ import json
 import re
 from collections import Counter
 import numpy as np
-import nawl as U
+import cooperative as U
 import llm_tasks as T
 
 rows = U.runs("d4_1")
@@ -429,4 +429,4 @@ if all(runs):
 # ## Carry forward
 #
 # Your table is in `runs/d4_1_table.json`. Lab 4.4 reads the share of clean drafts from it
-# when Wasf is compared with a template and with larger models.
+# when the description drafter is compared with a template and with larger models.

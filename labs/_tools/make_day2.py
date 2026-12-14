@@ -16,7 +16,7 @@ from pathlib import Path
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import nawl as U  # noqa: E402
+import cooperative as U  # noqa: E402
 
 Xtr, ytr = U.images("train")
 Xva, yva = U.images("val")

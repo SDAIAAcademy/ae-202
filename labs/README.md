@@ -1,6 +1,6 @@
 # Deep Learning and Generative AI Fundamentals: labs
 
-Hands-on notebooks for the SDAIA Academy course **AE-202 Deep Learning and Generative AI Fundamentals (أساسيات التعلّم العميق والذكاء الاصطناعي التوليدي)**. Every lab works on **Al-Nawl Crafts Cooperative**, a fictional cooperative of weavers and basket makers with one online shop, and on its three small models: **Naqsh (نقش)**, which names the pattern of a textile from a photograph; **Khayt (خيط)**, the search over the bilingual catalogue; and **Wasf (وصف)**, a small open-weight language model that drafts one product line. Each lab starts from supplied files, so none depends on an earlier one.
+Hands-on notebooks for the SDAIA Academy course **AE-202 Deep Learning and Generative AI Fundamentals (أساسيات التعلّم العميق والذكاء الاصطناعي التوليدي)**. Every lab works on **a fictional cooperative of weavers and basket makers with one online shop** (the case organisation, «جمعية تعاونية للنسّاجين وصانعي السلال»), and on its three small models: **the pattern classifier**, which names the pattern of a textile from a photograph; **the catalogue search**, which finds products in the bilingual catalogue; and **the description drafter**, a small open-weight language model that drafts one product line. Each lab starts from supplied files, so none depends on an earlier one.
 
 Everything runs on a **laptop processor**, or in a Google Colab runtime. No key is needed and no language model is downloaded to a laptop: Day 3 reads supplied vectors of the embedding model and Day 4 reads supplied logged runs of the two language models. The one model file a laptop fetches is the pretrained image model of Day 2, about 45 MB.
 
@@ -60,7 +60,7 @@ The notebooks are generated from the percent-format sources in `_src/` by `_tool
 
 What your own runs write goes to `runs/`, and the drawn images to `cache/`; neither is committed. Delete both before running the course's `academy check`, which reports them as files under `labs/`.
 
-## The case study: Al-Nawl Crafts Cooperative
+## The case study: the cooperative
 
 Synthetic and deterministic (fixed seeds); no real organisation and no personal data.
 
@@ -77,7 +77,7 @@ Synthetic and deterministic (fixed seeds); no real organisation and no personal 
 | Reference results | `data/reference/` | what each solution printed in a full run; the slides quote these numbers |
 | A broken script | `broken/train_swatches.py` | the training script of Lab 1.4, with three seeded faults |
 
-`nawl.py` (imported as `U`) holds the helpers: data loading, the small networks, `fit`, `evaluate`, the plots, the pretrained backbone, `embed`, the keyword search, `generate` and `try_live`. `llm_tasks.py` (imported as `T`) holds the tasks of Day 4: the product-line request and its four rules, and the ten small tasks of Lab 4.2.
+`cooperative.py` (imported as `U`) holds the helpers: data loading, the small networks, `fit`, `evaluate`, the plots, the pretrained backbone, `embed`, the keyword search, `generate` and `try_live`. `llm_tasks.py` (imported as `T`) holds the tasks of Day 4: the product-line request and its four rules, and the ten small tasks of Lab 4.2.
 
 Planted problems, for the trainer:
 
@@ -92,7 +92,7 @@ Planted problems, for the trainer:
 | What | Where | When |
 |---|---|---|
 | Pre-work: a two-hour array-programming refresher, checked by the entry quiz | `00_prework_arrays.ipynb` | before Day 1 |
-| Capstone: the brief, the rubric, the README template and a starter | `capstone/` (`uv run python capstone/starter.py naqsh`, `khayt` or `wasf`) | the capstone day |
-| Follow-up: the capstone model re-run on a second dataset | `followup/` (`uv run python capstone/starter.py naqsh --second`) | within two weeks |
+| Capstone: the brief, the rubric, the README template and a starter | `capstone/` (`uv run python capstone/starter.py classifier`, `search` or `drafter`) | the capstone day |
+| Follow-up: the capstone model re-run on a second dataset | `followup/` (`uv run python capstone/starter.py classifier --second`) | within two weeks |
 
 **Windows and long folder paths.** If an import fails with "The filename or extension is too long", keep the virtual environment in a short folder: set `UV_PROJECT_ENVIRONMENT` to a short path (for example a folder at the root of your drive) before `uv sync`.

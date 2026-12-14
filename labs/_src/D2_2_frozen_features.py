@@ -40,7 +40,7 @@ import time
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-import nawl as U
+import cooperative as U
 
 N = U.pick(None, 240)
 Xsm, ysm = U.images("small", N)       # the 800 labelled photographs (quick mode: 240)

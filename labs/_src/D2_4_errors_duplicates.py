@@ -3,7 +3,7 @@
 #
 # Day 2 · Session 4 (Evaluating a deep model) · 25 min.
 #
-# The cooperative's director asks one question before Naqsh goes on the shop's upload page: "how
+# The cooperative's director asks one question before the pattern classifier goes on the shop's upload page: "how
 # good is it, really?" You take the fine-tuned model's predictions on the 1,000 test
 # photographs and look past the single number: which classes it confuses, what its most
 # confident errors are, and whether the test set is as independent as it should be.
@@ -36,7 +36,7 @@ sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import torch
-import nawl as U
+import cooperative as U
 
 Xte, yte = U.images("test")
 Xsm, ysm = U.images("small")

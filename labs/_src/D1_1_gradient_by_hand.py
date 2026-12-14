@@ -3,7 +3,7 @@
 #
 # Day 1 · Session 1 (Tensors, shapes and gradients) · 25 min.
 #
-# Naqsh, the cooperative's pattern classifier, starts as a two-layer network on grey swatches.
+# The cooperative's pattern classifier starts as a two-layer network on grey swatches.
 # Before any library trains it, you compute its gradients yourself with the chain rule in
 # NumPy, then let automatic differentiation do the same and compare the numbers.
 #
@@ -36,7 +36,7 @@ sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import torch
-import nawl as U
+import cooperative as U
 
 Xtr, ytr, *_ = U.swatches()
 X = Xtr[:4].numpy().astype(np.float64)      # four swatches, 576 grey values each

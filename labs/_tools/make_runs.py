@@ -13,7 +13,7 @@ from pathlib import Path
 
 os.environ.setdefault("AE202_LLM", "runtime")
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import nawl as U  # noqa: E402
+import cooperative as U  # noqa: E402
 import llm_tasks as T  # noqa: E402
 
 OUT = U.DATA / "runs"

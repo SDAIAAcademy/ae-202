@@ -79,8 +79,8 @@
     }
   ],
   "case_study": {
-    "name": "Al-Nawl Crafts Cooperative",
-    "summary": "A fictional cooperative of weavers and basket makers that sells through one online shop. Participants build three small models for it: Naqsh, which names the pattern of a textile from a photograph; Khayt, the search over the bilingual catalogue; and Wasf, a small open-weight language model that drafts one product line. All data is synthetic and drawn from fixed seeds: 8,000 textile-pattern images in eight classes with planted near-duplicates and wrong labels, 4,000 Arabic and English product descriptions with 50 labelled queries, and logged runs of two small open-weight language models."
+    "name": "A cooperative of weavers and basket makers",
+    "summary": "A fictional cooperative of weavers and basket makers that sells through one online shop (the case organisation). Participants build three small models for it: the pattern classifier, which names the pattern of a textile from a photograph; the catalogue search, which finds products in the bilingual catalogue; and the description drafter, a small open-weight language model that drafts one product line. All data is synthetic and drawn from fixed seeds: 8,000 textile-pattern images in eight classes with planted near-duplicates and wrong labels, 4,000 Arabic and English product descriptions with 50 labelled queries, and logged runs of two small open-weight language models."
   },
   "format": "intensive",
   "format_note": "Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task",
