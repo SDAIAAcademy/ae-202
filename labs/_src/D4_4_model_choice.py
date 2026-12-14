@@ -239,7 +239,7 @@ def recommend():
                   "but": "Two searches in three still miss, Arabic queries do worse than English ones, and the pairing was designed on the same 50 queries: it is confirmed on new queries before launch."},
         "wasf": {"choice": "wasf-small-strict",
                  "because": "With the strict instruction 95% of the drafts break no rule, against 56% without it, from a model of 1 GB with an Apache 2.0 licence that runs on the shop's server.",
-                 "but": "The checks do not test whether a draft is true to the product, and Arabic was not measured: a member of the team reads every line, the limits note of Lab 4.3 goes with it, and the template is the fallback."},
+                 "but": "The checks do not test whether a draft is true to the product, and Arabic was not measured: a member of the team reads every line, a note of these limits goes with it, and the template is the fallback."},
     }
     # END SOLUTION
 
