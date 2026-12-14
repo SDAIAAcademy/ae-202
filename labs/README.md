@@ -49,9 +49,9 @@ A live language model is optional everywhere in the labs: a cell that needs one 
 | 3 | Attention by hand (first attempt without AI assistance) | [`D3_2_attention.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D3_2_attention.ipynb) | processor |
 | 3 | Catalogue search and recall at 5 | [`D3_3_catalogue_search.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D3_3_catalogue_search.ipynb) | supplied vectors |
 | 3 | Failures by language | [`D3_4_failures_by_language.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D3_4_failures_by_language.ipynb) | supplied vectors |
-| 4 | Four temperatures | [`D4_1_four_temperatures.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D4_1_four_temperatures.ipynb) | supplied logged runs |
+| 4 | Sampling mechanics: temperature, top-p, seeds and a constrained-decoding mask | [`D4_1_four_temperatures.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D4_1_four_temperatures.ipynb) | supplied logged runs |
 | 4 | Base against instruction-tuned | [`D4_2_base_and_instruct.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D4_2_base_and_instruct.ipynb) | supplied logged runs |
-| 4 | Probe the limits | [`D4_3_probe_limits.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D4_3_probe_limits.ipynb) | supplied logged runs |
+| 4 | Heads, losses and thresholds | [`D4_3_heads_and_thresholds.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D4_3_heads_and_thresholds.ipynb) | processor; the ResNet-18 of Lab 2.2 |
 | 4 | The model-choice table | [`D4_4_model_choice.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D4_4_model_choice.ipynb) | supplied measurements |
 
 Exercises are marked **✏️ Exercise** and raise `NotImplementedError` until you fill them in. Each one is followed by a check with a safety net, so the cells below it still run when an exercise is not done. Complete reference versions are in `solutions/`. Cells marked **✱ Stretch** are optional.
@@ -77,14 +77,14 @@ Synthetic and deterministic (fixed seeds); no real organisation and no personal 
 | Reference results | `data/reference/` | what each solution printed in a full run; the slides quote these numbers |
 | A broken script | `broken/train_swatches.py` | the training script of Lab 1.4, with three seeded faults |
 
-`nawl.py` (imported as `U`) holds the helpers: data loading, the small networks, `fit`, `evaluate`, the plots, the pretrained backbone, `embed`, the keyword search, `generate` and `try_live`. `llm_tasks.py` (imported as `T`) holds the tasks of Day 4: the product-line request and its four rules, the ten small tasks, the probing questions and the shop policy in both languages.
+`nawl.py` (imported as `U`) holds the helpers: data loading, the small networks, `fit`, `evaluate`, the plots, the pretrained backbone, `embed`, the keyword search, `generate` and `try_live`. `llm_tasks.py` (imported as `T`) holds the tasks of Day 4: the product-line request and its four rules, and the ten small tasks of Lab 4.2.
 
 Planted problems, for the trainer:
 
 - Lab 1.4: the loss receives probabilities where it expects scores; the learning rate is far too high; the data is never shuffled and is sorted by class.
 - Lab 2.4: 40 test photographs are near-duplicates of training photographs, and 12 test labels are wrong; the key is `cache/planted_key.json`, written with the images.
 - Labs 3.3 and 3.4: the search never returns a description in the other language than the query's; the queries hold dialect words, Arabizi and synonyms that the catalogue does not use (`solutions/queries_key.json`).
-- Lab 4.3: the cooperative does not exist, so every fact a model states about it is invented; two prompts are longer than the runtime's window of 2,048 tokens.
+- Lab 4.3: a colleague's tagging function compares raw scores (logits) with a probability threshold of 0.5.
 - Lab 4.4: one model of the shortlist has a research licence, unlike the smaller and the larger model of its family; one is too large for the shop's server; the pretrained image model was trained on photographs collected for non-commercial research.
 
 ## Pre-work, capstone and follow-up
