@@ -819,7 +819,7 @@
     "kind": "notebooks",
     "base": "labs/"
   },
-  "terms": ["validation set", "gradient", "chain rule", "softmax", "tensor", "logit", "cross-entropy", "automatic differentiation|autograd", "optimiser|optimizer", "gradient descent", "learning rate", "mini-batch", "epoch", "overfitting|overfit|overfits", "regularisation|regularise|regulariser", "dropout", "weight decay", "early stopping", "representative batch"],
+  "terms": ["validation set", "gradient", "chain rule", "softmax", "tensor", "logit", "cross-entropy", "automatic differentiation|autograd", "optimiser|optimizer", "gradient descent", "learning rate", "mini-batch", "epoch", "overfitting|overfit|overfits", "regularisation|regularise|regulariser", "dropout", "weight decay", "early stopping", "representative batch", "fully connected", "convolution", "kernel|filter", "feature map", "pooling|max pooling", "backbone", "transfer learning|transfer", "head", "frozen|freeze|freezing|freezes", "provenance", "fine-tuning|fine-tune|fine-tuned", "augmentation|augment|augmented", "confusion matrix", "near-duplicate"],
   "tools": [
     {
       "slot": "Tensor library with automatic differentiation",

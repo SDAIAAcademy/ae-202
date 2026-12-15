@@ -527,7 +527,7 @@
         "The learning rate is too high and each jump is a divergence; lower it to 0.001 as proposed",
         "Each run of batches holds one pattern; shuffle the photographs every epoch, keeping each label with its photograph",
         "Photographs and labels are paired wrongly, so the network learns noise; rebuild the labels from the folder names",
-        "The network is too small for eight patterns; add a convolution block, since 0.13 means it learnt nothing"
+        "The network is too small for eight patterns; add a layer, since 0.13 means it learnt nothing"
       ],
       "correct": [
         1

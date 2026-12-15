@@ -38,25 +38,25 @@
   <div class="kicker">Yesterday's network on today's data</div>
   <h2>One weight per pixel position cannot learn a pattern that moves</h2>
   <div class="cols cols-2">
-    <div class="stat center"><div class="big">0.15</div><div class="lbl">validation accuracy of a two-layer network with 885,896 weights on the photographs (Lab 2.1). Chance is 0.125; on straight swatches it reached 0.79</div></div>
+    <div class="stat center frag"><div class="big">0.15</div><div class="lbl">validation accuracy of a two-layer network with 885,896 weights on the photographs. Chance is 0.125; on straight swatches it reached 0.79</div></div>
     <ul class="bullets">
-      <li>A fully connected layer learns "bright at row 3, column 7"</li>
-      <li>Shift a stripe by three pixels and every one of those weights is wrong</li>
-      <li>It would need to see each pattern at <b>every</b> position and angle</li>
+      <li class="frag">A <dfn>fully connected</dfn> layer, yesterday's kind, has one weight per pixel and unit: it learns "bright at row 3, column 7"</li>
+      <li class="frag" data-frag="w">Shift a stripe by three pixels and every one of those weights is wrong</li>
+      <li class="frag" data-frag="w">It would need to see each pattern at <b>every</b> position and angle</li>
     </ul>
   </div>
-  <aside class="notes"><p>The number comes from the first cell of Lab 2.1: five epochs, Adam, the flattened colour photographs. More epochs raise the training accuracy, not the validation accuracy: it memorises positions.</p></aside>
+  <aside class="notes"><p>Before press 1, ask what yesterday's network will reach on these photographs. Press 1: 0.15, from the first cell of Lab 2.1: five epochs, Adam, the flattened colour photographs. Press 2: the name of yesterday's layer, and what its weights learn. Press 3: why a shift breaks it. More epochs raise the training accuracy, not the validation accuracy: it memorises positions.</p></aside>
 </section>
 
 <section class="slide" id="convolution-idea" data-lo="LO4">
-  <div class="kicker">Convolution</div>
-  <h2>A convolution slides one small detector over the whole image</h2>
+  <div class="kicker">One detector, every position</div>
+  <h2>A <dfn>convolution</dfn> slides one small detector over the whole image</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>A <b>kernel</b> is a small grid of weights: 3 by 3, 5 by 5</li>
-      <li>At each position: multiply kernel and pixels under it, add up</li>
-      <li>The result is a <b>feature map</b>: where in the image the kernel's pattern occurs</li>
-      <li>The same weights at every position: <b>a stripe is a stripe wherever it lies</b></li>
+      <li>The detector is a <dfn data-term="kernel|filter">kernel</dfn> (or filter): a small grid of weights, 3 by 3 or 5 by 5</li>
+      <li class="frag" data-frag="m">At each position: multiply kernel and pixels under it, add up</li>
+      <li class="frag" data-frag="m">The result is a <dfn>feature map</dfn>: where in the image the kernel's pattern occurs</li>
+      <li class="frag">The same weights at every position: <b>a stripe is a stripe wherever it lies</b></li>
     </ul>
     <pre class="code"><code class="language-python">edge = torch.tensor([[-1., 0., 1.],
                      [-1., 0., 1.],
@@ -64,7 +64,7 @@
 out[i, j] = (img[i:i+3, j:j+3] * edge).sum()
 # 48 x 48 in, 46 x 46 out</code></pre>
   </div>
-  <aside class="notes"><p>The kernel on the slide responds where brightness rises from left to right: a vertical edge. Task 1 of the lab computes exactly this with two loops and checks it against the library (largest difference 2.4e-7, the 32-bit rounding of yesterday).</p></aside>
+  <aside class="notes"><p>The kernel on the slide responds where brightness rises from left to right: a vertical edge. Ask what the code computes before you press. Press 1: one position, then the map. Press 2: why a moved stripe is still found. Task 1 of the lab computes exactly this with two loops and checks it against the library (largest difference 2.4e-7, the 32-bit rounding of yesterday).</p></aside>
 </section>
 
 <section class="slide" id="weights-shared" data-lo="LO4">
@@ -72,46 +72,46 @@ out[i, j] = (img[i:i+3, j:j+3] * edge).sum()
   <h2>Sharing weights across positions cuts the first layer 700 times</h2>
   <div class="bars">
     <div class="row"><span>Fully connected, 6,912 inputs to 128 units</span><div class="bar c-coral" style="--w:100%"></div><span class="val">884,864</span></div>
-    <div class="row"><span>Convolution, 16 kernels of 5 by 5 by 3</span><div class="bar c-teal" style="--w:1%"></div><span class="val">1,216</span></div>
+    <div class="row frag"><span>Convolution, 16 kernels of 5 by 5 by 3</span><div class="bar c-teal" style="--w:1%"></div><span class="val">1,216</span></div>
   </div>
   <ul class="bullets mt">
-    <li>Whole network of Lab 2.1: three convolution blocks and a head, <b>25,096 weights</b></li>
-    <li>Fewer weights to fit, and each one sees every position of every image</li>
+    <li class="frag" data-frag="b">Whole network of Lab 2.1: three convolution layers and a last linear layer, <b>25,096 weights</b></li>
+    <li class="frag" data-frag="b">Fewer weights to fit, and each one sees every position of every image</li>
   </ul>
-  <aside class="notes"><p>Counts from Lab 2.1, task 2. 16 kernels times 5 times 5 times 3 colours is 1,200, plus 16 biases. The fully connected count is 6,912 times 128 plus 128.</p></aside>
+  <aside class="notes"><p>Before press 1, ask the room to count the convolution's weights. Press 1: the count. Press 2: the whole network, and why fewer weights help. Counts from Lab 2.1, task 2. 16 kernels times 5 times 5 times 3 colours is 1,200, plus 16 biases. The fully connected count is 6,912 times 128 plus 128.</p></aside>
 </section>
 
 <section class="slide" id="pooling-and-depth" data-lo="LO4">
   <div class="kicker">The rest of the network</div>
-  <h2>Pooling shrinks the map; depth widens what a unit sees</h2>
+  <h2><dfn data-term="pooling|max pooling">Pooling</dfn> shrinks the map; depth widens what a unit sees</h2>
   <div class="flow">
     <div class="step c-teal"><b>Conv 5×5, 16</b>edges and bars, 48 × 48</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>Pool, conv 3×3, 32</b>corners and crossings, 24 × 24</div>
-    <div class="arrow">→</div>
-    <div class="step c-purple"><b>Pool, conv 3×3, 64</b>motifs, 12 × 12</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>Average, linear</b>64 numbers, then 8 scores</div>
+    <div class="arrow frag" data-frag="p1">→</div>
+    <div class="step c-cyan frag" data-frag="p1"><b>Pool, conv 3×3, 32</b>corners and crossings, 24 × 24</div>
+    <div class="arrow frag" data-frag="p2">→</div>
+    <div class="step c-purple frag" data-frag="p2"><b>Pool, conv 3×3, 64</b>motifs, 12 × 12</div>
+    <div class="arrow frag" data-frag="p3">→</div>
+    <div class="step c-coral frag" data-frag="p3"><b>Average, linear</b>64 numbers, then 8 scores</div>
   </div>
   <ul class="bullets mt">
-    <li><b>Max pooling</b> keeps the largest value of each 2 by 2 block: half the size, less sensitive to a small shift</li>
-    <li>After two poolings, one unit of the third layer looks at a 20-pixel patch of the photograph</li>
-    <li>The final <b>average over all positions</b> asks "does this motif occur?", not "where?"</li>
+    <li class="frag" data-frag="p1">Max pooling keeps the largest value of each 2 by 2 square: half the size, less sensitive to a small shift</li>
+    <li class="frag" data-frag="p2">After two poolings, one unit of the third layer sees a 20-pixel patch</li>
+    <li class="frag" data-frag="p3">The final <b>average over all positions</b> asks "does this motif occur?", not "where?"</li>
   </ul>
-  <aside class="notes"><p>Do not derive receptive fields; the number 20 is for intuition (a 3 by 3 kernel on a map pooled twice covers 12 pixels, plus what the earlier kernels add). Batch normalisation sits after each convolution in the lab's network: it rescales each feature map with statistics of the batch during training and with stored statistics in evaluation mode, which is one more reason for model.eval(). Averaging against flattening the last map, and what each costs in head weights, is Day 4, session 3; the lab's stretch counts it for this network.</p></aside>
+  <aside class="notes"><p>Each press adds one stage of the network and the line that explains it. Press 1: the first pooling. Press 2: the third layer. Press 3: the average and the last linear layer. Do not derive receptive fields; the number 20 is for intuition (a 3 by 3 kernel on a map pooled twice covers 12 pixels, plus what the earlier kernels add). Batch normalisation sits after each convolution in the lab's network: it rescales each feature map with statistics of the batch during training and with stored statistics in evaluation mode, which is one more reason for model.eval(). Averaging against flattening the last map, and what each costs in head weights, is Day 4, session 3; the lab's stretch counts it for this network.</p></aside>
 </section>
 
 
 <section class="slide" id="cnn-result" data-lo="LO4">
-  <div class="kicker">What the lab measured</div>
+  <div class="kicker">Convolution, measured</div>
   <h2>35 times fewer weights, and it learns the photographs</h2>
   <table class="t">
     <tr><th>Network, 6,000 training photographs</th><th class="num">Weights</th><th class="num">Validation accuracy</th></tr>
     <tr><td>Two layers, fully connected, 5 epochs</td><td class="num">885,896</td><td class="num">0.15</td></tr>
-    <tr><td>Convolutional, supplied checkpoint (8 epochs)</td><td class="num">25,096</td><td class="num">0.71</td></tr>
-    <tr class="hl"><td>Convolutional, 2 more epochs in the lab</td><td class="num">25,096</td><td class="num">0.86</td></tr>
+    <tr class="frag"><td>Convolutional, saved weights (8 epochs)</td><td class="num">25,096</td><td class="num">0.71</td></tr>
+    <tr class="hl frag"><td>Convolutional, 2 more epochs in the lab</td><td class="num">25,096</td><td class="num">0.86</td></tr>
   </table>
-  <aside class="notes"><p>All three rows are from the reference run of Lab 2.1. Starting from a checkpoint is how every lab today begins: say it in one line. The checkpoint took about two minutes on a laptop processor; the lab continues at a lower learning rate (0.0005), which is why two more epochs help so much: the noisy validation accuracy of the checkpoint settles.</p></aside>
+  <aside class="notes"><p>Press 1: the saved run (the lab calls it the checkpoint). Before press 2, ask what two more epochs can add. Press 2: 0.86. All three rows are from the reference run of Lab 2.1. Starting from a checkpoint is how every lab today begins: say it in one line. The checkpoint took about two minutes on a laptop processor; the lab continues at a lower learning rate (0.0005), which is why two more epochs help so much: the noisy validation accuracy of the checkpoint settles.</p></aside>
 </section>
 
 <section class="slide" id="first-layer-filters" data-lo="LO4">
@@ -120,15 +120,15 @@ out[i, j] = (img[i:i+3, j:j+3] * edge).sum()
   <div class="cols cols-21">
     <div class="figure">
       <img src="../assets/filters.png" width="820" alt="The sixteen first-layer filters of the trained network, each 5 by 5 pixels in colour. Several show a light bar next to a dark bar at different angles; others are blobs of one colour against another.">
-      <div class="caption">The 16 first-layer filters of the supplied checkpoint, each rescaled to its own range.</div>
+      <div class="caption">The 16 first-layer filters of the saved network, each rescaled to its own range.</div>
     </div>
     <ul class="bullets small">
-      <li>Bars and edges at different angles</li>
-      <li>Colour contrasts: one yarn against another</li>
-      <li>Deeper layers combine them; those are too abstract to draw as pictures</li>
+      <li class="frag" data-frag="f">Bars and edges at different angles</li>
+      <li class="frag" data-frag="f">Colour contrasts: one yarn against another</li>
+      <li class="frag">Deeper layers combine them; those are too abstract to draw as pictures</li>
     </ul>
   </div>
-  <aside class="notes"><p>This is the picture task 4 of the lab produces. Edge and colour-contrast detectors appear in the first layer of almost every image network, whatever it was trained on. Hold that thought: it is the reason transfer learning works, next session.</p></aside>
+  <aside class="notes"><p>Ask the room what it sees before you press. Press 1: the two kinds. Press 2: why deeper layers are not drawn. This is the picture task 4 of the lab produces. Edge and colour-contrast detectors appear in the first layer of almost every image network, whatever it was trained on. Hold that thought: it is the reason transfer learning works, next session.</p></aside>
 </section>
 
 <section class="slide" id="check-conv" data-lo="LO4">
@@ -161,26 +161,26 @@ out[i, j] = (img[i:i+3, j:j+3] * edge).sum()
   <div class="cols cols-2">
     <ul class="bullets">
       <li>Labels cost an expert's time: the master weaver named 100 photographs per pattern</li>
-      <li>This morning's network, trained from scratch on those 800: <b>0.48</b> on the test set</li>
+      <li>This morning's network, trained from scratch (from random weights) on those 800</li>
     </ul>
-    <div class="stat center"><div class="big">0.48</div><div class="lbl">test accuracy, small network from scratch on 800 photographs (supplied run, 60 seconds)</div></div>
+    <div class="stat center frag"><div class="big">0.48</div><div class="lbl">test accuracy, small network from scratch on 800 photographs (supplied run, 60 seconds)</div></div>
   </div>
-  <div class="callout tip mt"><b>This is the baseline of the day.</b> Every result this afternoon is read against it, on the same 1,000 test photographs.</div>
-  <aside class="notes"><p>The supplied run is data/runs/day2_scratch.json, made by the course's tool with the same network and loop; its validation accuracy jumps between 0.27 and 0.56 from epoch to epoch. From here on "little data" means these 800. The outcome is worded exactly so: adapt a pretrained model with little data and measure the improvement over training from scratch.</p></aside>
+  <div class="callout tip mt frag"><b>This is the baseline of the day.</b> Every result this afternoon is read against it, on the same 1,000 test photographs.</div>
+  <aside class="notes"><p>Before press 1, ask what 800 photographs will give against this morning's 0.86 on 6,000. Press 1: 0.48. Press 2: the baseline. The supplied run is data/runs/day2_scratch.json, made by the course's tool with the same network and loop; its validation accuracy jumps between 0.27 and 0.56 from epoch to epoch. From here on "little data" means these 800. The outcome is worded exactly so: adapt a pretrained model with little data and measure the improvement over training from scratch.</p></aside>
 </section>
 
 <section class="slide" id="pretrained-backbone" data-lo="LO4">
-  <div class="kicker">Pretrained backbones</div>
+  <div class="kicker">Someone else's training</div>
   <h2>Someone has already trained the filters on a million photographs</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>A <b>backbone</b> is a network trained on a large, general image set, published as a file of weights</li>
-      <li>Early layers: edges, colours. Middle: textures, repeated shapes. Last layer: that set's own classes</li>
-      <li>The early and middle layers <b>transfer</b>: every image task needs them</li>
+      <li>A <dfn>backbone</dfn> is a network trained on a large, general image set, published as a file of weights</li>
+      <li class="frag">Early layers: edges, colours. Middle: textures, repeated shapes. Last layer: that set's own classes</li>
+      <li class="frag">Reusing the early and middle layers for a new task is <dfn data-term="transfer learning|transfer">transfer learning</dfn>: every image task needs them</li>
     </ul>
-    <div class="card c-teal"><h4>In the lab: ResNet-18</h4><p class="small mb0">11.7 million weights, 11.2 million without its 1,000-class head, trained on ImageNet-1k (1.28 million photographs, 1,000 everyday classes). A 45 MB download, loaded with one line (torchvision; the same weights are in timm).</p></div>
+    <div class="card c-teal frag"><h4>In the lab: ResNet-18</h4><p class="small mb0">11.7 million weights, 11.2 million without its 1,000-class last layer, trained on ImageNet-1k (1.28 million photographs, 1,000 everyday classes). A 45 MB download, loaded with one line (torchvision; the same weights are in timm).</p></div>
   </div>
-  <aside class="notes"><p>ResNet-18 is from 2015 and is small on purpose: it runs on a laptop processor in seconds. Larger and newer backbones follow the same three steps. Sources: He et al., Deep Residual Learning (2015); Yosinski et al., How transferable are features (2014); torchvision models documentation.</p></aside>
+  <aside class="notes"><p>Press 1: what each depth of a backbone holds. Press 2: which part transfers, and the name of the idea. Press 3: the backbone of the lab. ResNet-18 is from 2015 and is small on purpose: it runs on a laptop processor in seconds. Larger and newer backbones follow the same three steps. Sources: He et al., Deep Residual Learning (2015); Yosinski et al., How transferable are features (2014); torchvision models documentation.</p></aside>
 </section>
 
 <section class="slide" id="remove-head" data-lo="LO4">
@@ -194,24 +194,24 @@ m.eval()
 with torch.no_grad():
     features = m(prepare(X))   # (N, 512)</code></pre>
     <ul class="bullets">
-      <li>The 1,000-class layer is the only part about ImageNet's classes</li>
-      <li>Everything before it becomes a fixed function: photograph in, 512 numbers out</li>
-      <li><b>Frozen</b>: evaluation mode, no gradients, nothing trained</li>
+      <li>The last, 1,000-class layer, the <dfn>head</dfn>, is the only part about ImageNet's classes</li>
+      <li class="frag">Everything before it becomes a fixed function: photograph in, 512 numbers out</li>
+      <li class="frag"><dfn data-term="frozen|freeze|freezing|freezes">Frozen</dfn>: evaluation mode, no gradients, nothing trained</li>
     </ul>
   </div>
-  <aside class="notes"><p>Tasks 1 and 3 of Lab 2.2. Extracting features for 2,800 photographs took 24 seconds in the reference run, 8.6 milliseconds per photograph on a laptop processor: a number that returns in the model-choice table of Day 4.</p></aside>
+  <aside class="notes"><p>The code and the first line are visible: the head is the part a new task replaces. Press 1: what is left. Press 2: the name for leaving it untouched. Tasks 1 and 3 of Lab 2.2. Extracting features for 2,800 photographs took 24 seconds in the reference run, 8.6 milliseconds per photograph on a laptop processor: a number that returns in the model-choice table of Day 4.</p></aside>
 </section>
 
 <section class="slide" id="prepare-as-trained" data-lo="LO4">
   <div class="kicker">Preprocessing</div>
   <h2>Feed a backbone what it was trained on</h2>
   <ul class="bullets">
-    <li><b>Normalise</b> each colour channel with the mean and standard deviation of the backbone's training set</li>
-    <li><b>Resize</b> towards the size it was trained at: its filters expect motifs of a certain size in pixels</li>
-    <li>These numbers belong to the weights; they are published with them</li>
+    <li><b>Standardise</b> each colour channel with the mean and standard deviation of the backbone's training set</li>
+    <li class="frag"><b>Resize</b> towards the size it was trained at: its filters expect motifs of a certain size in pixels</li>
+    <li class="frag">These numbers belong to the weights; they are published with them</li>
   </ul>
-  <div class="callout warn mt"><b>What goes wrong.</b> Raw pixels in [0, 1] fed to a backbone raise no error. The features are just worse, by a little or by a lot. It is the quiet kind of fault from yesterday's list.</div>
-  <aside class="notes"><p>ImageNet means and standard deviations are in the helper module (U.IMAGENET_MEAN, U.IMAGENET_STD). The lab resizes from 48 to 64 pixels, not to 224: a deliberate trade for laptop speed. Features at 128 pixels were about five points better in a trial run while building the course, and about three times slower.</p></aside>
+  <div class="callout warn mt frag"><b>What goes wrong.</b> Raw pixels in [0, 1] fed to a backbone raise no error. The features are just worse, by a little or by a lot: yesterday's quiet kind of fault.</div>
+  <aside class="notes"><p>Press 1: the size. Press 2: where the numbers come from. Before press 3, ask what happens if the step is skipped. Press 3: nothing visible, which is the problem. ImageNet means and standard deviations are in the helper module (U.IMAGENET_MEAN, U.IMAGENET_STD). The lab resizes from 48 to 64 pixels, not to 224: a deliberate trade for laptop speed. Features at 128 pixels were about five points better in a trial run while building the course, and about three times slower.</p></aside>
 </section>
 
 <section class="slide" id="linear-probe" data-lo="LO4">
@@ -220,28 +220,28 @@ with torch.no_grad():
   <div class="cols cols-2">
     <ul class="bullets">
       <li>Extract features once; they are a table of numbers now</li>
-      <li>Standardise with statistics of the <b>training</b> features</li>
-      <li>Train <code>Linear(512, 8)</code>: 4,104 weights, seconds</li>
+      <li class="frag" data-frag="t">Standardise with statistics of the <b>training</b> features</li>
+      <li class="frag" data-frag="t">Train <code>Linear(512, 8)</code>: 4,104 weights, seconds</li>
     </ul>
     <div class="bars">
       <div class="row"><span>From scratch, 800 photographs</span><div class="bar c-coral" style="--w:48%"></div><span class="val">0.48</span></div>
-      <div class="row"><span>Frozen features + linear layer</span><div class="bar c-teal" style="--w:77%"></div><span class="val">0.77</span></div>
+      <div class="row frag"><span>Frozen features + linear layer</span><div class="bar c-teal" style="--w:77%"></div><span class="val">0.77</span></div>
     </div>
   </div>
-  <aside class="notes"><p>Test accuracies from the supplied from-scratch run and the reference run of Lab 2.2 (0.476 and 0.774). Same 800 labelled photographs, same test set. The second approach trained 4,104 numbers. This is also called a linear probe.</p></aside>
+  <aside class="notes"><p>Press 1: the two steps after extraction. Before press 2, ask for a guess against the baseline of 0.48. Press 2: 0.77. Test accuracies from the supplied from-scratch run and the reference run of Lab 2.2 (0.476 and 0.774). Same 800 labelled photographs, same test set. The second approach trained 4,104 numbers. This is also called a linear probe.</p></aside>
 </section>
 
 
 
 <section class="slide" id="where-features-come-from" data-lo="LO4 LO7">
-  <div class="kicker">Provenance</div>
+  <div class="kicker">Two layers of terms</div>
   <h2>A backbone carries the terms of the data it was trained on</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>The code and the weights file</h4><p class="small mb0">torchvision is under a BSD 3-clause licence, and the model card of these ResNet-18 weights states the same licence.</p></div>
-    <div class="card c-coral"><h4>The training data</h4><p class="small mb0">ImageNet's terms of access allow non-commercial research and educational use. Whether weights trained on it may be used in a shop is a question for the licensing and data protection officer, not for the engineer alone.</p></div>
+    <div class="card c-teal frag"><h4>The code and the weights file</h4><p class="small mb0">torchvision is under a BSD 3-clause licence, and the model card (the page published with the weights) states the same licence.</p></div>
+    <div class="card c-coral frag"><h4>The training data</h4><p class="small mb0">ImageNet's terms of access allow non-commercial research and educational use. Whether weights trained on it may be used in a shop is a question for the licensing and data protection officer, not for the engineer alone.</p></div>
   </div>
-  <div class="callout note mt"><b>The habit for the capstone.</b> For every model and dataset: its licence, where it came from, and who checked. Day 4 turns this into a column of the model-choice table.</div>
-  <aside class="notes"><p>Do not give legal advice and do not let the room settle the question: the point is that there are two layers of terms, and that the check is recorded. The entry's responsible-use line requires a licence and provenance check for every model and dataset in the capstone README. Sources: the timm/resnet18.tv_in1k model card; the ImageNet terms of access page.</p></aside>
+  <div class="callout note mt frag"><b>The habit for the capstone.</b> For every model and dataset: its licence, its <dfn>provenance</dfn> (where it came from), and who checked. Day 4 makes this a column of the model-choice table.</div>
+  <aside class="notes"><p>Press 1: the code and the weights. Press 2: the data they were trained on. Press 3: the habit, and its name. Do not give legal advice and do not let the room settle the question: the point is that there are two layers of terms, and that the check is recorded. The entry's responsible-use line requires a licence and provenance check for every model and dataset in the capstone README. Sources: the timm/resnet18.tv_in1k model card; the ImageNet terms of access page.</p></aside>
 </section>
 
 <section class="slide" id="check-frozen" data-lo="LO4">
@@ -257,7 +257,7 @@ with torch.no_grad():
     </div>
     <div class="callout tip why"><b>Why.</b> Everything fitted, including a mean, is fitted on training data and then applied unchanged to new data.</div>
   </div>
-  <aside class="notes"><p>Answer: the training features. AE-201 taught this as "fit the pipeline on the training split"; the third option is new here and tempting, because the word ImageNet statistics was on the previous slide.</p></aside>
+  <aside class="notes"><p>Answer: the training features: every fitted step, a mean included, is fitted on the training split (depth in AE-201). The third option is new here and tempting, because the word ImageNet statistics was on the previous slide.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-2-2" data-auto="lab" data-lab="2.2">
@@ -273,11 +273,11 @@ with torch.no_grad():
   <h2>Three ways to use 800 labels, from least to most trained</h2>
   <div class="cols cols-3">
     <div class="card c-teal"><h4>Frozen features</h4><p class="small mb0">Train only a new head. Seconds. Cannot damage the backbone, cannot adapt it either.</p></div>
-    <div class="card c-cyan"><h4>Partial fine-tuning</h4><p class="small mb0">Also train the last block or two. The most task-specific layers adapt; the general ones stay.</p></div>
-    <div class="card c-coral"><h4>Full fine-tuning</h4><p class="small mb0">Train everything at a small rate. The most capacity to adapt, and to overfit little data.</p></div>
+    <div class="card c-cyan frag"><h4>Partial fine-tuning</h4><p class="small mb0"><dfn data-term="fine-tuning|fine-tune|fine-tuned">Fine-tuning</dfn> trains pretrained weights further. Here: the head and the last block (group of layers) or two.</p></div>
+    <div class="card c-coral frag"><h4>Full fine-tuning</h4><p class="small mb0">Train everything at a small rate. The most capacity to adapt, and to overfit little data.</p></div>
   </div>
-  <div class="callout tip mt"><b>Rule of thumb.</b> The less data you have and the closer your images are to the backbone's, the more you freeze. Then measure: the rule is a starting point.</div>
-  <aside class="notes"><p>Woven patterns are far from ImageNet's everyday objects in content and close in low-level statistics (edges, textures), which is why even frozen features work. Full fine-tuning is not run in the lab: on a laptop processor it takes several times longer and overfits 800 photographs.</p></aside>
+  <div class="callout tip mt frag"><b>Rule of thumb.</b> The less data you have and the closer your images are to the backbone's, the more you freeze. Then measure.</div>
+  <aside class="notes"><p>Card 1 is this morning's method. Press 1: fine-tuning, the name for training pretrained weights further; the most task-specific layers adapt, the general ones stay. Press 2: everything. Press 3: the rule of thumb, which is a starting point, not a result. Woven patterns are far from ImageNet's everyday objects in content and close in low-level statistics (edges, textures), which is why even frozen features work. Full fine-tuning is not run in the lab: on a laptop processor it takes several times longer and overfits 800 photographs.</p></aside>
 </section>
 
 <section class="slide" id="freezing-in-code" data-lo="LO4">
@@ -292,11 +292,11 @@ for p in m.layer4.parameters():
 for p in m.fc.parameters():
     p.requires_grad = True</code></pre>
     <div class="stack">
-      <div class="stat"><div class="big">75%</div><div class="lbl">of ResNet-18's weights, without the head, sit in its last block: 8.4 of 11.2 million (Lab 2.3)</div></div>
-      <p class="small">"Only the last block" is still 8 million numbers fitted to 800 photographs.</p>
+      <div class="stat frag"><div class="big">75%</div><div class="lbl">of ResNet-18's weights, without the head, sit in its last block: 8.4 of 11.2 million</div></div>
+      <p class="small frag">"Only the last block" is still 8 million numbers fitted to 800 photographs.</p>
     </div>
   </div>
-  <aside class="notes"><p>Task 1 of the lab. Two more details the helper handles and you should say aloud: the frozen blocks run inside no_grad, which saves the time of computing gradients nobody uses; and they stay in evaluation mode so that their batch-normalisation statistics, learnt on a million photographs, are not overwritten by batches of 32.</p></aside>
+  <aside class="notes"><p>Read the code with the room: everything frozen, then two parts unfrozen. Before press 1, ask what share of the weights the last block holds. Press 1: three quarters (Lab 2.3). Press 2: what that means for 800 photographs. Task 1 of the lab. Two more details the helper handles and you should say aloud: the frozen blocks run inside no_grad, which saves the time of computing gradients nobody uses; and they stay in evaluation mode so that their batch-normalisation statistics, learnt on a million photographs, are not overwritten by batches of 32.</p></aside>
 </section>
 
 <section class="slide" id="two-learning-rates" data-lo="LO4">
@@ -311,38 +311,38 @@ for p in m.fc.parameters():
 ])</code></pre>
     <ul class="bullets">
       <li>The pretrained block starts from useful weights: it is nudged</li>
-      <li>The new head starts from random numbers: it must travel</li>
-      <li>One large rate for both destroys the block in the first steps</li>
+      <li class="frag">The new head starts from random numbers: it must travel</li>
+      <li class="frag">One large rate for both destroys the block in the first steps</li>
     </ul>
   </div>
-  <aside class="notes"><p>Parameter groups are the mechanism; the two values are a common starting pair, a factor of ten apart. Yesterday's sweep applies to each of them.</p></aside>
+  <aside class="notes"><p>Press 1: the head. Before press 2, ask what one large rate for both would do. Press 2: the answer. Parameter groups are the mechanism; the two values are a common starting pair, a factor of ten apart. Yesterday's sweep applies to each of them.</p></aside>
 </section>
 
 <section class="slide" id="augmentation" data-lo="LO4">
-  <div class="kicker">Augmentation</div>
-  <h2>Augmentation is extra data that costs no labels, if it keeps the label true</h2>
+  <div class="kicker">Changed copies</div>
+  <h2><dfn data-term="augmentation|augment|augmented">Augmentation</dfn> is extra data that costs no labels, if it keeps the label true</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>Safe for these patterns</h4><p class="small mb0">Flips, small shifts, a rotation, a change of colours: a flipped chevron is a chevron, and the class does not depend on colour.</p></div>
-    <div class="card c-coral"><h4>Not safe everywhere</h4><p class="small mb0">Flip a photograph of text or of a left-hand glove and the label is wrong. A heavy blur can turn a wave into a stripe.</p></div>
+    <div class="card c-teal frag"><h4>Safe for these patterns</h4><p class="small mb0">Flips, small shifts, a rotation, a change of colours: a flipped chevron is a chevron, and the class does not depend on colour.</p></div>
+    <div class="card c-coral frag"><h4>Not safe everywhere</h4><p class="small mb0">Flip a photograph of text or of a left-hand glove and the label is wrong. A heavy blur can turn a wave into a stripe.</p></div>
   </div>
   <ul class="bullets mt">
-    <li>Applied to each batch in <b>training</b> only, with new random choices every time</li>
-    <li>The validation and test photographs are never augmented</li>
+    <li class="frag" data-frag="t">Applied to each batch in <b>training</b> only, with new random choices every time</li>
+    <li class="frag" data-frag="t">The validation and test photographs are never augmented</li>
   </ul>
-  <aside class="notes"><p>The lab's augment function: a left-right flip and a top-bottom flip, each with probability one half, and a shift of up to four pixels. Ask the room for an augmentation that would break one of our classes: a strong blur along the stripes is a good answer.</p></aside>
+  <aside class="notes"><p>The changed copies of Day 1's regularisation slide, now named. Press 1: what is safe here. Before press 2, ask for a change that would break a label. Press 2: what is not safe. Press 3: when it is applied. The lab's augment function: a left-right flip and a top-bottom flip, each with probability one half, and a shift of up to four pixels. Ask the room for an augmentation that would break one of our classes: a strong blur along the stripes is a good answer.</p></aside>
 </section>
 
 <section class="slide" id="results-table" data-lo="LO4">
-  <div class="kicker">What the lab measured</div>
-  <h2>Transfer bought 30 points; fine-tuning added one more</h2>
+  <div class="kicker">Transfer, measured</div>
+  <h2>What did transfer buy, and what did fine-tuning add?</h2>
   <table class="t">
     <tr><th>800 labelled photographs, same 1,000 test photographs</th><th class="num">Test accuracy</th><th class="num">Weights trained</th><th class="num">Seconds</th></tr>
     <tr><td>Small network from scratch</td><td class="num">0.476</td><td class="num">25,096</td><td class="num">60</td></tr>
     <tr><td>Frozen features + linear layer</td><td class="num">0.774</td><td class="num">4,104</td><td class="num">24</td></tr>
-    <tr class="hl"><td>Last block fine-tuned, with augmentation</td><td class="num">0.788</td><td class="num">8,397,832</td><td class="num">102</td></tr>
+    <tr class="hl frag"><td>Last block fine-tuned, with augmentation</td><td class="num">0.788</td><td class="num">8,397,832</td><td class="num">102</td></tr>
   </table>
-  <div class="callout tip mt"><b>Read all three columns.</b> The last row is the best by 1.4 points, for four times the training time and 2,000 times the trained weights. On 1,000 test photographs, 1.4 points is 14 photographs.</div>
-  <aside class="notes"><p>Reference runs of Labs 2.2 and 2.3 on a laptop processor; the times will differ on other machines, the order will not. This table is the evidence the outcome asks for. Keep the finding honest: here fine-tuning one block barely beats a linear layer on frozen features. AE-201 taught intervals on a difference: 14 photographs in 1,000 is inside the noise of this test set, and a participant who says so in the capstone defence earns the marks. In the fine-tuning run the training loss fell to 0.37 while the validation loss stayed near 0.6 from the second epoch: the gap of yesterday, after four epochs.</p></aside>
+  <div class="callout tip mt frag"><b>Transfer bought 30 points; fine-tuning, 1.4 more</b>, for four times the time and 2,000 times the trained weights. On 1,000 test photographs, 1.4 points is 14 photographs.</div>
+  <aside class="notes"><p>The two rows of this morning and session 2 are visible. Before press 1, ask what fine-tuning will add to 0.774. Press 1: 0.788. Press 2: read all three columns. Reference runs of Labs 2.2 and 2.3 on a laptop processor; the times will differ on other machines, the order will not. This table is the evidence the outcome asks for. Keep the finding honest: here fine-tuning one block barely beats a linear layer on frozen features. 14 photographs in 1,000 is inside the noise of this test set (intervals on a difference: AE-201), and a participant who says so in the capstone defence earns the marks. In the fine-tuning run the training loss fell to 0.37 while the validation loss stayed near 0.6 from the second epoch: the gap of yesterday, after four epochs.</p></aside>
 </section>
 
 <section class="slide" id="when-finetuning-pays" data-lo="LO4">
@@ -350,12 +350,12 @@ for p in m.fc.parameters():
   <h2>Fine-tuning pays more when the new images differ more</h2>
   <ul class="bullets">
     <li>Close to the backbone's data, little data: <b>frozen features</b> are hard to beat</li>
-    <li>Far from it (medical scans, satellite images, microscope slides), more data: <b>unfreeze more</b></li>
-    <li>Always keep the frozen-feature result as the row to beat: it costs seconds</li>
-    <li>A time budget is part of the task: this outcome says "a laptop CPU time budget"</li>
+    <li class="frag">Far from it (medical scans, satellite images, microscope slides), more data: <b>unfreeze more</b></li>
+    <li class="frag" data-frag="k">Always keep the frozen-feature result as the row to beat: it costs seconds</li>
+    <li class="frag" data-frag="k">A time budget is part of the task: here, a laptop processor's</li>
   </ul>
-  <div class="callout note mt"><b>Going further.</b> Vision-language models and grounding in pixels are AE-408; export and small on-device models are AE-206.</div>
-  <aside class="notes"><p>Pointers only; nothing of either is taught here. If someone asks about vision transformers: the same three options apply, usually with a smaller learning rate.</p></aside>
+  <p class="xsmall muted mt-s">Further: models that read images and text together, AE-408; small models on devices, AE-206.</p>
+  <aside class="notes"><p>Press 1: far from the backbone's data. Press 2: the two habits. The small line is a pointer only; nothing of either is taught here. If someone asks about vision transformers: the same three options apply, usually with a smaller learning rate.</p></aside>
 </section>
 
 <section class="slide" id="check-finetune" data-lo="LO4">
@@ -386,15 +386,15 @@ for p in m.fc.parameters():
   <div class="kicker">Evaluation</div>
   <h2>"0.79" answers none of the director's next three questions</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Which patterns?</h4><p class="small mb0">Is it 0.79 on every class, or perfect on six and guessing on two? The confusion matrix.</p></div>
-    <div class="card c-cyan"><h4>What kind of errors?</h4><p class="small mb0">Hard photographs, a systematic confusion, or labels that are wrong? The confident errors.</p></div>
-    <div class="card c-coral"><h4>Can I trust the test?</h4><p class="small mb0">Has the model seen some test photographs before? The duplicate check.</p></div>
+    <div class="card c-teal frag"><h4>Which patterns?</h4><p class="small mb0">Is it 0.79 on every class, or perfect on six and guessing on two? The <dfn>confusion matrix</dfn>: true labels against predictions.</p></div>
+    <div class="card c-cyan frag"><h4>What kind of errors?</h4><p class="small mb0">Hard photographs, a systematic confusion, or labels that are wrong? The confident errors.</p></div>
+    <div class="card c-coral frag"><h4>Can I trust the test?</h4><p class="small mb0">Has the model seen some test photographs before? The duplicate check.</p></div>
   </div>
-  <aside class="notes"><p>The cooperative's director decides whether the pattern classifier goes on the upload page, where it suggests a pattern to the maker. AE-201 covered metrics, thresholds and error slices for tabular models; this session adds what is particular to deep models on images: confidently wrong predictions and near-duplicate images.</p></aside>
+  <aside class="notes"><p>The cooperative's director decides whether the pattern classifier goes on the upload page, where it suggests a pattern to the maker. Ask the room for the director's questions before you press. Presses 1 to 3: one question each, with the check that answers it. Metrics and error slices for tabular models are in AE-201; this session adds what is particular to deep models on images: confidently wrong predictions and near-duplicate images.</p></aside>
 </section>
 
 <section class="slide" id="confusion-matrix" data-lo="LO4">
-  <div class="kicker">The confusion matrix</div>
+  <div class="kicker">Reading the matrix</div>
   <h2>Two pairs of classes hold most of the errors</h2>
   <table class="t small">
     <tr><th>Labelled as</th><th class="num">Photographs</th><th class="num">Right</th><th>Most often mistaken for</th></tr>
@@ -404,13 +404,13 @@ for p in m.fc.parameters():
     <tr><td>wave</td><td class="num">123</td><td class="num">0.86</td><td>chevron (15 times)</td></tr>
     <tr><td>check</td><td class="num">118</td><td class="num">0.97</td><td>star (2 times)</td></tr>
   </table>
-  <div class="callout tip mt"><b>Read the direction.</b> Chevrons are called waves four times as often as waves are called chevrons: at 48 pixels a zigzag's corners blur into curves, and the model's default between the two is "wave".</div>
-  <aside class="notes"><p>Five of the eight rows of the lab's matrix, for the fine-tuned model on the 1,000 test photographs. A model that is 0.79 overall is 0.50 on chevrons and 0.97 on checks. What would you tell the shop? One honest answer: the upload page may suggest a pattern, and must ask the maker to confirm when the suggestion is chevron or wave.</p></aside>
+  <div class="callout tip mt frag"><b>Read the direction.</b> Chevrons are called waves four times as often as waves are called chevrons: at 48 pixels a zigzag's corners blur into curves, and the model's default between the two is "wave".</div>
+  <aside class="notes"><p>Before press 1, ask the room to read from the table which way the chevron and wave confusion runs, and why. Press 1: the direction. Five of the eight rows of the lab's matrix, for the fine-tuned model on the 1,000 test photographs. A model that is 0.79 overall is 0.50 on chevrons and 0.97 on checks. What would you tell the shop? One honest answer: the upload page may suggest a pattern, and must ask the maker to confirm when the suggestion is chevron or wave.</p></aside>
 </section>
 
 <section class="slide" id="confident-errors" data-lo="LO4">
   <div class="kicker">Confident errors</div>
-  <h2>Five of the ten most confident errors were wrong labels</h2>
+  <h2>What do the model's most confident errors show?</h2>
   <div class="cols cols-21">
     <div class="figure">
       <img src="../assets/confident_errors.png" width="800" alt="The ten test photographs on which the model was most confidently wrong, each with its label and the model's prediction. In several the picture plainly shows the pattern the model named, not the one on the label.">
@@ -418,15 +418,15 @@ for p in m.fc.parameters():
     <ul class="bullets small">
       <li>Sort the wrong predictions by the model's confidence</li>
       <li>Look at the top ten, one by one</li>
-      <li>Either the model learnt something wrong, or <b>the label is wrong</b></li>
-      <li>The test set held 12 wrong labels; the model disagreed with 11 of them</li>
+      <li class="frag">Either the model learnt something wrong, or <b>the label is wrong</b></li>
+      <li class="frag">Five of the ten were wrong labels; of the 12 in the test set, the model disagreed with 11</li>
     </ul>
   </div>
-  <aside class="notes"><p>From Lab 2.4. The wrong labels were planted by the data generator; in a real project the ten photographs go back to the person who owns the labels, here the master weaver. Two consequences: the accuracy you measured is slightly pessimistic, and confident errors are the cheapest label audit there is. The other five are the systematic confusions of the previous slide.</p></aside>
+  <aside class="notes"><p>Ask the room to judge the ten photographs by eye before you press. Press 1: the two explanations. Press 2: the count. From Lab 2.4. The wrong labels were planted by the data generator; in a real project the ten photographs go back to the person who owns the labels, here the master weaver. Two consequences: the accuracy you measured is slightly pessimistic, and confident errors are the cheapest label audit there is. The other five are the systematic confusions of the previous slide.</p></aside>
 </section>
 
 <section class="slide" id="near-duplicates" data-lo="LO4">
-  <div class="kicker">Near-duplicates</div>
+  <div class="kicker">Twins across the split</div>
   <h2>The same photograph in training and in test is not a test</h2>
   <div class="cols cols-21">
     <div class="figure">
@@ -434,13 +434,13 @@ for p in m.fc.parameters():
       <div class="caption">Top: test. Bottom: its nearest training photograph. Four re-uploads, then two honest look-alikes.</div>
     </div>
     <ul class="bullets small">
-      <li>Makers upload a photograph twice; a random split puts one copy on each side</li>
-      <li>Fingerprint every image, compare test against training</li>
-      <li>Sorted similarities: 0.999, 0.998, 0.997, then a drop to 0.972</li>
-      <li><b>40</b> test photographs above 0.985</li>
+      <li>Makers upload a photograph twice; a random split puts one copy on each side: a <dfn>near-duplicate</dfn> pair</li>
+      <li class="frag">Fingerprint every image, compare test against training</li>
+      <li class="frag">Sorted similarities: 0.999, 0.998, 0.997, then a drop to 0.972</li>
+      <li class="frag"><b>40</b> test photographs above 0.985</li>
     </ul>
   </div>
-  <aside class="notes"><p>From Lab 2.4. The fingerprint is a 24 by 24 colour thumbnail, centred and scaled to length 1; the comparison is one matrix product, 1,000 by 800. The threshold goes in the drop, and you verify it by looking at pairs on both sides. Exact file hashes would miss these: the copies were saved again, a little brighter, with new compression noise.</p></aside>
+  <aside class="notes"><p>Press 1: how to find them. Press 2: where the cut-off goes. Before press 3, ask how many the room expects in 1,000. Press 3: 40. From Lab 2.4. The fingerprint is a 24 by 24 colour thumbnail, centred and scaled to length 1; the comparison is one matrix product, 1,000 by 800. The cut-off goes in the drop, and you verify it by looking at pairs on both sides. Exact file hashes would miss these: the copies were saved again, a little brighter, with new compression noise.</p></aside>
 </section>
 
 <section class="slide" id="report-without" data-lo="LO4">
@@ -448,11 +448,11 @@ for p in m.fc.parameters():
   <h2>Report the accuracy without the photographs the model had seen</h2>
   <div class="cols cols-3">
     <div class="stat center"><div class="big">0.788</div><div class="lbl">all 1,000 test photographs</div></div>
-    <div class="stat center"><div class="big">1.000</div><div class="lbl">the 40 near-duplicates</div></div>
-    <div class="stat center"><div class="big">0.779</div><div class="lbl">the other 960: the number to report</div></div>
+    <div class="stat center frag"><div class="big">1.000</div><div class="lbl">the 40 near-duplicates</div></div>
+    <div class="stat center frag"><div class="big">0.779</div><div class="lbl">the other 960: the number to report</div></div>
   </div>
-  <div class="callout warn mt"><b>Here it moved the number by one point.</b> In a set where a quarter of the test images have a twin in training, the same check changes the decision. You do not know which case you are in until you look.</div>
-  <aside class="notes"><p>From Lab 2.4. The model is right on all 40 duplicates: it was fine-tuned on their twins. AE-201 taught grouped splits for rows that belong together; for images the group is "the same object or scene", and finding the groups is itself a similarity search, which is tomorrow's subject in another guise.</p></aside>
+  <div class="callout warn mt frag"><b>Here it moved the number by one point.</b> In a set where a quarter of the test images have a twin in training, the same check changes the decision. You do not know which case you are in until you look.</div>
+  <aside class="notes"><p>Before press 1, ask how the model does on the 40. Press 1: all right. Press 2: the number to report. Press 3: why it matters elsewhere. From Lab 2.4. The model is right on all 40 duplicates: it was fine-tuned on their twins. Grouped splits for rows that belong together are in AE-201; for images the group is "the same object or scene", and finding the groups is itself a similarity search, which is tomorrow's subject in another guise.</p></aside>
 </section>
 
 <section class="slide" id="evaluation-habits" data-lo="LO4">
@@ -460,12 +460,12 @@ for p in m.fc.parameters():
   <h2>What stands behind a number in your capstone README</h2>
   <ol class="bullets">
     <li>The test set, its size, and how it was kept apart</li>
-    <li>The result of a <b>simpler alternative</b> on the same test set</li>
-    <li>The confusion matrix, and the two worst pairs in words</li>
-    <li>The confident errors you looked at, and what they were</li>
-    <li>The duplicate check, and the number without duplicates</li>
+    <li class="frag">The result of a <b>simpler alternative</b> on the same test set</li>
+    <li class="frag" data-frag="e">The confusion matrix, and the two worst pairs in words</li>
+    <li class="frag" data-frag="e">The confident errors you looked at, and what they were</li>
+    <li class="frag" data-frag="e">The duplicate check, and the number without duplicates</li>
   </ol>
-  <aside class="notes"><p>The capstone rubric: evaluation against a simpler alternative is 25 points, licence and limits 15. In the defence the assessor selects one curve or failure and asks for an explanation; items 3 to 5 are where those questions come from.</p></aside>
+  <aside class="notes"><p>Ask the room for each line before you press. Press 1: the simpler alternative, today's row to beat. Press 2: this session's three checks. The capstone rubric: evaluation against a simpler alternative is 25 points, licence and limits 15. In the defence the assessor selects one curve or failure and asks for an explanation; items 3 to 5 are where those questions come from.</p></aside>
 </section>
 
 <section class="slide" id="check-evaluation" data-lo="LO4">
@@ -477,7 +477,7 @@ for p in m.fc.parameters():
       <div class="opt" data-why="The model was right; training it towards a wrong label would make it worse">Add the photograph to the training set with its label and fine-tune again</div>
       <div class="opt" data-ok>Send it to the owner of the labels and count such cases</div>
       <div class="opt" data-why="Silently dropping test items you disagree with makes the test set a matter of opinion; the label owner decides, and the change is recorded">Delete the photograph from the test set and report the new accuracy</div>
-      <div class="opt" data-why="A threshold on confidence would hide exactly the cases that reveal label faults">Lower the model's confidence with a threshold so that it abstains here</div>
+      <div class="opt" data-why="A threshold on confidence would hide exactly the cases that reveal label faults">Add a confidence cut-off so that the model abstains here</div>
     </div>
     <div class="callout tip why"><b>Why.</b> A confident "error" against a wrong label is a finding about the data. The person who owns the labels corrects it, and the correction is recorded.</div>
   </div>
@@ -492,16 +492,16 @@ for p in m.fc.parameters():
   <div class="kicker">Day 2 · wrap-up</div>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Convolution shares weights</h4><p class="small mb0">One small detector at every position: 25 thousand weights learnt what 886 thousand could not.</p></div>
-    <div class="card c-coral"><h4>Start from someone's weights</h4><p class="small mb0">With 800 labels: 0.48 from scratch, 0.77 on frozen features, 0.79 fine-tuned. Keep the cheap row as the one to beat.</p></div>
-    <div class="card c-purple"><h4>Look behind the number</h4><p class="small mb0">Confusion pairs, confident errors, duplicates. Then report the number you can defend.</p></div>
+    <div class="card c-teal frag"><h4>Convolution shares weights</h4><p class="small mb0">One small detector at every position: 25 thousand weights learnt what 886 thousand could not.</p></div>
+    <div class="card c-coral frag"><h4>Start from someone's weights</h4><p class="small mb0">With 800 labels: 0.48 from scratch, 0.77 on frozen features, 0.79 fine-tuned. Keep the cheap row as the one to beat.</p></div>
+    <div class="card c-purple frag"><h4>Look behind the number</h4><p class="small mb0">Confusion pairs, confident errors, duplicates. Then report the number you can defend.</p></div>
   </div>
-  <aside class="notes"><p>Ask each participant for the one number from today they would put in front of the director, and the sentence that goes with it.</p></aside>
+  <aside class="notes"><p>Presses 1 to 3: one card per part of the day. Ask each participant for the one number from today they would put in front of the director, and the sentence that goes with it.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Next</div>
-  <h2>Day 3: Transformers and embeddings</h2>
-  <p class="lead">From pixels to text: tokens, attention, and a search over the cooperative's bilingual catalogue. Unfinished labs can be finished at home.</p>
+  <h2>Day 3: <span data-noterm>Transformers and embeddings</span></h2>
+  <p class="lead">From pixels to text: how a model reads words, and a search over the cooperative's bilingual catalogue. Unfinished labs can be finished at home.</p>
   <aside class="notes"><p>For tomorrow: Lab 3.1 fetches three tokeniser vocabulary files, a few megabytes each. Labs 3.3 and 3.4 run on supplied vectors; in Colab they can also load the embedding model.</p></aside>
 </section>
