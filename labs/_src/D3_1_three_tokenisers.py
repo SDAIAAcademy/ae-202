@@ -221,7 +221,7 @@ U.save_reference("d3_1_variants", {"before": variant_counts, "after": normalised
 # **Look at** three things. The vowelled text cost Qwen 25 tokens and costs 9 once normalised.
 # Three spellings became one string, so a search will match them. The dialect and Arabizi rows
 # did not move: a normaliser folds spellings, it does not translate a dialect word or a Latin
-# transcription. And every rule loses something: "مدرسة" (a school) and "مدرسه" (he teaches it)
+# transcription. And every rule loses something: "مدرسة" (a school) and "مدرسه" (his teacher)
 # are now one word. Apply the **same** normaliser to the catalogue and to the query, and measure.
 
 # %% [markdown]

@@ -121,7 +121,7 @@
       <li>Dialect and Arabizi do not move: folding is not translating</li>
     </ul>
   </div>
-  <div class="callout warn mt"><b>Every rule loses something.</b> <span class="ar">مدرسة</span> (a school) and <span class="ar">مدرسه</span> (he teaches it) become one word.</div>
+  <div class="callout warn mt"><b>Every rule loses something.</b> <span class="ar">مدرسة</span> (a school) and <span class="ar">مدرسه</span> (his teacher) become one word.</div>
   <aside class="notes"><p>Lab 3.1, task 4: participants write this normaliser and count tokens before and after. Apply it at both ends: a normalised index searched with a raw query misses as often as before. Normalise for matching and counting, not for display: the shop page keeps the original spelling. Speech recognisers raise the same question for error rates, at AE-408 depth.</p></aside>
 </section>
 
@@ -131,9 +131,9 @@
   <div class="cols cols-3">
     <div class="card c-teal"><h4>The window</h4><p class="small mb0">2,048 tokens hold about 86 English descriptions or 62 Arabic ones (Lab 3.1).</p></div>
     <div class="card c-cyan"><h4>The time</h4><p class="small mb0">A generating model writes one token per step: more tokens, more waiting.</p></div>
-    <div class="card c-coral"><h4>The price</h4><p class="small mb0">The whole catalogue: 47,167 tokens in English, 65,333 in Arabic. 39% more on any per-token price.</p></div>
+    <div class="card c-coral"><h4>The price</h4><p class="small mb0">The whole catalogue: about 47,000 tokens in English, 65,000 in Arabic. 39% more on any per-token price.</p></div>
   </div>
-  <aside class="notes"><p>The window of 2,048 tokens is the one tomorrow's small model is run with; a runtime given a longer prompt may drop its start without an error, so a script counts tokens before sending. No prices on this slide on purpose: they change monthly. The ratio does not: at an exercise price of SAR 2 per million input tokens the lab prints SAR 0.094 against 0.131 for sending all 2,000 products once.</p></aside>
+  <aside class="notes"><p>The window of 2,048 tokens is the one tomorrow's small model is run with; a runtime given a longer prompt may drop its start without an error, so a script counts tokens before sending. No prices on this slide on purpose: they change monthly. The ratio does not: at an exercise price of SAR 2 per million input tokens the lab prints SAR 0.094 against 0.131 for sending all 2,000 products once. The catalogue totals are estimates: 2,000 times the mean Qwen count of the lab's twelve pairs (47,167 and 65,333).</p></aside>
 </section>
 
 <section class="slide" id="embedding-and-position" data-lo="LO1">
@@ -526,6 +526,6 @@ top = np.argsort(-sims)[:5]</code></pre>
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Next</div>
   <h2>Day 4: Generation and model choice</h2>
-  <p class="lead">Stations 4 and 5: scores over the vocabulary, and how one token is chosen. Then the limits of a small language model, and a model choice made from this week's measurements.</p>
+  <p class="lead">Stations 4 and 5: scores over the vocabulary, and how one token is chosen. Then what tuning adds, output heads and thresholds, and a model choice made from this week's measurements.</p>
   <aside class="notes"><p>For tomorrow: the labs read supplied logged runs of a small open-weight model. Whoever wants live generations opens the notebooks in Colab, where the model (about 1 GB) loads in the notebook's runtime, or sets a key for a free hosted endpoint. Nothing needs to be downloaded to a laptop.</p></aside>
 </section>
