@@ -1,7 +1,7 @@
 ---
 course: "Deep Learning and Generative AI Fundamentals"
 code: "AE-202"
-version: "2027.3.0"
+version: "2027.4.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -53,29 +53,31 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Count the weights of a convolutional and a fully connected layer
 - Read first-layer filters and feature maps
 
+Course map: Day 2 of 4, session 1 of 4
+
 #### [day2#photographs] The catalogue photographs are turned, shifted and in colour
 
 *Today's data*
 
 Figure: 8,000 synthetic photographs, 48 by 48 pixels: 6,000 to train, 1,000 to validate, 1,000 to test. Colour says nothing about the class.
 
-#### [day2#mlp-fails] One weight per pixel position cannot learn a pattern that moves
+#### [day2#mlp-fails] What does yesterday's network reach on the photographs?
 
-*Yesterday's network on today's data*
+*One weight per pixel*
 
-**0.15** validation accuracy of a two-layer network with 885,896 weights on the photographs (Lab 2.1). Chance is 0.125; on straight swatches it reached 0.79
+**0.15** validation accuracy of a two-layer network with 885,896 weights on the photographs. Chance is 0.125; on straight swatches it reached 0.79
 
-- A fully connected layer learns "bright at row 3, column 7"
+- A fully connected layer, yesterday's kind, has one weight per pixel and unit: it learns "bright at row 3, column 7"
 - Shift a stripe by three pixels and every one of those weights is wrong
 - It would need to see each pattern at **every** position and angle
 
 #### [day2#convolution-idea] A convolution slides one small detector over the whole image
 
-*Convolution*
+*One detector, every position*
 
-- A **kernel** is a small grid of weights: 3 by 3, 5 by 5
+- The detector is a kernel (or filter): a small grid of weights, 3 by 3 or 5 by 5
 - At each position: multiply kernel and pixels under it, add up
-- The result is a **feature map**: where in the image the kernel's pattern occurs
+- The result is a feature map: where in the image the kernel's pattern occurs
 - The same weights at every position: **a stripe is a stripe wherever it lies**
 
 ```python
@@ -86,7 +88,7 @@ out[i, j] = (img[i:i+3, j:j+3] * edge).sum()
 # 48 x 48 in, 46 x 46 out
 ```
 
-#### [day2#weights-shared] Sharing weights across positions cuts the first layer 700 times
+#### [day2#weights-shared] How many weights does the convolution need?
 
 *Why it is small*
 
@@ -95,7 +97,8 @@ out[i, j] = (img[i:i+3, j:j+3] * edge).sum()
 | Fully connected, 6,912 inputs to 128 units | 884,864 |
 | Convolution, 16 kernels of 5 by 5 by 3 | 1,216 |
 
-- Whole network of Lab 2.1: three convolution blocks and a head, **25,096 weights**
+- Sharing weights across positions cuts the first layer **700 times**
+- Whole network: three convolution layers and a last linear layer, **25,096 weights**
 - Fewer weights to fit, and each one sees every position of every image
 
 #### [day2#pooling-and-depth] Pooling shrinks the map; depth widens what a unit sees
@@ -107,25 +110,25 @@ out[i, j] = (img[i:i+3, j:j+3] * edge).sum()
 3. **Pool, conv 3×3, 64** motifs, 12 × 12
 4. **Average, linear** 64 numbers, then 8 scores
 
-- **Max pooling** keeps the largest value of each 2 by 2 block: half the size, less sensitive to a small shift
-- After two poolings, one unit of the third layer looks at a 20-pixel patch of the photograph
+- Max pooling keeps the largest value of each 2 by 2 square: half the size, less sensitive to a small shift
+- After two poolings, one unit of the third layer sees a 20-pixel patch
 - The final **average over all positions** asks "does this motif occur?", not "where?"
 
-#### [day2#cnn-result] 35 times fewer weights, and it learns the photographs
+#### [day2#cnn-result] 35 times fewer weights: what does it reach?
 
-*What the lab measured*
+*Convolution, measured*
 
 | Network, 6,000 training photographs | Weights | Validation accuracy |
 | --- | --- | --- |
 | Two layers, fully connected, 5 epochs | 885,896 | 0.15 |
-| Convolutional, supplied checkpoint (8 epochs) | 25,096 | 0.71 |
+| Convolutional, saved weights (8 epochs) | 25,096 | 0.71 |
 | Convolutional, 2 more epochs in the lab | 25,096 | 0.86 |
 
 #### [day2#first-layer-filters] Nobody designed these filters; they are what lowered the loss
 
 *What the first layer learnt*
 
-Figure: The 16 first-layer filters of the supplied checkpoint, each rescaled to its own range.
+Figure: The 16 first-layer filters of the saved network, each rescaled to its own range.
 
 - Bars and edges at different angles
 - Colour contrasts: one yarn against another
@@ -166,12 +169,14 @@ Train a small convolutional network on the catalogue photographs from a supplied
 - Prepare images the way the backbone was trained
 - Train a linear classifier on frozen features
 
+Course map: Day 2 of 4, session 2 of 4
+
 #### [day2#eight-hundred-labels] The cooperative has 800 labelled photographs, not 6,000
 
 *The real constraint*
 
 - Labels cost an expert's time: the master weaver named 100 photographs per pattern
-- This morning's network, trained from scratch on those 800: **0.48** on the test set
+- This morning's network, trained from scratch (from random weights) on those 800
 
 **0.48** test accuracy, small network from scratch on 800 photographs (supplied run, 60 seconds)
 
@@ -179,13 +184,13 @@ Train a small convolutional network on the catalogue photographs from a supplied
 
 #### [day2#pretrained-backbone] Someone has already trained the filters on a million photographs
 
-*Pretrained backbones*
+*Someone else's training*
 
-- A **backbone** is a network trained on a large, general image set, published as a file of weights
+- A backbone is a pretrained network: trained beforehand on a large, general image set, published as a file of weights
 - Early layers: edges, colours. Middle: textures, repeated shapes. Last layer: that set's own classes
-- The early and middle layers **transfer**: every image task needs them
+- Reusing the early and middle layers for a new task is transfer learning: every image task needs them
 
-- **In the lab: ResNet-18.** 11.7 million weights, 11.2 million without its 1,000-class head, trained on ImageNet-1k (1.28 million photographs, 1,000 everyday classes). A 45 MB download, loaded with one line (torchvision; the same weights are in timm).
+- **In the lab: ResNet-18.** 11.7 million weights, 11.2 million without its 1,000-class last layer, trained on ImageNet-1k (1.28 million photographs, 1,000 everyday classes). A 45 MB download, loaded with one line (torchvision; the same weights are in timm).
 
 #### [day2#remove-head] Remove the last layer and the network returns 512 features
 
@@ -200,19 +205,19 @@ with torch.no_grad():
     features = m(prepare(X))   # (N, 512)
 ```
 
-- The 1,000-class layer is the only part about ImageNet's classes
+- The last, 1,000-class layer, the head, is the only part about ImageNet's classes
 - Everything before it becomes a fixed function: photograph in, 512 numbers out
-- **Frozen**: evaluation mode, no gradients, nothing trained
+- Frozen: no gradients, nothing trained; the backbone also runs in evaluation mode
 
 #### [day2#prepare-as-trained] Feed a backbone what it was trained on
 
 *Preprocessing*
 
-- **Normalise** each colour channel with the mean and standard deviation of the backbone's training set
+- **Standardise** each colour channel with the mean and standard deviation of the backbone's training set
 - **Resize** towards the size it was trained at: its filters expect motifs of a certain size in pixels
 - These numbers belong to the weights; they are published with them
 
-> **What goes wrong.** Raw pixels in [0, 1] fed to a backbone raise no error. The features are just worse, by a little or by a lot. It is the quiet kind of fault from yesterday's list.
+> **What goes wrong.** Raw pixels in [0, 1] fed to a backbone raise no error. The features are just worse, by a little or by a lot: yesterday's quiet kind of fault.
 
 #### [day2#linear-probe] One linear layer on frozen features is the cheapest transfer
 
@@ -229,12 +234,12 @@ with torch.no_grad():
 
 #### [day2#where-features-come-from] A backbone carries the terms of the data it was trained on
 
-*Provenance*
+*Two layers of terms*
 
-- **The code and the weights file.** torchvision is under a BSD 3-clause licence, and the model card of these ResNet-18 weights states the same licence.
+- **The code and the weights file.** torchvision is under a BSD 3-clause licence, and the model card (the page published with the weights) states the same licence.
 - **The training data.** ImageNet's terms of access allow non-commercial research and educational use. Whether weights trained on it may be used in a shop is a question for the licensing and data protection officer, not for the engineer alone.
 
-> **The habit for the capstone.** For every model and dataset: its licence, where it came from, and who checked. Day 4 turns this into a column of the model-choice table.
+> **The habit for the capstone.** For every model and dataset: its licence, its provenance (where it came from), and who checked. Day 4 makes this a column of the model-choice table.
 
 #### [day2#check-frozen] Which statistics?
 
@@ -272,15 +277,17 @@ Extract features from the 800 labelled images with a pretrained image model and 
 - Apply augmentation that keeps the label true
 - Compare frozen features, partial fine-tuning and training from scratch on one test set
 
+Course map: Day 2 of 4, session 3 of 4
+
 #### [day2#three-options] Three ways to use 800 labels, from least to most trained
 
 *The choice*
 
 - **Frozen features.** Train only a new head. Seconds. Cannot damage the backbone, cannot adapt it either.
-- **Partial fine-tuning.** Also train the last block or two. The most task-specific layers adapt; the general ones stay.
+- **Partial fine-tuning.** Fine-tuning trains pretrained weights further. Here: the head and the last block (group of layers) or two.
 - **Full fine-tuning.** Train everything at a small rate. The most capacity to adapt, and to overfit little data.
 
-> **Rule of thumb.** The less data you have and the closer your images are to the backbone's, the more you freeze. Then measure: the rule is a starting point.
+> **Rule of thumb.** The less data you have and the closer your images are to the backbone's, the more you freeze. Then measure.
 
 #### [day2#freezing-in-code] A frozen weight has no gradient and is never updated
 
@@ -296,7 +303,7 @@ for p in m.fc.parameters():
     p.requires_grad = True
 ```
 
-**75%** of ResNet-18's weights, without the head, sit in its last block: 8.4 of 11.2 million (Lab 2.3)
+**75%** of ResNet-18's weights, without the head, sit in its last block: 8.4 of 11.2 million
 
 "Only the last block" is still 8 million numbers fitted to 800 photographs.
 
@@ -319,7 +326,7 @@ optimiser = torch.optim.Adam([
 
 #### [day2#augmentation] Augmentation is extra data that costs no labels, if it keeps the label true
 
-*Augmentation*
+*Changed copies*
 
 - **Safe for these patterns.** Flips, small shifts, a rotation, a change of colours: a flipped chevron is a chevron, and the class does not depend on colour.
 - **Not safe everywhere.** Flip a photograph of text or of a left-hand glove and the label is wrong. A heavy blur can turn a wave into a stripe.
@@ -327,9 +334,9 @@ optimiser = torch.optim.Adam([
 - Applied to each batch in **training** only, with new random choices every time
 - The validation and test photographs are never augmented
 
-#### [day2#results-table] Transfer bought 30 points; fine-tuning added one more
+#### [day2#results-table] What did transfer buy, and what did fine-tuning add?
 
-*What the lab measured*
+*Transfer, measured*
 
 | 800 labelled photographs, same 1,000 test photographs | Test accuracy | Weights trained | Seconds |
 | --- | --- | --- | --- |
@@ -337,7 +344,7 @@ optimiser = torch.optim.Adam([
 | Frozen features + linear layer | 0.774 | 4,104 | 24 |
 | Last block fine-tuned, with augmentation | 0.788 | 8,397,832 | 102 |
 
-> **Read all three columns.** The last row is the best by 1.4 points, for four times the training time and 2,000 times the trained weights. On 1,000 test photographs, 1.4 points is 14 photographs.
+> **Transfer bought 30 points; fine-tuning, 1.4 more**, for four times the time and 2,000 times the trained weights. On 1,000 test photographs, 1.4 points is 14 photographs.
 
 #### [day2#when-finetuning-pays] Fine-tuning pays more when the new images differ more
 
@@ -346,9 +353,9 @@ optimiser = torch.optim.Adam([
 - Close to the backbone's data, little data: **frozen features** are hard to beat
 - Far from it (medical scans, satellite images, microscope slides), more data: **unfreeze more**
 - Always keep the frozen-feature result as the row to beat: it costs seconds
-- A time budget is part of the task: this outcome says "a laptop CPU time budget"
+- A time budget is part of the task: here, a laptop processor's
 
-> **Going further.** Vision-language models and grounding in pixels are AE-408; export and small on-device models are AE-206.
+Further: models that read images and text together, AE-408; small models on devices, AE-206.
 
 #### [day2#check-finetune] What went wrong in the first epoch?
 
@@ -385,19 +392,23 @@ Fine-tune the last block with augmentation on 800 images and compare with the su
 - Inspect the most confident errors and sort them by cause
 - Find near-duplicates between training and test images and report accuracy without them
 
+Course map: Day 2 of 4, session 4 of 4
+
 #### [day2#one-number-hides] "0.79" answers none of the director's next three questions
 
 *Evaluation*
 
-- **Which patterns?** Is it 0.79 on every class, or perfect on six and guessing on two? The confusion matrix.
+- **Which patterns?** Is it 0.79 on every class, or perfect on six and guessing on two? The confusion matrix: true labels against predictions.
 - **What kind of errors?** Hard photographs, a systematic confusion, or labels that are wrong? The confident errors.
 - **Can I trust the test?** Has the model seen some test photographs before? The duplicate check.
 
 #### [day2#confusion-matrix] Two pairs of classes hold most of the errors
 
-*The confusion matrix*
+*Reading the matrix*
 
-| Labelled as | Photographs | Right | Most often mistaken for |
+> **Recap.** Recall: the share of the relevant items found. Precision: the share of found items that are relevant.
+
+| Labelled as | Photographs | Recall | Most often mistaken for |
 | --- | --- | --- | --- |
 | chevron | 127 | 0.50 | wave (62 times) |
 | dot | 143 | 0.69 | diamond (30 times) |
@@ -407,7 +418,7 @@ Fine-tune the last block with augmentation on 800 images and compare with the su
 
 > **Read the direction.** Chevrons are called waves four times as often as waves are called chevrons: at 48 pixels a zigzag's corners blur into curves, and the model's default between the two is "wave".
 
-#### [day2#confident-errors] Five of the ten most confident errors were wrong labels
+#### [day2#confident-errors] What do the model's most confident errors show?
 
 *Confident errors*
 
@@ -416,15 +427,15 @@ Figure: The ten test photographs on which the model was most confidently wrong, 
 - Sort the wrong predictions by the model's confidence
 - Look at the top ten, one by one
 - Either the model learnt something wrong, or **the label is wrong**
-- The test set held 12 wrong labels; the model disagreed with 11 of them
+- Five of the ten were wrong labels; of the 12 in the test set, the model disagreed with 11
 
 #### [day2#near-duplicates] The same photograph in training and in test is not a test
 
-*Near-duplicates*
+*Twins across the split*
 
 Figure: Top: test. Bottom: its nearest training photograph. Four re-uploads, then two honest look-alikes.
 
-- Makers upload a photograph twice; a random split puts one copy on each side
+- Makers upload a photograph twice; a random split puts one copy on each side: a near-duplicate pair
 - Fingerprint every image, compare test against training
 - Sorted similarities: 0.999, 0.998, 0.997, then a drop to 0.972
 - **40** test photographs above 0.985
@@ -458,7 +469,7 @@ Figure: Top: test. Bottom: its nearest training photograph. Four re-uploads, the
 - A. Add the photograph to the training set with its label and fine-tune again
 - B. Send it to the owner of the labels and count such cases
 - C. Delete the photograph from the test set and report the new accuracy
-- D. Lower the model's confidence with a threshold so that it abstains here
+- D. Add a confidence cut-off so that the model abstains here
 
 #### [day2#lab-2-4] Errors and near-duplicates
 
@@ -486,4 +497,4 @@ Build a confusion matrix for the fine-tuned model, inspect its ten most confiden
 
 *Next*
 
-From pixels to text: tokens, attention, and a search over the cooperative's bilingual catalogue. Unfinished labs can be finished at home.
+From pixels to text: how a model reads words, and a search over the cooperative's bilingual catalogue. Unfinished labs can be finished at home.

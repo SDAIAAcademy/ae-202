@@ -1,7 +1,7 @@
 ---
 course: "Deep Learning and Generative AI Fundamentals"
 code: "AE-202"
-version: "2027.3.0"
+version: "2027.4.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ae-202/index.html"
@@ -226,4 +226,4 @@ A small model for one cooperative use case (image classifier, bilingual search o
 
 SDAIA Academy · AI Engineering Track · Deep Learning and Generative AI Fundamentals
 
-Course version 2027.3.0 · engine 1.0.5 · built 2026-12-15 · commit c9cef4e
+Course version 2027.4.0 · engine 1.1.1 · built 2026-12-15 · commit d998377

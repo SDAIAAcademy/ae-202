@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.0.5",
+  "engine": "1.1.1",
   "build": {
-    "at": "2026-12-15T06:44:26Z",
-    "version": "2027.3.0",
-    "commit": "c9cef4e"
+    "at": "2026-12-15T23:55:31Z",
+    "version": "2027.4.0",
+    "commit": "d998377"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "ae-202",
     "code": "AE-202",
-    "version": "2027.3.0",
+    "version": "2027.4.0",
     "title": "Deep Learning and Generative AI Fundamentals",
     "tagline": "Train, debug, adapt and measure small deep learning and generative models, and choose a model family with evidence",
     "description": "Participants go from tensors to a working generative model and learn what each layer of the stack does. For a fictional crafts cooperative they write a training loop by hand, debug a network that will not learn, adapt a pretrained image model to synthetic textile images, implement attention for a toy sequence, build bilingual semantic search with sentence embeddings, and generate text with a small open-weight model while varying sampling settings. They finish by comparing model families on quality, size, latency, licence and cost for three of the cooperative's use cases.",

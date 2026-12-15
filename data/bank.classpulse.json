@@ -64,16 +64,16 @@
       "explanation": "The gradient for W must have the shape of W, (64, 8). Only a.T @ dz, (64, 32) times (32, 8), has it.",
       "misconceptions": [
         "Gives shape (32, 64): this is the gradient passed back to a, not the one for W",
-        "The shapes (32, 64) and (32, 8) cannot be multiplied: the batch axis must be summed away, which needs the transpose",
+        "The shapes (32, 64) and (32, 8) cannot be multiplied: the axis of 32 examples must be summed away, which needs the transpose",
         "",
         "Gives shape (8,): this is the gradient for the bias b"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000,
-      "slide": 13
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000,
+      "slide": 15
     },
     {
       "id": "check-zero-grad-q1",
@@ -107,9 +107,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000,
-      "slide": 23
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000,
+      "slide": 25
     },
     {
       "id": "check-curve-q1",
@@ -143,9 +143,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000,
-      "slide": 33
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000,
+      "slide": 35
     },
     {
       "id": "check-one-batch-q1",
@@ -179,9 +179,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000,
-      "slide": 43
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000,
+      "slide": 45
     },
     {
       "id": "review-day1-q1",
@@ -215,8 +215,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000,
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000,
       "slide": 3
     },
     {
@@ -251,8 +251,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000,
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000,
       "slide": 12
     },
     {
@@ -282,13 +282,13 @@
         "",
         "Statistics of the test set are information that will not exist for one new photograph on the upload page",
         "The ImageNet statistics belong to the pixels entering the backbone, not to the 512 features leaving it",
-        "Pooling the two sets lets the test data shape the preprocessing, which is a leak"
+        "Combining the two sets lets the test data shape the preprocessing, which is a leak"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000,
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000,
       "slide": 21
     },
     {
@@ -323,8 +323,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000,
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000,
       "slide": 30
     },
     {
@@ -335,7 +335,7 @@
         "Add the photograph to the training set with its label and fine-tune again",
         "Send it to the owner of the labels and count such cases",
         "Delete the photograph from the test set and report the new accuracy",
-        "Lower the model's confidence with a threshold so that it abstains here"
+        "Add a confidence cut-off so that the model abstains here"
       ],
       "key": {
         "indices": [
@@ -354,13 +354,13 @@
         "The model was right; training it towards a wrong label would make it worse",
         "",
         "Silently dropping test items you disagree with makes the test set a matter of opinion; the label owner decides, and the change is recorded",
-        "A threshold on confidence would hide exactly the cases that reveal label faults"
+        "A cut-off on confidence would hide exactly the cases that reveal label faults"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000,
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000,
       "slide": 39
     },
     {
@@ -395,8 +395,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000,
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000,
       "slide": 3
     },
     {
@@ -431,8 +431,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000,
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000,
       "slide": 13
     },
     {
@@ -467,8 +467,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000,
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000,
       "slide": 22
     },
     {
@@ -503,8 +503,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000,
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000,
       "slide": 31
     },
     {
@@ -539,8 +539,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000,
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000,
       "slide": 40
     },
     {
@@ -575,8 +575,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000,
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000,
       "slide": 3
     },
     {
@@ -611,8 +611,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000,
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000,
       "slide": 13
     },
     {
@@ -647,8 +647,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000,
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000,
       "slide": 24
     },
     {
@@ -683,8 +683,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000,
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000,
       "slide": 34
     },
     {
@@ -719,8 +719,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000,
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000,
       "slide": 43
     },
     {
@@ -755,8 +755,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000
     },
     {
       "id": "q-gradient-01",
@@ -779,8 +779,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000
     },
     {
       "id": "q-gradient-02",
@@ -788,7 +788,7 @@
       "prompt": "The junior engineer calls backward() on the same loss two times in a row and prints the gradient of a weight after each call. The second value is twice the first. Why?",
       "options": [
         "The new gradient was added to the stored one",
-        "The learning rate was applied twice by the optimiser",
+        "The weight update was applied twice",
         "The loss was computed on two batches",
         "The gradient was rounded in 32 bits"
       ],
@@ -814,8 +814,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000
     },
     {
       "id": "q-shapes-01",
@@ -849,9 +849,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000,
-      "slide": 11
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000,
+      "slide": 13
     },
     {
       "id": "q-loop-01",
@@ -877,8 +877,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000
     },
     {
       "id": "q-loop-02",
@@ -912,8 +912,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000
     },
     {
       "id": "q-loop-03",
@@ -947,8 +947,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000
     },
     {
       "id": "q-loop-04",
@@ -982,9 +982,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000,
-      "slide": 19
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000,
+      "slide": 21
     },
     {
       "id": "q-rate-01",
@@ -1018,8 +1018,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000
     },
     {
       "id": "q-batch-01",
@@ -1053,8 +1053,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000
     },
     {
       "id": "q-dropout-01",
@@ -1088,8 +1088,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000
     },
     {
       "id": "q-rate-02",
@@ -1123,9 +1123,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000,
-      "slide": 27
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000,
+      "slide": 29
     },
     {
       "id": "q-debug-01",
@@ -1159,8 +1159,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000
     },
     {
       "id": "q-debug-02",
@@ -1194,8 +1194,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000
     },
     {
       "id": "q-debug-03",
@@ -1229,8 +1229,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000
     },
     {
       "id": "q-debug-04",
@@ -1264,8 +1264,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000
     },
     {
       "id": "q-debug-05",
@@ -1299,8 +1299,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000
     },
     {
       "id": "q-order-01",
@@ -1334,8 +1334,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000
     },
     {
       "id": "q-debug-06",
@@ -1345,7 +1345,7 @@
         "The learning rate is too high and each jump is a divergence; lower it to 0.001 as proposed",
         "Each run of batches holds one pattern; shuffle the photographs every epoch, keeping each label with its photograph",
         "Photographs and labels are paired wrongly, so the network learns noise; rebuild the labels from the folder names",
-        "The network is too small for eight patterns; add a convolution block, since 0.13 means it learnt nothing"
+        "The network is too small for eight patterns; add a layer, since 0.13 means it learnt nothing"
       ],
       "key": {
         "indices": [
@@ -1369,9 +1369,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000,
-      "slide": 41
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000,
+      "slide": 43
     },
     {
       "id": "q-conv-01",
@@ -1394,8 +1394,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000,
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000,
       "unit": "weights"
     },
     {
@@ -1430,8 +1430,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000
     },
     {
       "id": "q-conv-03",
@@ -1465,8 +1465,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000
     },
     {
       "id": "q-conv-04",
@@ -1500,8 +1500,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000,
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000,
       "slide": 8
     },
     {
@@ -1525,8 +1525,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000,
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000,
       "unit": "weights"
     },
     {
@@ -1561,8 +1561,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000
     },
     {
       "id": "q-frozen-03",
@@ -1596,8 +1596,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000
     },
     {
       "id": "q-frozen-04",
@@ -1631,8 +1631,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000,
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000,
       "slide": 19
     },
     {
@@ -1667,8 +1667,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000
     },
     {
       "id": "q-finetune-02",
@@ -1702,8 +1702,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000
     },
     {
       "id": "q-finetune-03",
@@ -1737,8 +1737,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000
     },
     {
       "id": "q-finetune-04",
@@ -1772,8 +1772,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000,
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000,
       "slide": 28
     },
     {
@@ -1797,8 +1797,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000
     },
     {
       "id": "q-eval-02",
@@ -1832,8 +1832,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000
     },
     {
       "id": "q-eval-03",
@@ -1867,8 +1867,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000
     },
     {
       "id": "q-eval-04",
@@ -1902,8 +1902,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000,
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000,
       "slide": 34
     },
     {
@@ -1938,8 +1938,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000
     },
     {
       "id": "q-token-02",
@@ -1973,8 +1973,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000
     },
     {
       "id": "q-token-03",
@@ -2008,13 +2008,13 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000
     },
     {
       "id": "q-normalise-01",
       "type": "single",
-      "prompt": "The search normalises every Arabic description before indexing: alef forms to bare alef, ta marbuta to ha, alef maqsura to ya, tatweel and short vowels removed. Queries are sent to the search as typed. On 40 queries typed with full short vowels, recall at 5 is 0.20; on the same 40 queries typed without vowels it is 0.45. What is the most likely cause, and the fix?",
+      "prompt": "The search normalises every Arabic description before indexing: alef forms to bare alef, ta marbuta to ha, alef maqsura to ya, tatweel and short vowels removed. Queries are sent to the search as typed. On 40 queries typed with full short vowels, the first five results hold 20% of the relevant descriptions; on the same 40 queries typed without vowels, 45%. What is the most likely cause, and the fix?",
       "options": [
         "The queries skip the normaliser; apply the same function to every query as to the catalogue",
         "The vowel marks carry meaning the catalogue lacks; add short vowels to all 4,000 descriptions",
@@ -2037,14 +2037,14 @@
       "misconceptions": [
         "",
         "Both sides must be folded the same way; adding vowels to the catalogue creates new mismatches",
-        "The same queries without vowels reach 0.45, so Arabic itself is not the problem",
+        "The same queries without vowels reach 45%, so Arabic itself is not the problem",
         "The failing queries are the vowelled ones, which the index never sees in that form"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000,
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000,
       "slide": 10
     },
     {
@@ -2079,8 +2079,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000,
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000,
       "slide": 11
     },
     {
@@ -2115,8 +2115,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000
     },
     {
       "id": "q-attention-02",
@@ -2150,8 +2150,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000
     },
     {
       "id": "q-attention-03",
@@ -2185,8 +2185,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000
     },
     {
       "id": "q-attention-04",
@@ -2220,8 +2220,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000,
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000,
       "slide": 18
     },
     {
@@ -2245,8 +2245,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000
     },
     {
       "id": "q-embed-01",
@@ -2280,8 +2280,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000
     },
     {
       "id": "q-embed-02",
@@ -2315,8 +2315,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000
     },
     {
       "id": "q-recall-02",
@@ -2350,8 +2350,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000,
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000,
       "slide": 29
     },
     {
@@ -2386,8 +2386,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000
     },
     {
       "id": "q-search-02",
@@ -2421,8 +2421,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000
     },
     {
       "id": "q-search-03",
@@ -2456,8 +2456,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000
     },
     {
       "id": "q-search-04",
@@ -2491,8 +2491,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000,
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000,
       "slide": 37
     },
     {
@@ -2527,8 +2527,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000
     },
     {
       "id": "q-temp-01",
@@ -2562,8 +2562,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000
     },
     {
       "id": "q-nucleus-01",
@@ -2586,8 +2586,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000,
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000,
       "unit": "tokens"
     },
     {
@@ -2622,8 +2622,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000
     },
     {
       "id": "q-decode-01",
@@ -2658,8 +2658,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000,
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000,
       "slide": 11
     },
     {
@@ -2694,8 +2694,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000,
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000,
       "slide": 10
     },
     {
@@ -2730,8 +2730,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000
     },
     {
       "id": "q-fewshot-01",
@@ -2765,8 +2765,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000
     },
     {
       "id": "q-fewshot-02",
@@ -2800,8 +2800,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000
     },
     {
       "id": "q-tuning-01",
@@ -2835,8 +2835,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000,
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000,
       "slide": 18
     },
     {
@@ -2871,8 +2871,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000,
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000,
       "slide": 28
     },
     {
@@ -2907,8 +2907,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000,
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000,
       "slide": 29
     },
     {
@@ -2943,8 +2943,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000,
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000,
       "slide": 28
     },
     {
@@ -2979,8 +2979,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000,
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000,
       "slide": 31
     },
     {
@@ -3016,8 +3016,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000,
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000,
       "slide": 27
     },
     {
@@ -3052,8 +3052,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000
     },
     {
       "id": "q-choice-02",
@@ -3087,8 +3087,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000
     },
     {
       "id": "q-choice-03",
@@ -3111,8 +3111,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000,
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000,
       "unit": "riyals"
     },
     {
@@ -3147,8 +3147,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000
     },
     {
       "id": "q-choice-05",
@@ -3182,8 +3182,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000
     },
     {
       "id": "q-choice-06",
@@ -3217,8 +3217,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797317066000,
-      "updatedAt": 1797317066000,
+      "createdAt": 1797378931000,
+      "updatedAt": 1797378931000,
       "slide": 42
     }
   ]

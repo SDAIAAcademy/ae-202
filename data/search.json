@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.0.5",
+  "engine": "1.1.1",
   "build": {
-    "at": "2026-12-15T06:44:26Z",
-    "version": "2027.3.0",
-    "commit": "c9cef4e"
+    "at": "2026-12-15T23:55:31Z",
+    "version": "2027.4.0",
+    "commit": "d998377"
   },
   "lang": "en",
   "dir": "ltr",
@@ -29,98 +29,116 @@
     },
     {
       "deck": "day1",
-      "id": "case-study",
+      "id": "course-map",
       "n": 3,
       "session": 0,
+      "title": "The course at a glance",
+      "text": "Deep Learning and Generative AI Fundamentals The course at a glance Day 1 You are here Tensors and training Tensors, shapes and gradients Lab 1.1 Writing the training loop Lab 1.2 Learning rates, batches and regularisation Lab 1.3 When training goes wrong Lab 1.4 Day 2 Vision and transfer Convolutions and what they detect Lab 2.1 Pretrained backbones Lab 2.2 Fine-tuning with little data Lab 2.3 Evaluating a deep model Lab 2.4 Day 3 Transformers and embeddings Tokens, including Arabic Lab 3.1 Attention step by step Lab 3.2 Sentence embeddings Lab 3.3 Multilingual search and its failures Lab 3.4 Day 4 Generation and model choice Sampling mechanics Lab 4.1 From base models to assistants Lab 4.2 Output heads, losses and thresholds Lab 4.3 Choosing a model family Lab 4.4 Capstone A small model for the cooperative, defended live",
+      "href": "../slides/day1.html#course-map"
+    },
+    {
+      "deck": "day1",
+      "id": "case-study",
+      "n": 4,
+      "session": 0,
       "title": "One cooperative, three small models",
-      "text": "The case study One cooperative, three small models The pattern classifier Names the pattern in a photograph: eight classes. Days 1 and 2. The catalogue search Searches 4,000 Arabic and English descriptions. Day 3. The description drafter A small language model that writes one product line. Day 4. A fictional cooperative of weavers and basket makers. All data is synthetic, from fixed seeds. You are its junior machine learning engineer.",
+      "text": "The case study One cooperative, three small models The pattern classifier Names the pattern in a photograph. Days 1 and 2. The catalogue search Searches 4,000 Arabic and English descriptions. Day 3. The description drafter A small language model that writes one product line. Day 4. A fictional cooperative of weavers and basket makers. All data is synthetic. You are its junior machine learning engineer.",
       "href": "../slides/day1.html#case-study"
     },
     {
       "deck": "day1",
       "id": "what-you-keep",
-      "n": 4,
+      "n": 5,
       "session": 0,
       "title": "Each day removes one layer of magic",
-      "text": "The week Each day removes one layer of magic Day 1 Tensors and training the loop, by hand Day 2 Vision and transfer 800 labels are enough Day 3 Transformers and embeddings tokens, attention, search Day 4 Generation and choice sampling, heads, licences Day 5 is yours: a small model for one use case, defended live.",
+      "text": "The week Each day removes one layer of magic Day 1 Tensors and training the loop, by hand Day 2 Vision and transfer 800 labels are enough Day 3 Transformers and embeddings text as numbers, and a search Day 4 Generation and model choice writing text, choosing a model",
       "href": "../slides/day1.html#what-you-keep"
     },
     {
       "deck": "day1",
       "id": "s1",
-      "n": 5,
+      "n": 6,
       "session": 1,
       "title": "Tensors, shapes and gradients",
-      "text": "Session 1 Tensors, shapes and gradients Predict the shape of a result before running the code Compute the gradients of a two-layer network with the chain rule Check a hand-computed gradient against automatic differentiation 01",
+      "text": "Session 1 Tensors, shapes and gradients Predict the shape of a result before running the code Compute the gradients of a two-layer network with the chain rule Check a hand-computed gradient against automatic differentiation 01 Day 1 Tensors and training You are here Day 2 Vision and transfer Day 3 Transformers and embeddings Day 4 Generation and model choice Capstone",
       "href": "../slides/day1.html#s1"
     },
     {
       "deck": "day1",
+      "id": "course-assumes",
+      "n": 7,
+      "session": 1,
+      "title": "What this course assumes you know",
+      "text": "Before we start What this course assumes you know A model is fitted on the training set, tuned on the validation set, and scored once on the test set. A gradient says, for each weight, how fast the loss rises when that weight grows. The chain rule multiplies the local derivatives along a computation: how its output changes with its input. The softmax turns a row of scores into probabilities: each positive, together adding up to 1. Depth: AE-201, FN-103 and the pre-work notebook.",
+      "href": "../slides/day1.html#course-assumes"
+    },
+    {
+      "deck": "day1",
       "id": "tensor-is-array",
-      "n": 6,
+      "n": 8,
       "session": 1,
       "title": "A tensor is an array with a shape, a number format and a device",
-      "text": "What a tensor is A tensor is an array with a shape, a number format and a device Shape : how many axes, how long each one is Number format : 32-bit floats by default Device : the processor or a graphics processor It can remember how it was computed X.shape # torch.Size([4, 576]) X.dtype # torch.float32 X.device # cpu W1.requires_grad # True At the cooperative. Four grey swatches of 24 by 24 pixels: shape (4, 576).",
+      "text": "The data structure A tensor is an array with a shape, a number format and a device Shape : how many axes, how long each one is Number format : 32-bit floats by default Device : the processor or a graphics processor It can remember how it was computed X.shape # torch.Size([4, 576]) X.dtype # torch.float32 X.device # cpu W1.requires_grad # True At the cooperative. Four grey swatches of 24 by 24 pixels: shape (4, 576).",
       "href": "../slides/day1.html#tensor-is-array"
     },
     {
       "deck": "day1",
       "id": "swatches",
-      "n": 7,
+      "n": 9,
       "session": 1,
       "title": "Eight patterns, laid straight on the sorting table",
-      "text": "Today's data Eight patterns, laid straight on the sorting table 4,000 synthetic swatches: 3,000 to train, 500 to validate, 500 to test. Grey, 24 by 24 pixels, 576 numbers each.",
+      "text": "Today's data Eight patterns, laid straight on the sorting table 4,000 synthetic swatches: 3,000 to train, 500 to validate, 500 to test.",
       "href": "../slides/day1.html#swatches"
     },
     {
       "deck": "day1",
       "id": "shapes-first",
-      "n": 8,
+      "n": 10,
       "session": 1,
       "title": "Predict the shape before you run the line",
-      "text": "Shapes Predict the shape before you run the line Operation Shapes in Shape out X @ W1 (4, 576) and (576, 5) (4, 5) X @ W1 + b1 (4, 5) and (5,) (4, 5) X.mean(axis=0) (4, 576) (576,) X.mean(axis=1, keepdims=True) (4, 576) (4, 1) X - X.mean(axis=1) (4, 576) and (4,) an error What goes wrong. Most deep learning bugs are shape bugs that do not raise an error: a shape of (4,) against (4, 1) broadcasts to (4, 4) and trains on nonsense.",
+      "text": "Shapes Predict the shape before you run the line Operation Shapes in Shape out X @ W1 (4, 576) and (576, 5) (4, 5) X @ W1 + b1 (4, 5) and (5,) (4, 5) X.mean(axis=0) (4, 576) (576,) X.mean(axis=1, keepdims=True) (4, 576) (4, 1) X - X.mean(axis=1) (4, 576) and (4,) an error What goes wrong. Most deep learning bugs are shape bugs that raise no error and train on nonsense.",
       "href": "../slides/day1.html#shapes-first"
     },
     {
       "deck": "day1",
       "id": "broadcasting-rule",
-      "n": 9,
+      "n": 11,
       "session": 1,
-      "title": "Shapes align from the right; a size of 1 stretches",
-      "text": "Broadcasting Shapes align from the right; a size of 1 stretches Works (4, 576) with (576,): the last axes match, the vector is repeated over the 4 rows. (4, 576) with (4, 1): the 1 stretches over the 576 columns. Fails, or worse (4, 576) with (4,): 576 against 4, an error. (4,) with (4, 1): no error, a (4, 4) table nobody asked for. Habit. Print .shape after every new line until the shapes are boring.",
+      "title": "Broadcasting: shapes align from the right; a size of 1 stretches",
+      "text": "When shapes differ Broadcasting: shapes align from the right; a size of 1 stretches Works (4, 576) with (576,): the last axes match, the vector is repeated over the 4 rows. (4, 576) with (4, 1): the 1 stretches over the 576 columns. Fails, or worse (4, 576) with (4,): 576 against 4, an error. (4,) with (4, 1): no error, a (4, 4) table nobody asked for. Habit. Print .shape after every new line until the shapes are boring.",
       "href": "../slides/day1.html#broadcasting-rule"
     },
     {
       "deck": "day1",
       "id": "two-layer-network",
-      "n": 10,
+      "n": 12,
       "session": 1,
       "title": "Two layers: multiply, bend, multiply, compare",
-      "text": "The network of today Two layers: multiply, bend, multiply, compare Input X: (N, 576) → Layer 1 z1 = X W1 + b1, then relu → Layer 2 z2 = h W2 + b2: eight scores → Loss softmax, then −log p of the true class The eight raw scores are called logits; softmax turns them into probabilities Cross-entropy is the mean of −log p(true class): 0 when certain and right, ln 8 = 2.08 when guessing among eight",
+      "text": "The network of today Two layers: multiply, bend, multiply, compare Input X: (N, 576) → Layer 1 z1 = X W1 + b1, then the activation relu: negatives to 0 → Layer 2 z2 = h W2 + b2: eight scores → Loss softmax, then −log p of the true class The eight raw scores are the logits; the softmax turns them into probabilities Cross-entropy is the mean of −log p(true class): 0 when certain and right, ln 8 = 2.08 when guessing among eight",
       "href": "../slides/day1.html#two-layer-network"
     },
     {
       "deck": "day1",
       "id": "chain-rule-backwards",
-      "n": 11,
+      "n": 13,
       "session": 1,
-      "title": "The backward pass is the chain rule, one local step at a time",
-      "text": "Gradients The backward pass is the chain rule, one local step at a time Softmax with cross-entropy: dz2 = (p − onehot) / N Linear layer: dW = a.T @ dz, db = dz.sum(0) Pass back: da = dz @ W.T Relu: the gradient passes where z1 > 0 One rule to check everything A gradient has the shape of its weight: dW1 is (576, 5) because W1 is. You know this. The chain rule of FN-103, written for matrices.",
+      "title": "The backward pass (backpropagation) is the chain rule, one local step at a time",
+      "text": "Gradients The backward pass (backpropagation) is the chain rule, one local step at a time Softmax with cross-entropy: dz2 = (p − onehot) / N Linear layer: dW = a.T @ dz, db = dz.sum(0) Pass back: da = dz @ W.T Relu: the gradient passes where z1 > 0 One rule to check everything A gradient has the shape of its weight: dW1 is (576, 5) because W1 is.",
       "href": "../slides/day1.html#chain-rule-backwards"
     },
     {
       "deck": "day1",
       "id": "autograd-graph",
-      "n": 12,
+      "n": 14,
       "session": 1,
       "title": "The library records the forward pass and replays it backwards",
-      "text": "Automatic differentiation The library records the forward pass and replays it backwards W1 = torch.tensor(w1, requires_grad=True) z2 = torch.relu(X @ W1 + b1) @ W2 + b2 loss = F.cross_entropy(z2, y) loss.backward() W1.grad.shape # (576, 5) Each operation adds a node to a graph backward() applies the local rules from the loss back Gradients add up in .grad until cleared 1e-16 largest gap between hand and autograd in 64-bit numbers (Lab 1.1)",
+      "text": "Gradients by the library The library records the forward pass and replays it backwards W1 = torch.tensor(w1, requires_grad=True) z2 = torch.relu(X @ W1 + b1) @ W2 + b2 loss = F.cross_entropy(z2, y) loss.backward() W1.grad.shape # (576, 5) Each operation adds a node to a graph backward() applies the local rules from the loss back: automatic differentiation (autograd) Gradients add up in .grad until cleared 1e-16 largest gap between hand and autograd in 64-bit numbers",
       "href": "../slides/day1.html#autograd-graph"
     },
     {
       "deck": "day1",
       "id": "check-shapes",
-      "n": 13,
+      "n": 15,
       "session": 1,
       "title": "Which gradient is right?",
       "text": "Checkpoint Which gradient is right? A layer computes z = a @ W + b with a of shape (32, 64) and W of shape (64, 8). You have dz, the gradient of the loss with respect to z. Which line gives the gradient for W? dz @ W.T a @ dz a.T @ dz dz.sum(axis=0)",
@@ -129,7 +147,7 @@
     {
       "deck": "day1",
       "id": "lab-1-1",
-      "n": 14,
+      "n": 16,
       "session": 1,
       "title": "A gradient by hand and by autograd",
       "text": "Lab 1.1 · 25 min A gradient by hand and by autograd Compute the gradients of a two-layer network by hand in NumPy and with automatic differentiation, and compare the numbers. Open in Colab Shapes and broadcasting on a batch of swatches 5 min The forward pass by hand 5 min The backward pass with the chain rule 8 min Automatic differentiation and the comparison 4 min Number formats: 32 and 64 bits 3 min ✱ Stretch: Check one weight with a finite difference",
@@ -138,70 +156,70 @@
     {
       "deck": "day1",
       "id": "s2",
-      "n": 15,
+      "n": 17,
       "session": 2,
       "title": "Writing the training loop",
-      "text": "Session 2 Writing the training loop Write a training step: forward, loss, backward, update Draw mini-batches from a shuffled training set Measure validation loss and accuracy without gradients 02",
+      "text": "Session 2 Writing the training loop Write a training step: forward, loss, backward, update Draw mini-batches from a shuffled training set Measure validation loss and accuracy without gradients 02 Day 1 Tensors and training You are here Day 2 Vision and transfer Day 3 Transformers and embeddings Day 4 Generation and model choice Capstone",
       "href": "../slides/day1.html#s2"
     },
     {
       "deck": "day1",
       "id": "five-lines",
-      "n": 16,
+      "n": 18,
       "session": 2,
       "title": "Every training step is the same five lines",
-      "text": "The training step Every training step is the same five lines logits = model(xb) # 1 forward loss = F.cross_entropy(logits, yb) # 2 loss optimiser.zero_grad() # 3 clear old gradients loss.backward() # 4 backward optimiser.step() # 5 update the weights From a two-layer network to a language model , these five lines do not change. What changes is the model, the data and the loss.",
+      "text": "The training step Every training step is the same five lines logits = model(xb) # 1 forward loss = F.cross_entropy(logits, yb) # 2 loss optimiser.zero_grad() # 3 clear old gradients loss.backward() # 4 backward optimiser.step() # 5 update the weights From this network to a language model , the five lines stay; the model, the data and the loss change.",
       "href": "../slides/day1.html#five-lines"
     },
     {
       "deck": "day1",
       "id": "what-loss-receives",
-      "n": 17,
+      "n": 19,
       "session": 2,
       "title": "Cross-entropy takes logits, not probabilities",
-      "text": "The loss Cross-entropy takes logits, not probabilities F.cross_entropy applies the softmax itself, in a numerically safe way Its inputs: raw scores of shape (N, classes) and class numbers of shape (N,) Give it probabilities and it applies a second softmax: no error, a loss that cannot reach zero 1.27 the loss of a perfect prediction when softmax is applied twice (Lab 1.4)",
+      "text": "The loss Cross-entropy takes logits, not probabilities F.cross_entropy applies the softmax itself, in a numerically safe way Its inputs: raw scores of shape (N, classes) and class numbers of shape (N,) Give it probabilities and it applies a second softmax: no error, a loss that cannot reach zero 1.27 the loss of a perfect prediction when softmax is applied twice",
       "href": "../slides/day1.html#what-loss-receives"
     },
     {
       "deck": "day1",
       "id": "optimiser-rule",
-      "n": 18,
+      "n": 20,
       "session": 2,
       "title": "The optimiser is the rule that turns a gradient into a step",
-      "text": "The optimiser The optimiser is the rule that turns a gradient into a step Gradient descent (SGD) w = w − lr × grad. The learning rate is the step size. Adam Scales each step by running averages of the gradient and its square. A rate of 0.001 works on most small problems. In the labs. Adam in Lab 1.2; plain gradient descent in Labs 1.3 and 1.4.",
+      "text": "From gradient to step The optimiser is the rule that turns a gradient into a step Gradient descent (SGD) w = w − lr × grad: a step against the gradient. The learning rate, lr, is the step size. Adam Scales each step by running averages of the gradient and its square. A rate of 0.001 works on most small problems.",
       "href": "../slides/day1.html#optimiser-rule"
     },
     {
       "deck": "day1",
       "id": "mini-batches",
-      "n": 19,
+      "n": 21,
       "session": 2,
-      "title": "A mini-batch is a noisy, cheap estimate of the full gradient",
-      "text": "Batches A mini-batch is a noisy, cheap estimate of the full gradient All 3,000 swatches per step: an exact gradient, one update per pass 32 swatches per step: a noisy gradient, 94 updates per pass An epoch is one pass over the training set, in a new random order What goes wrong. Inputs shuffled without their labels leave nothing to learn.",
+      "title": "How many swatches per step?",
+      "text": "Batches How many swatches per step? All 3,000 swatches per step: an exact gradient, one update per pass A mini-batch of 32 swatches per step: a noisy, cheap gradient, 94 updates per pass An epoch is one pass over the training set; shuffle before each What goes wrong. Inputs shuffled without their labels leave nothing to learn.",
       "href": "../slides/day1.html#mini-batches"
     },
     {
       "deck": "day1",
       "id": "validation-pass",
-      "n": 20,
+      "n": 22,
       "session": 2,
       "title": "The validation pass measures and must not learn",
-      "text": "Validation The validation pass measures and must not learn model.eval() with torch.no_grad(): logits = model(Xva) loss = F.cross_entropy(logits, yva) acc = (logits.argmax(1) == yva) .float().mean() eval(): layers such as dropout switch to their test behaviour no_grad(): no graph is recorded, saving memory and time Once per epoch, on data the training step never sees",
+      "text": "Validation The validation pass measures and must not learn model.eval() with torch.no_grad(): logits = model(Xva) loss = F.cross_entropy(logits, yva) acc = (logits.argmax(1) == yva) .float().mean() eval(): evaluation mode, where some layers (session 3) switch to their test behaviour no_grad(): no graph is recorded, saving memory and time Once per epoch, on data the training step never sees",
       "href": "../slides/day1.html#validation-pass"
     },
     {
       "deck": "day1",
       "id": "reference-curves",
-      "n": 21,
+      "n": 23,
       "session": 2,
       "title": "Both losses fall together, from chance towards zero",
-      "text": "What a healthy run looks like Both losses fall together, from chance towards zero 0.79 validation accuracy after 12 epochs; chance is 0.125 37,448 weights, Adam at 0.001, batches of 32. Validation loss from 1.99 to 0.70 (Lab 1.2, reference run).",
+      "text": "What a healthy run looks like Both losses fall together, from chance towards zero 37,448 weights, Adam at 0.001, batches of 32. Validation loss from 1.99 to 0.70. 0.79 validation accuracy after 12 epochs; chance is 0.125",
       "href": "../slides/day1.html#reference-curves"
     },
     {
       "deck": "day1",
       "id": "tolerance-not-equality",
-      "n": 22,
+      "n": 24,
       "session": 2,
       "title": "Two correct runs differ; say by how much they may",
       "text": "Reproducibility Two correct runs differ; say by how much they may Another batch order or seed gives a different path to a similar place Fix the seed to repeat your run; state a tolerance to compare with another Keep each curve as a file, with its settings Experiment tracking (MLflow, TensorBoard) keeps one record per run: settings, curves, code version.",
@@ -210,7 +228,7 @@
     {
       "deck": "day1",
       "id": "check-zero-grad",
-      "n": 23,
+      "n": 25,
       "session": 2,
       "title": "The curve that jumps",
       "text": "Checkpoint The curve that jumps The junior engineer's loop runs. The training loss falls for a few steps, then swings wildly and grows. The step has four lines: forward, loss, loss.backward(), optimiser.step(). What is the most likely cause? Gradients from earlier steps are still added to each new one The model was never put in evaluation mode The batches were not shuffled between epochs The batch size of 32 is too small for this network",
@@ -219,7 +237,7 @@
     {
       "deck": "day1",
       "id": "lab-1-2",
-      "n": 24,
+      "n": 26,
       "session": 2,
       "title": "The training loop",
       "text": "Lab 1.2 · 25 min The training loop Write a training loop with batching, a loss and an optimiser for the textile swatches and plot the loss curves against the reference. Open in Colab Mini-batches from a shuffled order 4 min Model, loss and optimiser 4 min The training step 7 min The validation pass 5 min Curves against the reference 5 min ✱ Stretch: Replace your batching with a library data loader",
@@ -228,16 +246,16 @@
     {
       "deck": "day1",
       "id": "s3",
-      "n": 25,
+      "n": 27,
       "session": 3,
       "title": "Learning rates, batches and regularisation",
-      "text": "Session 3 Learning rates, batches and regularisation Recognise a learning rate that is too low or too high from its curve Explain what dropout and weight decay change Choose a stopping epoch from the validation curve 03",
+      "text": "Session 3 Learning rates, batches and regularisation Recognise a learning rate that is too low or too high from its curve Explain what dropout and weight decay change Choose a stopping epoch from the validation curve 03 Day 1 Tensors and training You are here Day 2 Vision and transfer Day 3 Transformers and embeddings Day 4 Generation and model choice Capstone",
       "href": "../slides/day1.html#s3"
     },
     {
       "deck": "day1",
       "id": "learning-rate-first",
-      "n": 26,
+      "n": 28,
       "session": 3,
       "title": "Tune the learning rate first: it decides whether anything else matters",
       "text": "The learning rate Tune the learning rate first: it decides whether anything else matters 0.001 : flat at 2.08, accuracy 0.11. Too low: the weights barely move 0.1 : falls to 1.23, accuracy 0.62. Usable 3.0 : between 2.4 and 12. Too high: every step overshoots",
@@ -246,7 +264,7 @@
     {
       "deck": "day1",
       "id": "sweep-powers-of-ten",
-      "n": 27,
+      "n": 29,
       "session": 3,
       "title": "Sweep powers of ten, read curves, then refine",
       "text": "How to search Sweep powers of ten, read curves, then refine 1 · Coarse 0.001, 0.01, 0.1, 1: a few epochs each → 2 · Read too low, usable or too high, from the validation curve → 3 · Refine two or three values around the best one Change one setting at a time, from the same starting weights A larger batch gives a less noisy gradient and often tolerates a larger rate",
@@ -255,43 +273,43 @@
     {
       "deck": "day1",
       "id": "overfitting-gap",
-      "n": 28,
+      "n": 30,
       "session": 3,
       "title": "The gap between the two losses is what the network memorised",
-      "text": "Overfitting The gap between the two losses is what the network memorised Training loss keeps falling while the network has capacity to spare Validation loss stops when the rest is particular to the training examples The gap grows with a larger network, less data, more epochs At the cooperative. With 400 swatches and 256 hidden units: training loss 0.52, validation loss 0.95 after 60 epochs. A gap of 0.43 (Lab 1.3).",
+      "text": "Memorising The gap between the two losses is what the network memorised Recap. Overfitting: a model fits its training examples, noise included, better than it fits new data. Training loss keeps falling while the network has capacity to spare Validation loss stops when the rest is particular to the training examples The gap grows with a larger network, less data, more epochs At the cooperative. 400 swatches, 256 hidden units (layer 1's outputs), 60 epochs: training loss 0.52, validation loss 0.95, a gap of 0.43.",
       "href": "../slides/day1.html#overfitting-gap"
     },
     {
       "deck": "day1",
       "id": "dropout-weight-decay",
-      "n": 29,
+      "n": 31,
       "session": 3,
-      "title": "Dropout and weight decay make memorising harder",
-      "text": "Regularisation Dropout and weight decay make memorising harder Dropout In training, each hidden unit is switched off with probability p at every step. Off in evaluation mode. Weight decay Every step pulls each weight a little towards zero. Augmentation Changed copies that keep the label: a flipped or shifted image. Day 2. What goes wrong. Validating with dropout still on. model.eval() prevents it.",
+      "title": "Regularisation makes memorising harder",
+      "text": "Against memorising Regularisation makes memorising harder Dropout In training, each hidden unit is switched off with probability p at every step. Off in evaluation mode. Weight decay Every step pulls each weight a little towards zero. Changed copies A flipped or shifted image that keeps its label. Day 2. What goes wrong. Validating with dropout still on. model.eval() prevents it.",
       "href": "../slides/day1.html#dropout-weight-decay"
     },
     {
       "deck": "day1",
       "id": "regularisation-evidence",
-      "n": 30,
+      "n": 32,
       "session": 3,
-      "title": "The gap shrank; the validation loss hardly moved",
-      "text": "What the lab measured The gap shrank; the validation loss hardly moved 400 swatches, 60 epochs Training loss Validation loss Gap Validation accuracy Plain 0.52 0.95 0.43 0.64 Dropout 0.5 0.86 1.05 0.19 0.68 Weight decay 0.001 0.60 0.93 0.33 0.64 All 3,000 swatches, 12 epochs (Lab 1.2) 0.73 0.70 0 0.79 Read it honestly. Regularisation stops a network from flattering itself. It does not replace the data that is missing.",
+      "title": "What did dropout and weight decay change?",
+      "text": "Regularisation, measured What did dropout and weight decay change? 400 swatches, 60 epochs Training loss Validation loss Gap Validation accuracy Plain 0.52 0.95 0.43 0.64 Dropout 0.5 0.86 1.05 0.19 0.68 Weight decay 0.001 0.60 0.93 0.33 0.64 All 3,000 swatches, 12 epochs 0.73 0.70 0 0.79 The gap shrank; the validation loss hardly moved. Regularisation stops a network from flattering itself. It does not replace missing data.",
       "href": "../slides/day1.html#regularisation-evidence"
     },
     {
       "deck": "day1",
       "id": "early-stopping",
-      "n": 31,
+      "n": 33,
       "session": 3,
       "title": "Keep the weights of the best validation epoch",
-      "text": "When to stop Keep the weights of the best validation epoch Save the weights whenever the validation loss improves Patience : stop after this many epochs without an improvement The stopping epoch is chosen on validation data; the test set is used once In Lab 1.3. Patience 3 keeps epoch 43 (loss 0.98); patience 10 keeps epoch 58 (0.93).",
+      "text": "When to stop Keep the weights of the best validation epoch Save the weights whenever the validation loss improves Patience : stop after this many epochs without an improvement This is early stopping: the epoch is chosen on validation data; the test set is used once Patience 3 keeps epoch 43 (loss 0.98); patience 10 keeps epoch 58 (0.93).",
       "href": "../slides/day1.html#early-stopping"
     },
     {
       "deck": "day1",
       "id": "curve-reading-table",
-      "n": 32,
+      "n": 34,
       "session": 3,
       "title": "Four shapes cover most of what a curve can tell you",
       "text": "Reading curves Four shapes cover most of what a curve can tell you What you see Likely meaning First thing to try Both losses flat at chance Rate far too low, or no signal reaches the network Overfit one batch (session 4) Loss jumps, grows or becomes \"nan\" Rate too high Divide the rate by 10 Training falls, validation rises Overfitting Stop earlier, more data, regularise Both fall slowly and are still falling Not finished, or rate a little low More epochs, or a rate 3 times larger",
@@ -300,7 +318,7 @@
     {
       "deck": "day1",
       "id": "check-curve",
-      "n": 33,
+      "n": 35,
       "session": 3,
       "title": "What would you change first?",
       "text": "Checkpoint What would you change first? A network with 256 hidden units trains on 400 swatches. After 60 epochs the training loss is 0.20 and still falling; the validation loss reached 0.93 at epoch 35 and is now 1.10. Which change addresses what the curves show? Raise the learning rate so that training converges faster Add a second hidden layer of 256 units Train for 60 more epochs until the training loss is near zero Keep the weights of epoch 35 and get more labelled swatches",
@@ -309,7 +327,7 @@
     {
       "deck": "day1",
       "id": "lab-1-3",
-      "n": 34,
+      "n": 36,
       "session": 3,
       "title": "Three learning rates and dropout",
       "text": "Lab 1.3 · 25 min Three learning rates and dropout Run the same model at three learning rates, then with and without dropout on a small training set, and read the curves. Open in Colab Three learning rates, one model 8 min Read the three curves 4 min Dropout and weight decay on 400 swatches 8 min The early-stopping epoch 5 min ✱ Stretch: Repeat one run with batches of 8 and of 256",
@@ -318,16 +336,16 @@
     {
       "deck": "day1",
       "id": "s4",
-      "n": 35,
+      "n": 37,
       "session": 4,
       "title": "When training goes wrong",
-      "text": "Session 4 When training goes wrong Run an overfit-one-batch test and say what its result rules out Find a fault in the loss input, the learning rate and the data order Keep a debugging log that another engineer can follow 04",
+      "text": "Session 4 When training goes wrong Run an overfit-one-batch test and say what its result rules out Find a fault in the loss input, the learning rate and the data order Keep a debugging log that another engineer can follow 04 Day 1 Tensors and training You are here Day 2 Vision and transfer Day 3 Transformers and embeddings Day 4 Generation and model choice Capstone",
       "href": "../slides/day1.html#s4"
     },
     {
       "deck": "day1",
       "id": "silent-failure",
-      "n": 36,
+      "n": 38,
       "session": 4,
       "title": "A broken training script usually runs without an error",
       "text": "Why this is hard A broken training script usually runs without an error Ordinary code fails loudly: an exception, a line number Training code fails quietly: a worse number Faults stack and hide each other: use tests with a known right answer log epoch 1 · train loss 2.130 · val loss 65.4 · val acc 0.124 log epoch 2 · train loss 2.148 · val loss 67.3 · val acc 0.126 log epoch 3 · train loss 2.149 · val loss 31.9 · val acc 0.128",
@@ -336,7 +354,7 @@
     {
       "deck": "day1",
       "id": "overfit-one-batch",
-      "n": 37,
+      "n": 39,
       "session": 4,
       "title": "First, make the network memorise one batch",
       "text": "The cheapest test First, make the network memorise one batch Train on 16 examples alone for a few hundred steps A healthy model, loss and optimiser drive the loss towards zero Seconds, with a known right answer It fails The fault is in the model, the loss or the update. More data will not help. It passes, and full training still fails Those three work. Look at what reaches them: the data pipeline.",
@@ -345,7 +363,7 @@
     {
       "deck": "day1",
       "id": "checklist",
-      "n": 38,
+      "n": 40,
       "session": 4,
       "title": "Five checks, from cheap to expensive",
       "text": "The checklist Five checks, from cheap to expensive Run as found and write down the numbers: is the loss at chance, above it, \"nan\"? Overfit one batch Check the loss on a known case : a perfect prediction must cost about 0 Sweep the learning rate on the one-batch test, in powers of ten Test the pipeline : does every input still travel with its own label? One change at a time, one log line each: what you tested, saw and changed.",
@@ -354,43 +372,43 @@
     {
       "deck": "day1",
       "id": "stacked-faults",
-      "n": 39,
+      "n": 41,
       "session": 4,
-      "title": "A correct fix can leave the test failing",
-      "text": "Stacked faults A correct fix can leave the test failing State of the script One-batch loss after 300 steps Verdict As found 134.2 Fails Loss input fixed, rate still 30 4.4 Fails: another fault Loss input fixed, rate 0.1 0.08 Passes What goes wrong. Undoing a correct fix because the curve did not improve. Keep the fix when its own check passes (a perfect prediction now costs 0), and look for the next fault.",
+      "title": "The loss input is fixed: does the test pass now?",
+      "text": "Stacked faults The loss input is fixed: does the test pass now? State of the script One-batch loss after 300 steps Verdict As found 134.2 Fails Loss input fixed, rate still 30 4.4 Fails: another fault Loss input fixed, rate 0.1 0.08 Passes What goes wrong. Undoing a correct fix because the curve did not improve. Keep it when its own check passes, and look for the next fault.",
       "href": "../slides/day1.html#stacked-faults"
     },
     {
       "deck": "day1",
       "id": "pipeline-test",
-      "n": 40,
+      "n": 42,
       "session": 4,
       "title": "Tag every row and see whether the pairs survive",
-      "text": "The data pipeline Tag every row and see whether the pairs survive tag = torch.arange(40) X = tag.float().unsqueeze(1) for xb, yb in make_batches(X, tag, 8, g): assert torch.equal( xb.squeeze(1).long(), yb) Give the pipeline inputs that are their labels Any batch where they differ is a pipeline bug 2.08 → 1.23 validation loss with two fixes, and with the third (the data order), after 8 epochs (Lab 1.4)",
+      "text": "The data pipeline Tag every row and see whether the pairs survive tag = torch.arange(40) X = tag.float().unsqueeze(1) for xb, yb in make_batches(X, tag, 8, g): assert torch.equal( xb.squeeze(1).long(), yb) Give the pipeline inputs that are their labels Any batch where they differ is a pipeline bug 2.08 → 1.23 validation loss with two fixes, then with the third (the data order), 8 epochs",
       "href": "../slides/day1.html#pipeline-test"
     },
     {
       "deck": "day1",
       "id": "batches-by-class",
-      "n": 41,
+      "n": 43,
       "session": 4,
-      "title": "A loss that falls within each class and jumps at the next",
-      "text": "Another data-order fault A loss that falls within each class and jumps at the next batch 1 32 stripes · loss 1.98 batch 11 32 stripes · loss 0.51 batch 13 32 chevrons · loss 4.35 batch 23 32 chevrons · loss 1.37 epoch 3 val acc 0.14 · 90% of validation swatches called \"dot\" Swatches stored class by class, never shuffled: 87 of 94 batches hold one class Each class starts high and falls: the network learns \"say chevron\", and the next class punishes it Broken pairs look different: every batch loss stays near ln 8",
+      "title": "Read this batch log: what is wrong with the data?",
+      "text": "Reading a batch log Read this batch log: what is wrong with the data? batch 1 32 stripes · loss 1.98 batch 11 32 stripes · loss 0.51 batch 13 32 chevrons · loss 4.35 batch 23 32 chevrons · loss 1.37 epoch 3 val acc 0.14 · 90% of validation swatches called \"dot\" Swatches stored class by class, never shuffled: 87 of 94 batches hold one class Each class starts high and falls: the network learns \"say chevron\", and the next class punishes it Broken pairs look different: every batch loss stays near ln 8",
       "href": "../slides/day1.html#batches-by-class"
     },
     {
       "deck": "day1",
       "id": "batches-by-class-fix",
-      "n": 42,
+      "n": 44,
       "session": 4,
-      "title": "Shuffle the examples, not the batches",
-      "text": "The fix Shuffle the examples, not the batches Same swatches, same network, 3 epochs Classes per batch Validation accuracy Stored order, class by class 1.07 0.14 One-class batches, taken in a new order each epoch 1.07 0.22 Swatches in a new random order each epoch 7.84 0.52 The test. Print the labels of the first three batches. A representative batch looks like the whole training set: most classes, in about their usual shares.",
+      "title": "Which shuffle fixes it?",
+      "text": "The fix Which shuffle fixes it? Same swatches, same network, 3 epochs Classes per batch Validation accuracy Stored order, class by class 1.07 0.14 One-class batches, taken in a new order each epoch 1.07 0.22 Swatches in a new random order each epoch 7.84 0.52 Shuffle the examples, not the batches. Then print the labels of the first three batches: a representative batch looks like the whole training set, most classes in about their usual shares.",
       "href": "../slides/day1.html#batches-by-class-fix"
     },
     {
       "deck": "day1",
       "id": "check-one-batch",
-      "n": 43,
+      "n": 45,
       "session": 4,
       "title": "Where is the fault?",
       "text": "Checkpoint Where is the fault? The junior engineer trains a classifier on ten product categories. On 16 examples the loss reaches 0.02 in 200 steps. On the full training set it stays at 2.30 for 20 epochs, at every learning rate he tries. Where should he look first? At the size of the network: it cannot hold ten categories At the data pipeline: inputs and labels no longer match At the loss function: it cannot reach zero At the learning rate: it needs a finer sweep",
@@ -399,7 +417,7 @@
     {
       "deck": "day1",
       "id": "lab-1-4",
-      "n": 44,
+      "n": 46,
       "session": 4,
       "title": "Three faults in a training script",
       "text": "Lab 1.4 · 25 min Three faults in a training script Find three seeded faults in a broken training script, starting with an overfit-one-batch test, and log each fix. Open in Colab Run the broken script and read its log 3 min The overfit-one-batch test 6 min Fault in the loss input 5 min Fault in the learning rate 4 min Fault in the data order, and the corrected curve 7 min ✱ Stretch: Plant a fourth fault for your neighbour",
@@ -408,7 +426,7 @@
     {
       "deck": "day1",
       "id": "wrap-up",
-      "n": 45,
+      "n": 47,
       "session": 4,
       "title": "Three things to keep",
       "text": "Day 1 · wrap-up Three things to keep Shapes and gradients Predict the shape first. A gradient has the shape of its weight, and autograd computes what you computed by hand. Five lines and two curves Forward, loss, clear, backward, update. Then read the training and validation losses together, against chance. Debug with known answers Overfit one batch first. Keep a correct fix even when the curve stays flat, and log every step.",
@@ -417,7 +435,7 @@
     {
       "deck": "day1",
       "id": "next",
-      "n": 46,
+      "n": 48,
       "session": 4,
       "title": "Day 2: Vision and transfer",
       "text": "Next Day 2: Vision and transfer The network that reached 0.79 on swatches meets the catalogue photographs. Unfinished labs can be finished at home; each one starts from supplied files.",
@@ -456,7 +474,7 @@
       "n": 4,
       "session": 1,
       "title": "Convolutions and what they detect",
-      "text": "Session 1 Convolutions and what they detect Compute a convolution on a small image by hand Count the weights of a convolutional and a fully connected layer Read first-layer filters and feature maps 01",
+      "text": "Session 1 Convolutions and what they detect Compute a convolution on a small image by hand Count the weights of a convolutional and a fully connected layer Read first-layer filters and feature maps 01 Day 1 Tensors and training Day 2 Vision and transfer You are here Day 3 Transformers and embeddings Day 4 Generation and model choice Capstone",
       "href": "../slides/day2.html#s1"
     },
     {
@@ -473,8 +491,8 @@
       "id": "mlp-fails",
       "n": 6,
       "session": 1,
-      "title": "One weight per pixel position cannot learn a pattern that moves",
-      "text": "Yesterday's network on today's data One weight per pixel position cannot learn a pattern that moves 0.15 validation accuracy of a two-layer network with 885,896 weights on the photographs (Lab 2.1). Chance is 0.125; on straight swatches it reached 0.79 A fully connected layer learns \"bright at row 3, column 7\" Shift a stripe by three pixels and every one of those weights is wrong It would need to see each pattern at every position and angle",
+      "title": "What does yesterday's network reach on the photographs?",
+      "text": "One weight per pixel What does yesterday's network reach on the photographs? 0.15 validation accuracy of a two-layer network with 885,896 weights on the photographs. Chance is 0.125; on straight swatches it reached 0.79 A fully connected layer, yesterday's kind, has one weight per pixel and unit: it learns \"bright at row 3, column 7\" Shift a stripe by three pixels and every one of those weights is wrong It would need to see each pattern at every position and angle",
       "href": "../slides/day2.html#mlp-fails"
     },
     {
@@ -483,7 +501,7 @@
       "n": 7,
       "session": 1,
       "title": "A convolution slides one small detector over the whole image",
-      "text": "Convolution A convolution slides one small detector over the whole image A kernel is a small grid of weights: 3 by 3, 5 by 5 At each position: multiply kernel and pixels under it, add up The result is a feature map: where in the image the kernel's pattern occurs The same weights at every position: a stripe is a stripe wherever it lies edge = torch.tensor([[-1., 0., 1.], [-1., 0., 1.], [-1., 0., 1.]]) out[i, j] = (img[i:i+3, j:j+3] * edge).sum() # 48 x 48 in, 46 x 46 out",
+      "text": "One detector, every position A convolution slides one small detector over the whole image The detector is a kernel (or filter): a small grid of weights, 3 by 3 or 5 by 5 At each position: multiply kernel and pixels under it, add up The result is a feature map: where in the image the kernel's pattern occurs The same weights at every position: a stripe is a stripe wherever it lies edge = torch.tensor([[-1., 0., 1.], [-1., 0., 1.], [-1., 0., 1.]]) out[i, j] = (img[i:i+3, j:j+3] * edge).sum() # 48 x 48 in, 46 x 46 out",
       "href": "../slides/day2.html#convolution-idea"
     },
     {
@@ -491,8 +509,8 @@
       "id": "weights-shared",
       "n": 8,
       "session": 1,
-      "title": "Sharing weights across positions cuts the first layer 700 times",
-      "text": "Why it is small Sharing weights across positions cuts the first layer 700 times Fully connected, 6,912 inputs to 128 units 884,864 Convolution, 16 kernels of 5 by 5 by 3 1,216 Whole network of Lab 2.1: three convolution blocks and a head, 25,096 weights Fewer weights to fit, and each one sees every position of every image",
+      "title": "How many weights does the convolution need?",
+      "text": "Why it is small How many weights does the convolution need? Fully connected, 6,912 inputs to 128 units 884,864 Convolution, 16 kernels of 5 by 5 by 3 1,216 Sharing weights across positions cuts the first layer 700 times Whole network: three convolution layers and a last linear layer, 25,096 weights Fewer weights to fit, and each one sees every position of every image",
       "href": "../slides/day2.html#weights-shared"
     },
     {
@@ -501,7 +519,7 @@
       "n": 9,
       "session": 1,
       "title": "Pooling shrinks the map; depth widens what a unit sees",
-      "text": "The rest of the network Pooling shrinks the map; depth widens what a unit sees Conv 5×5, 16 edges and bars, 48 × 48 → Pool, conv 3×3, 32 corners and crossings, 24 × 24 → Pool, conv 3×3, 64 motifs, 12 × 12 → Average, linear 64 numbers, then 8 scores Max pooling keeps the largest value of each 2 by 2 block: half the size, less sensitive to a small shift After two poolings, one unit of the third layer looks at a 20-pixel patch of the photograph The final average over all positions asks \"does this motif occur?\", not \"where?\"",
+      "text": "The rest of the network Pooling shrinks the map; depth widens what a unit sees Conv 5×5, 16 edges and bars, 48 × 48 → Pool, conv 3×3, 32 corners and crossings, 24 × 24 → Pool, conv 3×3, 64 motifs, 12 × 12 → Average, linear 64 numbers, then 8 scores Max pooling keeps the largest value of each 2 by 2 square: half the size, less sensitive to a small shift After two poolings, one unit of the third layer sees a 20-pixel patch The final average over all positions asks \"does this motif occur?\", not \"where?\"",
       "href": "../slides/day2.html#pooling-and-depth"
     },
     {
@@ -509,8 +527,8 @@
       "id": "cnn-result",
       "n": 10,
       "session": 1,
-      "title": "35 times fewer weights, and it learns the photographs",
-      "text": "What the lab measured 35 times fewer weights, and it learns the photographs Network, 6,000 training photographs Weights Validation accuracy Two layers, fully connected, 5 epochs 885,896 0.15 Convolutional, supplied checkpoint (8 epochs) 25,096 0.71 Convolutional, 2 more epochs in the lab 25,096 0.86",
+      "title": "35 times fewer weights: what does it reach?",
+      "text": "Convolution, measured 35 times fewer weights: what does it reach? Network, 6,000 training photographs Weights Validation accuracy Two layers, fully connected, 5 epochs 885,896 0.15 Convolutional, saved weights (8 epochs) 25,096 0.71 Convolutional, 2 more epochs in the lab 25,096 0.86",
       "href": "../slides/day2.html#cnn-result"
     },
     {
@@ -519,7 +537,7 @@
       "n": 11,
       "session": 1,
       "title": "Nobody designed these filters; they are what lowered the loss",
-      "text": "What the first layer learnt Nobody designed these filters; they are what lowered the loss The 16 first-layer filters of the supplied checkpoint, each rescaled to its own range. Bars and edges at different angles Colour contrasts: one yarn against another Deeper layers combine them; those are too abstract to draw as pictures",
+      "text": "What the first layer learnt Nobody designed these filters; they are what lowered the loss The 16 first-layer filters of the saved network, each rescaled to its own range. Bars and edges at different angles Colour contrasts: one yarn against another Deeper layers combine them; those are too abstract to draw as pictures",
       "href": "../slides/day2.html#first-layer-filters"
     },
     {
@@ -546,7 +564,7 @@
       "n": 14,
       "session": 2,
       "title": "Pretrained backbones",
-      "text": "Session 2 Pretrained backbones Remove the head of a pretrained network and extract features Prepare images the way the backbone was trained Train a linear classifier on frozen features 02",
+      "text": "Session 2 Pretrained backbones Remove the head of a pretrained network and extract features Prepare images the way the backbone was trained Train a linear classifier on frozen features 02 Day 1 Tensors and training Day 2 Vision and transfer You are here Day 3 Transformers and embeddings Day 4 Generation and model choice Capstone",
       "href": "../slides/day2.html#s2"
     },
     {
@@ -555,7 +573,7 @@
       "n": 15,
       "session": 2,
       "title": "The cooperative has 800 labelled photographs, not 6,000",
-      "text": "The real constraint The cooperative has 800 labelled photographs, not 6,000 Labels cost an expert's time: the master weaver named 100 photographs per pattern This morning's network, trained from scratch on those 800: 0.48 on the test set 0.48 test accuracy, small network from scratch on 800 photographs (supplied run, 60 seconds) This is the baseline of the day. Every result this afternoon is read against it, on the same 1,000 test photographs.",
+      "text": "The real constraint The cooperative has 800 labelled photographs, not 6,000 Labels cost an expert's time: the master weaver named 100 photographs per pattern This morning's network, trained from scratch (from random weights) on those 800 0.48 test accuracy, small network from scratch on 800 photographs (supplied run, 60 seconds) This is the baseline of the day. Every result this afternoon is read against it, on the same 1,000 test photographs.",
       "href": "../slides/day2.html#eight-hundred-labels"
     },
     {
@@ -564,7 +582,7 @@
       "n": 16,
       "session": 2,
       "title": "Someone has already trained the filters on a million photographs",
-      "text": "Pretrained backbones Someone has already trained the filters on a million photographs A backbone is a network trained on a large, general image set, published as a file of weights Early layers: edges, colours. Middle: textures, repeated shapes. Last layer: that set's own classes The early and middle layers transfer: every image task needs them In the lab: ResNet-18 11.7 million weights, 11.2 million without its 1,000-class head, trained on ImageNet-1k (1.28 million photographs, 1,000 everyday classes). A 45 MB download, loaded with one line (torchvision; the same weights are in timm).",
+      "text": "Someone else's training Someone has already trained the filters on a million photographs A backbone is a pretrained network: trained beforehand on a large, general image set, published as a file of weights Early layers: edges, colours. Middle: textures, repeated shapes. Last layer: that set's own classes Reusing the early and middle layers for a new task is transfer learning: every image task needs them In the lab: ResNet-18 11.7 million weights, 11.2 million without its 1,000-class last layer, trained on ImageNet-1k (1.28 million photographs, 1,000 everyday classes). A 45 MB download, loaded with one line (torchvision; the same weights are in timm).",
       "href": "../slides/day2.html#pretrained-backbone"
     },
     {
@@ -573,7 +591,7 @@
       "n": 17,
       "session": 2,
       "title": "Remove the last layer and the network returns 512 features",
-      "text": "Feature extraction Remove the last layer and the network returns 512 features m = torchvision.models.resnet18( weights=\"IMAGENET1K_V1\") m.fc = nn.Identity() # was 512 -> 1000 m.eval() with torch.no_grad(): features = m(prepare(X)) # (N, 512) The 1,000-class layer is the only part about ImageNet's classes Everything before it becomes a fixed function: photograph in, 512 numbers out Frozen : evaluation mode, no gradients, nothing trained",
+      "text": "Feature extraction Remove the last layer and the network returns 512 features m = torchvision.models.resnet18( weights=\"IMAGENET1K_V1\") m.fc = nn.Identity() # was 512 -> 1000 m.eval() with torch.no_grad(): features = m(prepare(X)) # (N, 512) The last, 1,000-class layer, the head, is the only part about ImageNet's classes Everything before it becomes a fixed function: photograph in, 512 numbers out Frozen: no gradients, nothing trained; the backbone also runs in evaluation mode",
       "href": "../slides/day2.html#remove-head"
     },
     {
@@ -582,7 +600,7 @@
       "n": 18,
       "session": 2,
       "title": "Feed a backbone what it was trained on",
-      "text": "Preprocessing Feed a backbone what it was trained on Normalise each colour channel with the mean and standard deviation of the backbone's training set Resize towards the size it was trained at: its filters expect motifs of a certain size in pixels These numbers belong to the weights; they are published with them What goes wrong. Raw pixels in [0, 1] fed to a backbone raise no error. The features are just worse, by a little or by a lot. It is the quiet kind of fault from yesterday's list.",
+      "text": "Preprocessing Feed a backbone what it was trained on Standardise each colour channel with the mean and standard deviation of the backbone's training set Resize towards the size it was trained at: its filters expect motifs of a certain size in pixels These numbers belong to the weights; they are published with them What goes wrong. Raw pixels in [0, 1] fed to a backbone raise no error. The features are just worse, by a little or by a lot: yesterday's quiet kind of fault.",
       "href": "../slides/day2.html#prepare-as-trained"
     },
     {
@@ -600,7 +618,7 @@
       "n": 20,
       "session": 2,
       "title": "A backbone carries the terms of the data it was trained on",
-      "text": "Provenance A backbone carries the terms of the data it was trained on The code and the weights file torchvision is under a BSD 3-clause licence, and the model card of these ResNet-18 weights states the same licence. The training data ImageNet's terms of access allow non-commercial research and educational use. Whether weights trained on it may be used in a shop is a question for the licensing and data protection officer, not for the engineer alone. The habit for the capstone. For every model and dataset: its licence, where it came from, and who checked. Day 4 turns this into a column of the model-choice table.",
+      "text": "Two layers of terms A backbone carries the terms of the data it was trained on The code and the weights file torchvision is under a BSD 3-clause licence, and the model card (the page published with the weights) states the same licence. The training data ImageNet's terms of access allow non-commercial research and educational use. Whether weights trained on it may be used in a shop is a question for the licensing and data protection officer, not for the engineer alone. The habit for the capstone. For every model and dataset: its licence, its provenance (where it came from), and who checked. Day 4 makes this a column of the model-choice table.",
       "href": "../slides/day2.html#where-features-come-from"
     },
     {
@@ -627,7 +645,7 @@
       "n": 23,
       "session": 3,
       "title": "Fine-tuning with little data",
-      "text": "Session 3 Fine-tuning with little data Freeze and unfreeze chosen blocks of a network Apply augmentation that keeps the label true Compare frozen features, partial fine-tuning and training from scratch on one test set 03",
+      "text": "Session 3 Fine-tuning with little data Freeze and unfreeze chosen blocks of a network Apply augmentation that keeps the label true Compare frozen features, partial fine-tuning and training from scratch on one test set 03 Day 1 Tensors and training Day 2 Vision and transfer You are here Day 3 Transformers and embeddings Day 4 Generation and model choice Capstone",
       "href": "../slides/day2.html#s3"
     },
     {
@@ -636,7 +654,7 @@
       "n": 24,
       "session": 3,
       "title": "Three ways to use 800 labels, from least to most trained",
-      "text": "The choice Three ways to use 800 labels, from least to most trained Frozen features Train only a new head. Seconds. Cannot damage the backbone, cannot adapt it either. Partial fine-tuning Also train the last block or two. The most task-specific layers adapt; the general ones stay. Full fine-tuning Train everything at a small rate. The most capacity to adapt, and to overfit little data. Rule of thumb. The less data you have and the closer your images are to the backbone's, the more you freeze. Then measure: the rule is a starting point.",
+      "text": "The choice Three ways to use 800 labels, from least to most trained Frozen features Train only a new head. Seconds. Cannot damage the backbone, cannot adapt it either. Partial fine-tuning Fine-tuning trains pretrained weights further. Here: the head and the last block (group of layers) or two. Full fine-tuning Train everything at a small rate. The most capacity to adapt, and to overfit little data. Rule of thumb. The less data you have and the closer your images are to the backbone's, the more you freeze. Then measure.",
       "href": "../slides/day2.html#three-options"
     },
     {
@@ -645,7 +663,7 @@
       "n": 25,
       "session": 3,
       "title": "A frozen weight has no gradient and is never updated",
-      "text": "Freezing A frozen weight has no gradient and is never updated m.fc = nn.Linear(512, 8) for p in m.parameters(): p.requires_grad = False for p in m.layer4.parameters(): p.requires_grad = True for p in m.fc.parameters(): p.requires_grad = True 75% of ResNet-18's weights, without the head, sit in its last block: 8.4 of 11.2 million (Lab 2.3) \"Only the last block\" is still 8 million numbers fitted to 800 photographs.",
+      "text": "Freezing A frozen weight has no gradient and is never updated m.fc = nn.Linear(512, 8) for p in m.parameters(): p.requires_grad = False for p in m.layer4.parameters(): p.requires_grad = True for p in m.fc.parameters(): p.requires_grad = True 75% of ResNet-18's weights, without the head, sit in its last block: 8.4 of 11.2 million \"Only the last block\" is still 8 million numbers fitted to 800 photographs.",
       "href": "../slides/day2.html#freezing-in-code"
     },
     {
@@ -663,7 +681,7 @@
       "n": 27,
       "session": 3,
       "title": "Augmentation is extra data that costs no labels, if it keeps the label true",
-      "text": "Augmentation Augmentation is extra data that costs no labels, if it keeps the label true Safe for these patterns Flips, small shifts, a rotation, a change of colours: a flipped chevron is a chevron, and the class does not depend on colour. Not safe everywhere Flip a photograph of text or of a left-hand glove and the label is wrong. A heavy blur can turn a wave into a stripe. Applied to each batch in training only, with new random choices every time The validation and test photographs are never augmented",
+      "text": "Changed copies Augmentation is extra data that costs no labels, if it keeps the label true Safe for these patterns Flips, small shifts, a rotation, a change of colours: a flipped chevron is a chevron, and the class does not depend on colour. Not safe everywhere Flip a photograph of text or of a left-hand glove and the label is wrong. A heavy blur can turn a wave into a stripe. Applied to each batch in training only, with new random choices every time The validation and test photographs are never augmented",
       "href": "../slides/day2.html#augmentation"
     },
     {
@@ -671,8 +689,8 @@
       "id": "results-table",
       "n": 28,
       "session": 3,
-      "title": "Transfer bought 30 points; fine-tuning added one more",
-      "text": "What the lab measured Transfer bought 30 points; fine-tuning added one more 800 labelled photographs, same 1,000 test photographs Test accuracy Weights trained Seconds Small network from scratch 0.476 25,096 60 Frozen features + linear layer 0.774 4,104 24 Last block fine-tuned, with augmentation 0.788 8,397,832 102 Read all three columns. The last row is the best by 1.4 points, for four times the training time and 2,000 times the trained weights. On 1,000 test photographs, 1.4 points is 14 photographs.",
+      "title": "What did transfer buy, and what did fine-tuning add?",
+      "text": "Transfer, measured What did transfer buy, and what did fine-tuning add? 800 labelled photographs, same 1,000 test photographs Test accuracy Weights trained Seconds Small network from scratch 0.476 25,096 60 Frozen features + linear layer 0.774 4,104 24 Last block fine-tuned, with augmentation 0.788 8,397,832 102 Transfer bought 30 points; fine-tuning, 1.4 more , for four times the time and 2,000 times the trained weights. On 1,000 test photographs, 1.4 points is 14 photographs.",
       "href": "../slides/day2.html#results-table"
     },
     {
@@ -681,7 +699,7 @@
       "n": 29,
       "session": 3,
       "title": "Fine-tuning pays more when the new images differ more",
-      "text": "Beyond this table Fine-tuning pays more when the new images differ more Close to the backbone's data, little data: frozen features are hard to beat Far from it (medical scans, satellite images, microscope slides), more data: unfreeze more Always keep the frozen-feature result as the row to beat: it costs seconds A time budget is part of the task: this outcome says \"a laptop CPU time budget\" Going further. Vision-language models and grounding in pixels are AE-408; export and small on-device models are AE-206.",
+      "text": "Beyond this table Fine-tuning pays more when the new images differ more Close to the backbone's data, little data: frozen features are hard to beat Far from it (medical scans, satellite images, microscope slides), more data: unfreeze more Always keep the frozen-feature result as the row to beat: it costs seconds A time budget is part of the task: here, a laptop processor's Further: models that read images and text together, AE-408; small models on devices, AE-206.",
       "href": "../slides/day2.html#when-finetuning-pays"
     },
     {
@@ -708,7 +726,7 @@
       "n": 32,
       "session": 4,
       "title": "Evaluating a deep model",
-      "text": "Session 4 Evaluating a deep model Read a confusion matrix by class Inspect the most confident errors and sort them by cause Find near-duplicates between training and test images and report accuracy without them 04",
+      "text": "Session 4 Evaluating a deep model Read a confusion matrix by class Inspect the most confident errors and sort them by cause Find near-duplicates between training and test images and report accuracy without them 04 Day 1 Tensors and training Day 2 Vision and transfer You are here Day 3 Transformers and embeddings Day 4 Generation and model choice Capstone",
       "href": "../slides/day2.html#s4"
     },
     {
@@ -717,7 +735,7 @@
       "n": 33,
       "session": 4,
       "title": "\"0.79\" answers none of the director's next three questions",
-      "text": "Evaluation \"0.79\" answers none of the director's next three questions Which patterns? Is it 0.79 on every class, or perfect on six and guessing on two? The confusion matrix. What kind of errors? Hard photographs, a systematic confusion, or labels that are wrong? The confident errors. Can I trust the test? Has the model seen some test photographs before? The duplicate check.",
+      "text": "Evaluation \"0.79\" answers none of the director's next three questions Which patterns? Is it 0.79 on every class, or perfect on six and guessing on two? The confusion matrix: true labels against predictions. What kind of errors? Hard photographs, a systematic confusion, or labels that are wrong? The confident errors. Can I trust the test? Has the model seen some test photographs before? The duplicate check.",
       "href": "../slides/day2.html#one-number-hides"
     },
     {
@@ -726,7 +744,7 @@
       "n": 34,
       "session": 4,
       "title": "Two pairs of classes hold most of the errors",
-      "text": "The confusion matrix Two pairs of classes hold most of the errors Labelled as Photographs Right Most often mistaken for chevron 127 0.50 wave (62 times) dot 143 0.69 diamond (30 times) diamond 138 0.78 dot (18 times) wave 123 0.86 chevron (15 times) check 118 0.97 star (2 times) Read the direction. Chevrons are called waves four times as often as waves are called chevrons: at 48 pixels a zigzag's corners blur into curves, and the model's default between the two is \"wave\".",
+      "text": "Reading the matrix Two pairs of classes hold most of the errors Recap. Recall: the share of the relevant items found. Precision: the share of found items that are relevant. Labelled as Photographs Recall Most often mistaken for chevron 127 0.50 wave (62 times) dot 143 0.69 diamond (30 times) diamond 138 0.78 dot (18 times) wave 123 0.86 chevron (15 times) check 118 0.97 star (2 times) Read the direction. Chevrons are called waves four times as often as waves are called chevrons: at 48 pixels a zigzag's corners blur into curves, and the model's default between the two is \"wave\".",
       "href": "../slides/day2.html#confusion-matrix"
     },
     {
@@ -734,8 +752,8 @@
       "id": "confident-errors",
       "n": 35,
       "session": 4,
-      "title": "Five of the ten most confident errors were wrong labels",
-      "text": "Confident errors Five of the ten most confident errors were wrong labels Sort the wrong predictions by the model's confidence Look at the top ten, one by one Either the model learnt something wrong, or the label is wrong The test set held 12 wrong labels; the model disagreed with 11 of them",
+      "title": "What do the model's most confident errors show?",
+      "text": "Confident errors What do the model's most confident errors show? Sort the wrong predictions by the model's confidence Look at the top ten, one by one Either the model learnt something wrong, or the label is wrong Five of the ten were wrong labels; of the 12 in the test set, the model disagreed with 11",
       "href": "../slides/day2.html#confident-errors"
     },
     {
@@ -744,7 +762,7 @@
       "n": 36,
       "session": 4,
       "title": "The same photograph in training and in test is not a test",
-      "text": "Near-duplicates The same photograph in training and in test is not a test Top: test. Bottom: its nearest training photograph. Four re-uploads, then two honest look-alikes. Makers upload a photograph twice; a random split puts one copy on each side Fingerprint every image, compare test against training Sorted similarities: 0.999, 0.998, 0.997, then a drop to 0.972 40 test photographs above 0.985",
+      "text": "Twins across the split The same photograph in training and in test is not a test Top: test. Bottom: its nearest training photograph. Four re-uploads, then two honest look-alikes. Makers upload a photograph twice; a random split puts one copy on each side: a near-duplicate pair Fingerprint every image, compare test against training Sorted similarities: 0.999, 0.998, 0.997, then a drop to 0.972 40 test photographs above 0.985",
       "href": "../slides/day2.html#near-duplicates"
     },
     {
@@ -771,7 +789,7 @@
       "n": 39,
       "session": 4,
       "title": "What do you do with this error?",
-      "text": "Checkpoint What do you do with this error? On a test photograph labelled \"diamond\" the model says \"check\" with a confidence of 0.999. You look at the photograph: it shows a checked cloth. What is the right next step? Add the photograph to the training set with its label and fine-tune again Send it to the owner of the labels and count such cases Delete the photograph from the test set and report the new accuracy Lower the model's confidence with a threshold so that it abstains here",
+      "text": "Checkpoint What do you do with this error? On a test photograph labelled \"diamond\" the model says \"check\" with a confidence of 0.999. You look at the photograph: it shows a checked cloth. What is the right next step? Add the photograph to the training set with its label and fine-tune again Send it to the owner of the labels and count such cases Delete the photograph from the test set and report the new accuracy Add a confidence cut-off so that the model abstains here",
       "href": "../slides/day2.html#check-evaluation"
     },
     {
@@ -798,7 +816,7 @@
       "n": 42,
       "session": 4,
       "title": "Day 3: Transformers and embeddings",
-      "text": "Next Day 3: Transformers and embeddings From pixels to text: tokens, attention, and a search over the cooperative's bilingual catalogue. Unfinished labs can be finished at home.",
+      "text": "Next Day 3: Transformers and embeddings From pixels to text: how a model reads words, and a search over the cooperative's bilingual catalogue. Unfinished labs can be finished at home.",
       "href": "../slides/day2.html#next"
     },
     {
@@ -833,8 +851,8 @@
       "id": "transformer-map",
       "n": 4,
       "session": 0,
-      "title": "From text in to one token out: five stations",
-      "text": "The map for two days From text in to one token out: five stations 1 · Tokens text cut into numbered pieces → 2 · Embeddings a vector per token, plus its position → 3 · Attention tokens gather from each other → 4 · Scores one per vocabulary token → 5 · Sampling one token is chosen All of it must fit in the context window. Today: stations 1 to 3. Tomorrow: 4 and 5.",
+      "title": "Text in, one piece of text out: five stations",
+      "text": "The map for two days Text in, one piece of text out: five stations 1 · Cut text cut into numbered pieces → 2 · Vectors a vector per piece, plus its position → 3 · Mixing pieces gather from each other → 4 · Scores one per piece of the vocabulary → 5 · Choice one piece is chosen All of it must fit in a fixed number of pieces. Today: stations 1 to 3. Tomorrow: 4 and 5.",
       "href": "../slides/day3.html#transformer-map"
     },
     {
@@ -843,7 +861,7 @@
       "n": 5,
       "session": 1,
       "title": "Tokens, including Arabic",
-      "text": "Session 1 Tokens, including Arabic Tokenise a sentence and read its pieces Compare token counts of Arabic and English text across tokenisers Normalise Arabic spelling variants and say what a rule merges Price what the token count changes: the window, the time and the cost 01",
+      "text": "Session 1 Tokens, including Arabic Tokenise a sentence and read its pieces Compare token counts of Arabic and English text across tokenisers Normalise Arabic spelling variants and say what a rule merges Price what the token count changes: the window, the time and the cost 01 Day 1 Tensors and training Day 2 Vision and transfer Day 3 Transformers and embeddings You are here Day 4 Generation and model choice Capstone",
       "href": "../slides/day3.html#s1"
     },
     {
@@ -851,8 +869,8 @@
       "id": "model-reads-tokens",
       "n": 6,
       "session": 1,
-      "title": "A model never sees text; it sees token numbers",
-      "text": "Station 1 A model never sees text; it sees token numbers \"A red striped rug\" for Qwen2.5: 4 tokens A red striped rug The same in Arabic, سجادة مخططة حمراء: 9 tokens سجادة مخططة حمراء A tokeniser cuts text into pieces of a fixed vocabulary Frequent words are one token; rare words are several The tokeniser belongs to the model",
+      "title": "A model never sees text, only numbered pieces of it",
+      "text": "Station 1 A model never sees text, only numbered pieces of it \"A red striped rug\" for Qwen2.5: 4 pieces A red striped rug The same in Arabic, سجادة مخططة حمراء: 9 pieces سجادة مخططة حمراء A tokeniser cuts text into tokens: pieces from a fixed vocabulary Frequent words are one token; rare words are several The tokeniser belongs to the model",
       "href": "../slides/day3.html#model-reads-tokens"
     },
     {
@@ -869,8 +887,8 @@
       "id": "arabic-costs-more",
       "n": 8,
       "session": 1,
-      "title": "The same product costs more tokens in Arabic, by a factor that depends on the tokeniser",
-      "text": "What the lab measured The same product costs more tokens in Arabic, by a factor that depends on the tokeniser Twelve products, each described in both languages Tokens per English word Tokens per Arabic word Arabic tokens ÷ English tokens GPT-2 (built from English) 1.54 4.71 3.14 Qwen2.5 (multilingual) 1.86 2.51 1.39 multilingual-e5 1.68 1.94 1.18 Two causes. Few Arabic pieces: bytes, two per letter. And an Arabic word carries more: باللون is \"in the colour\".",
+      "title": "Does a multilingual tokeniser close the gap for Arabic?",
+      "text": "Arabic, counted Does a multilingual tokeniser close the gap for Arabic? Twelve products, each described in both languages Tokens per English word Tokens per Arabic word Arabic tokens ÷ English tokens GPT-2 (built from English) 1.54 4.71 3.14 Qwen2.5 (multilingual) 1.86 2.51 1.39 multilingual-e5 1.68 1.94 1.18 No tokeniser closes it. Two causes. Few Arabic pieces: bytes, two per letter. And an Arabic word carries more: باللون is \"in the colour\".",
       "href": "../slides/day3.html#arabic-costs-more"
     },
     {
@@ -879,7 +897,7 @@
       "n": 9,
       "session": 1,
       "title": "Customers do not write like the catalogue",
-      "text": "Beyond the catalogue Customers do not write like the catalogue The same rug Text GPT-2 e5 Qwen2.5 Catalogue Arabic سجادة مخططة حمراء 20 7 9 With short vowels سَجَّادَة مُخَطَّطَة حَمْرَاء 35 23 25 Gulf dialect زولية حمرا مقلمة 17 7 8 Arabizi sajjada mukhattata 7amra 11 8 12 English red striped rug 3 4 3 What goes wrong. Each short-vowel mark is a character: vowelled text costs three times the tokens. The dialect row uses other words, not other spellings.",
+      "text": "Beyond the catalogue Customers do not write like the catalogue The same rug Text GPT-2 e5 Qwen2.5 Catalogue Arabic سجادة مخططة حمراء 20 7 9 With short vowels سَجَّادَة مُخَطَّطَة حَمْرَاء 35 23 25 Gulf dialect زولية حمرا مقلمة 17 7 8 Arabizi (Latin letters) sajjada mukhattata 7amra 11 8 12 English red striped rug 3 4 3 What goes wrong. Each short-vowel mark is a character: vowelled text costs three times the tokens. The dialect row uses other words, not other spellings.",
       "href": "../slides/day3.html#how-customers-write"
     },
     {
@@ -888,7 +906,7 @@
       "n": 10,
       "session": 1,
       "title": "Fold the spellings that vary, the same way for the catalogue and the query",
-      "text": "Normalisation Fold the spellings that vary, the same way for the catalogue and the query Rule Example Alef with hamza or madda to bare alef أ إ آ → ا Ta marbuta to ha; alef maqsura to ya ة → ه · ى → ي Remove tatweel and short-vowel marks ســجَّادَة → سجاده Arabic-Indic digits to 0 to 9 ١٢٠ → 120 Qwen tokens: vowelled rug 25 → 9; size 15 → 9 Three spellings become one string, so search matches them Dialect and Arabizi do not move: folding is not translating Every rule loses something. مدرسة (a school) and مدرسه (his teacher) become one word.",
+      "text": "Folding spellings Fold the spellings that vary, the same way for the catalogue and the query Rule Example Alef with hamza or madda to bare alef أ إ آ → ا Ta marbuta to ha; alef maqsura to ya ة → ه · ى → ي Remove tatweel and short-vowel marks ســجَّادَة → سجاده Arabic-Indic digits to 0 to 9 ١٢٠ → 120 This is normalisation: three spellings become one string, so search matches them Qwen tokens: vowelled rug 25 → 9; size 15 → 9 Dialect and Arabizi do not move: folding is not translating Every rule loses something. مدرسة (a school) and مدرسه (his teacher) become one word.",
       "href": "../slides/day3.html#normalise-arabic"
     },
     {
@@ -897,7 +915,7 @@
       "n": 11,
       "session": 1,
       "title": "Three bills are paid in tokens",
-      "text": "Why you count Three bills are paid in tokens The window 2,048 tokens hold about 86 English descriptions or 62 Arabic ones (Lab 3.1). The time A generating model writes one token per step: more tokens, more waiting. The price The whole catalogue: about 47,000 tokens in English, 65,000 in Arabic. 39% more on any per-token price.",
+      "text": "Why you count Three bills are paid in tokens The window The context window is the most tokens a model reads at once: 2,048 hold about 86 English descriptions, 62 Arabic. The time A generating model writes one token per step: more tokens, more waiting. The price The whole catalogue: about 47,000 tokens in English, 65,000 in Arabic. 39% more on any per-token price.",
       "href": "../slides/day3.html#three-bills"
     },
     {
@@ -906,7 +924,7 @@
       "n": 12,
       "session": 1,
       "title": "Each token number becomes a vector, and gets its position added",
-      "text": "Station 2 Each token number becomes a vector, and gets its position added The embedding table has one learnt row per token: a vector of hundreds of numbers A position signal is added: attention alone treats text as a bag of tokens In numbers Qwen2.5-0.5B: 151,936 rows of 896 numbers, 136 million of its 494 million weights.",
+      "text": "Station 2 Each token number becomes a vector, and gets its position added The vector is the token's embedding: one learnt row of a table, hundreds of numbers long A position signal is added: without it, the next station treats text as a bag of tokens In numbers Qwen2.5-0.5B: 151,936 rows of 896 numbers, 136 million of its 494 million weights.",
       "href": "../slides/day3.html#embedding-and-position"
     },
     {
@@ -933,7 +951,7 @@
       "n": 15,
       "session": 2,
       "title": "Attention step by step",
-      "text": "Session 2 Attention step by step Compute attention scores, weights and outputs for a toy sequence Apply a causal mask and say what it prevents Check an implementation against the library function 02",
+      "text": "Session 2 Attention step by step Compute attention scores, weights and outputs for a toy sequence Apply a causal mask and say what it prevents Check an implementation against the library function 02 Day 1 Tensors and training Day 2 Vision and transfer Day 3 Transformers and embeddings You are here Day 4 Generation and model choice Capstone",
       "href": "../slides/day3.html#s2"
     },
     {
@@ -960,7 +978,7 @@
       "n": 18,
       "session": 2,
       "title": "Scaled dot-product attention is four lines",
-      "text": "The mechanism Scaled dot-product attention is four lines S = Q @ K.T / math.sqrt(d) # 1 scores: every query against every key S = S.masked_fill(future, -inf) # 2 the causal mask (decoders only) A = torch.softmax(S, dim=-1) # 3 weights: each row adds up to 1 out = A @ V # 4 a weighted mean of the values Shapes. Five tokens of 8 numbers: Q, K, V are (5, 8); scores (5, 5); output (5, 8) again.",
+      "text": "The mechanism Scaled dot-product attention is four lines S = Q @ K.T / math.sqrt(d) # 1 scores: every query against every key S = S.masked_fill(future, -inf) # 2 hide later tokens (next slide) A = torch.softmax(S, dim=-1) # 3 weights: each row adds up to 1 out = A @ V # 4 a weighted mean of the values Shapes. Five tokens of 8 numbers: Q, K, V are (5, 8); scores (5, 5); output (5, 8) again.",
       "href": "../slides/day3.html#four-lines"
     },
     {
@@ -968,8 +986,8 @@
       "id": "causal-mask",
       "n": 19,
       "session": 2,
-      "title": "A decoder may look back, never ahead",
-      "text": "The mask A decoder may look back, never ahead red striped wool rug . red 1.00 0 0 0 0 striped 0.31 0.69 0 0 0 wool 0.15 0.09 0.75 0 0 rug 0.18 0.19 0.15 0.48 0 . 0.18 0.16 0.38 0.05 0.22 Rows look; columns are looked at Scores above the diagonal are set to minus infinity: weight exactly 0 In training, the next token is the answer: it must not be visible",
+      "title": "A decoder, a model that writes text, may look back, never ahead",
+      "text": "The mask A decoder, a model that writes text, may look back, never ahead red striped wool rug . red 1.00 0 0 0 0 striped 0.31 0.69 0 0 0 wool 0.15 0.09 0.75 0 0 rug 0.18 0.19 0.15 0.48 0 . 0.18 0.16 0.38 0.05 0.22 Rows look; columns are looked at The causal mask sets scores above the diagonal to minus infinity: weight exactly 0 In training, the next token is the answer: it must not be visible",
       "href": "../slides/day3.html#causal-mask"
     },
     {
@@ -978,7 +996,7 @@
       "n": 20,
       "session": 2,
       "title": "A transformer repeats one block many times",
-      "text": "From one layer to a model A transformer repeats one block many times Attention several heads side by side: tokens exchange information → Feed-forward a small two-layer network on each token by itself → Repeat 24 blocks in Qwen2.5-0.5B Heads : parts of the vector attend separately, so a token can look for several things Skip connections and normalisation, as in ResNet: depth that still trains Attention's cost grows with the square of the number of tokens",
+      "text": "From one layer to a model A transformer repeats one block many times Attention several heads side by side: tokens exchange information → Feed-forward a small two-layer network on each token by itself → Repeat 24 blocks in Qwen2.5-0.5B Heads : parts of the vector attend separately, so a token can look for several things Skip connections (each block adds its input to its output) and rescaling layers: depth that still trains Attention's cost grows with the square of the number of tokens",
       "href": "../slides/day3.html#block-and-stack"
     },
     {
@@ -986,8 +1004,8 @@
       "id": "three-architectures",
       "n": 21,
       "session": 2,
-      "title": "Encoder, decoder, or both: the mask decides what the model is for",
-      "text": "Three shapes of transformer Encoder, decoder, or both: the mask decides what the model is for Encoder No mask: every token sees the whole text. For classifying and embedding. This afternoon. Decoder Causal mask: each token sees the past. For generating. Tomorrow, and every chat assistant. Encoder-decoder An encoder reads; a decoder writes while attending to it. For translation.",
+      "title": "The mask decides what a transformer is for",
+      "text": "Three shapes The mask decides what a transformer is for Encoder An encoder has no mask: every token sees the whole text. For classifying and embedding. This afternoon. Decoder Causal mask: each token sees the past. For generating. Tomorrow, and every chat assistant. Encoder-decoder An encoder reads; a decoder writes while attending to it. For translation.",
       "href": "../slides/day3.html#three-architectures"
     },
     {
@@ -1014,7 +1032,7 @@
       "n": 24,
       "session": 3,
       "title": "Sentence embeddings",
-      "text": "Session 3 Sentence embeddings Embed texts and compare them with cosine similarity Build a brute-force search over 4,000 vectors Measure recall at 5 on labelled queries against a keyword baseline 03",
+      "text": "Session 3 Sentence embeddings Embed texts and compare them with cosine similarity Build a brute-force search over 4,000 vectors Measure recall at 5 on labelled queries against a keyword baseline 03 Day 1 Tensors and training Day 2 Vision and transfer Day 3 Transformers and embeddings You are here Day 4 Generation and model choice Capstone",
       "href": "../slides/day3.html#s3"
     },
     {
@@ -1022,8 +1040,8 @@
       "id": "one-vector-per-text",
       "n": 25,
       "session": 3,
-      "title": "An embedding model turns a whole text into one vector",
-      "text": "Sentence embeddings An embedding model turns a whole text into one vector Text a description or a query → Encoder one vector per token → Pool the mean over the tokens → One vector 384 numbers, scaled to length 1 Trained on pairs that belong together (a question and its answer): pulled together, others pushed apart Similar meanings lie close; you search by distance",
+      "title": "An embedding model turns a whole text into one vector, its sentence embedding",
+      "text": "One vector per text An embedding model turns a whole text into one vector, its sentence embedding Text a description or a query → Encoder one vector per token → Pool the mean over the tokens → One vector 384 numbers, scaled to length 1 Trained on pairs that belong together (a question and its answer): pulled together, others pushed apart Similar meanings lie close; you search by distance",
       "href": "../slides/day3.html#one-vector-per-text"
     },
     {
@@ -1040,8 +1058,8 @@
       "id": "similarities-are-a-ranking",
       "n": 27,
       "session": 3,
-      "title": "Read similarities as a ranking, not as a scale",
-      "text": "What the lab measured Read similarities as a ranking, not as a scale Compared with \"a red striped rug\" Cosine similarity Its Arabic translation, سجادة مخططة باللون الأحمر 0.87 An English paraphrase, \"a crimson carpet with lines\" 0.83 Another product, \"a blue dotted shawl\" 0.79 An unrelated question, \"how do I return an order?\" 0.78 What goes wrong. A threshold such as \"similar above 0.7\" copied from another model. Here everything is above 0.7; the whole ranking happens between 0.76 and 0.90.",
+      "title": "One query against four kinds of text",
+      "text": "Similarity, measured One query against four kinds of text Compared with \"a red striped rug\" Cosine similarity Its Arabic translation, سجادة مخططة باللون الأحمر 0.87 An English paraphrase, \"a crimson carpet with lines\" 0.83 Another product, \"a blue dotted shawl\" 0.79 An unrelated question, \"how do I return an order?\" 0.78 Read them as a ranking, not a scale. A cut-off such as \"similar above 0.7\" copied from another model fails: here everything is above 0.7; the whole ranking happens between 0.76 and 0.90.",
       "href": "../slides/day3.html#similarities-are-a-ranking"
     },
     {
@@ -1058,8 +1076,8 @@
       "id": "recall-at-k",
       "n": 29,
       "session": 3,
-      "title": "Recall at 5: of what should come back, how much is in the first five?",
-      "text": "The measure Recall at 5: of what should come back, how much is in the first five? The shop's team wrote 50 queries and marked the relevant descriptions Two products match each query, each in two languages: four relevant descriptions Recall at 5 = relevant in the first five ÷ 4, averaged over queries query red wavy table runner 1 ✓ This table runner is wavy and red. Material: camel hair. 2 ✓ Wavy table runner made of linen. Colour: red. 3 Wavy table runner made of palm fibre. Colour: orange. 4 Wool table runner with a wavy design in white.",
+      "title": "Of what should come back, how much is in the first five?",
+      "text": "The measure Of what should come back, how much is in the first five? The shop's team wrote 50 queries and marked the relevant descriptions Two products per query, each in two languages: four relevant descriptions Recall at 5 = relevant in the first five ÷ 4, averaged over queries query red wavy table runner 1 ✓ This table runner is wavy and red. Material: camel hair. 2 ✓ Wavy table runner made of linen. Colour: red. 3 Wavy table runner made of palm fibre. Colour: orange. 4 Wool table runner with a wavy design in white.",
       "href": "../slides/day3.html#recall-at-k"
     },
     {
@@ -1067,8 +1085,8 @@
       "id": "recall-result",
       "n": 30,
       "session": 3,
-      "title": "Recall at 5 is 0.23: better than keywords, and not good",
-      "text": "What the lab measured Recall at 5 is 0.23: better than keywords, and not good Recall at 5 All 50 English (20) Arabic (20) Mixed (10) Keywords (the simpler alternative) 0.175 0.263 0.113 0.125 Embeddings 0.225 0.300 0.188 0.150 Embeddings better on 15 queries, keywords on 4, equal on 31 21 of 50 queries find nothing relevant in the first five",
+      "title": "Embeddings against keywords, on 50 labelled queries",
+      "text": "Search, measured Embeddings against keywords, on 50 labelled queries Recall at 5 All 50 English (20) Arabic (20) Mixed (10) Keywords (the simpler alternative) 0.175 0.263 0.113 0.125 Embeddings 0.225 0.300 0.188 0.150 Embeddings better on 15 queries, keywords on 4, equal on 31 21 of 50 queries find nothing relevant in the first five: better than keywords, and not good",
       "href": "../slides/day3.html#recall-result"
     },
     {
@@ -1095,7 +1113,7 @@
       "n": 33,
       "session": 4,
       "title": "Multilingual search and its failures",
-      "text": "Session 4 Multilingual search and its failures Compare recall by query language Separate a failure of language from a failure of wording Write up three failure cases with a likely cause and a fix to try 04",
+      "text": "Session 4 Multilingual search and its failures Compare recall by query language Separate a failure of language from a failure of wording Write up three failure cases with a likely cause and a fix to try 04 Day 1 Tensors and training Day 2 Vision and transfer Day 3 Transformers and embeddings You are here Day 4 Generation and model choice Capstone",
       "href": "../slides/day3.html#s4"
     },
     {
@@ -1112,8 +1130,8 @@
       "id": "language-wall",
       "n": 35,
       "session": 4,
-      "title": "The search never crossed from one language to the other",
-      "text": "What the lab measured The search never crossed from one language to the other 100% of the top-5 results are in the query's own language 0.47 of the same-language relevant descriptions were found 0.00 of the other-language relevant descriptions were found The best other-language match sits at a median rank of 1,988 of 4,000 Half the relevant descriptions are behind a wall: recall at 5 cannot pass 0.5",
+      "title": "Does the search cross from one language to the other?",
+      "text": "Split by language Does the search cross from one language to the other? 100% of the top-5 results are in the query's own language 0.47 of the same-language relevant descriptions were found 0.00 of the other-language relevant descriptions were found The best other-language match sits at a median rank of 1,988 of 4,000 Half the relevant descriptions are behind a wall: recall at 5 cannot pass 0.5",
       "href": "../slides/day3.html#language-wall"
     },
     {
@@ -1121,8 +1139,8 @@
       "id": "two-fixes",
       "n": 36,
       "session": 4,
-      "title": "The fix that worked used a fact the catalogue already had",
-      "text": "Two fixes, both measured The fix that worked used a fact the catalogue already had Recall at 5 All 50 English Arabic Mixed Plain search 0.225 0.300 0.188 0.150 A: three results from the query's language, two from the other 0.210 0.300 0.150 0.150 B: after each result, add the same product's other description 0.335 0.475 0.250 0.225 Fix A asked the model to cross the wall and it could not. Fix B did not ask: the catalogue knows which two descriptions are one product.",
+      "title": "Which fix gets past the wall?",
+      "text": "Two fixes, both measured Which fix gets past the wall? Recall at 5 All 50 English Arabic Mixed Plain search 0.225 0.300 0.188 0.150 A: three results from the query's language, two from the other 0.210 0.300 0.150 0.150 B: after each result, add the same product's other description 0.335 0.475 0.250 0.225 Fix A asked the model to cross the wall and it could not. Fix B used a fact the catalogue already had: which two descriptions are one product.",
       "href": "../slides/day3.html#two-fixes"
     },
     {
@@ -1130,8 +1148,8 @@
       "id": "how-queries-fail",
       "n": 37,
       "session": 4,
-      "title": "The remaining failures are gaps between how customers write and how the catalogue is written",
-      "text": "Reading the failures The remaining failures are gaps between how customers write and how the catalogue is written Query What came back Likely cause I am looking for a indigo pillow cover with a zigzag design Cushion covers with dots and triangles, other colours Synonyms: the catalogue says \"chevron\" and \"blue\" ودي بجزدان بنقاط أخضر زينة Green wall hangings, belts and blankets A dialect word for the product; only the colour matched abgha salla mu3ayyanat aswad Shawls in other patterns and colours Arabizi: Arabic in Latin letters and digits أبحث عن فاصل كتاب بنقشة النجوم لونها أحمر Star-patterned bookmarks in orange and black Wrong attribute: right product and pattern, another colour",
+      "title": "The remaining failures: customers write unlike the catalogue",
+      "text": "Reading the failures The remaining failures: customers write unlike the catalogue Query What came back Likely cause I am looking for a indigo pillow cover with a zigzag design Cushion covers with dots and triangles, other colours Synonyms: the catalogue says \"chevron\" and \"blue\" ودي بجزدان بنقاط أخضر زينة Green wall hangings, belts and blankets A dialect word for the product; only the colour matched abgha salla mu3ayyanat aswad Shawls in other patterns and colours Arabizi: Arabic in Latin letters and digits أبحث عن فاصل كتاب بنقشة النجوم لونها أحمر Star-patterned bookmarks in orange and black Wrong attribute: right product and pattern, another colour",
       "href": "../slides/day3.html#how-queries-fail"
     },
     {
@@ -1140,7 +1158,7 @@
       "n": 38,
       "session": 4,
       "title": "\"Multilingual\" is a claim to test on your own languages and your own text",
-      "text": "Multilingual models \"Multilingual\" is a claim to test on your own languages and your own text Quality follows how much text of a language was in training Standard Arabic is covered far better than dialects; Arabizi and code-switching are rarer still Spellings vary: normalise the catalogue and the query alike, then measure Report results per language; an average hides the group served worst Responsible use. A service that works worse in one language treats its users unequally. Measure it per language, in the README.",
+      "text": "Multilingual models \"Multilingual\" is a claim to test on your own languages and your own text Quality follows how much text of a language was in training Standard Arabic is covered far better than dialects; Arabizi and mixed-language queries are rarer still Spellings vary: normalise the catalogue and the query alike, then measure Report results per language; an average hides the group served worst Responsible use. A service that works worse in one language treats its users unequally.",
       "href": "../slides/day3.html#multilingual-is-uneven"
     },
     {
@@ -1185,7 +1203,7 @@
       "n": 43,
       "session": 4,
       "title": "Day 4: Generation and model choice",
-      "text": "Next Day 4: Generation and model choice Stations 4 and 5: scores over the vocabulary, and how one token is chosen. Then what tuning adds, output heads and thresholds, and a model choice made from this week's measurements.",
+      "text": "Next Day 4: Generation and model choice Stations 4 and 5: scores over the vocabulary, and how one token is chosen. Then further training, other heads, and a model choice from this week's measurements.",
       "href": "../slides/day3.html#next"
     },
     {
@@ -1221,7 +1239,7 @@
       "n": 4,
       "session": 0,
       "title": "Today: from the last vector to one chosen token",
-      "text": "The map, second half Today: from the last vector to one chosen token 1 · Tokens Day 3 → 2 · Embeddings Day 3 → 3 · Attention Day 3 → 4 · Scores one per vocabulary token → 5 · Sampling one token is chosen Station 4 is a head like any other (session 3).",
+      "text": "The map, second half Today: from the last vector to one chosen token 1 · Tokens Day 3 → 2 · Embeddings Day 3 → 3 · Attention Day 3 → 4 · Scores one per vocabulary token → 5 · Choice one token is chosen Station 4 is a head (session 3).",
       "href": "../slides/day4.html#stations-four-five"
     },
     {
@@ -1230,7 +1248,7 @@
       "n": 5,
       "session": 1,
       "title": "Sampling mechanics",
-      "text": "Session 1 Sampling mechanics Turn logits into probabilities at a given temperature and cut them with top-p or top-k Explain what a seed, greedy decoding and batching do to repeatability Apply a constrained-decoding mask and separate a valid answer from a right one 01",
+      "text": "Session 1 Sampling mechanics Turn logits into probabilities at a given temperature and cut them with top-p or top-k Explain what a seed, greedy decoding and batching do to repeatability Apply a constrained-decoding mask and separate a valid answer from a right one 01 Day 1 Tensors and training Day 2 Vision and transfer Day 3 Transformers and embeddings Day 4 Generation and model choice You are here Capstone",
       "href": "../slides/day4.html#s1"
     },
     {
@@ -1239,7 +1257,7 @@
       "n": 6,
       "session": 1,
       "title": "A language model does not write a sentence; it scores the next token",
-      "text": "Recall · FN-105 A language model does not write a sentence; it scores the next token Read all tokens so far, through every block → Score one number (a logit) for each of 151,936 tokens → Choose one token → Append and run the model again Today: the choice step, at engineering depth.",
+      "text": "One token at a time A language model does not write a sentence; it scores the next token Read all tokens so far, through every block → Score one number (a logit) for each of 151,936 tokens → Choose one token → Append and run the model again Today: the choice step.",
       "href": "../slides/day4.html#one-token-at-a-time"
     },
     {
@@ -1248,7 +1266,7 @@
       "n": 7,
       "session": 1,
       "title": "The scores for the first token of one product line",
-      "text": "What the lab loads The scores for the first token of one product line Co 0.296 \" 0.128 Explore 0.098 Temperature 1, shared among the 200 kept. The softmax turns scores into probabilities The lab keeps the 200 most likely: 0.92 of the whole That long, thin tail is what the settings act on",
+      "text": "What the lab loads The scores for the first token of one product line Co 0.296 \" 0.128 Explore 0.098 Shared among the 200 kept. The softmax turns scores into probabilities The lab keeps the 200 most likely: 0.92 of the whole A random draw by these probabilities is sampling; the settings act on the long, thin tail",
       "href": "../slides/day4.html#scores-to-probabilities"
     },
     {
@@ -1274,8 +1292,8 @@
       "id": "greedy-decoding",
       "n": 10,
       "session": 1,
-      "title": "Greedy decoding and a seed repeat a run; a batch still moves the scores",
-      "text": "Repeatable, on one setup Greedy decoding and a seed repeat a run; a batch still moves the scores Greedy (temperature 0): the most likely token, no draw A seed fixes the draws: seed 7 twice gave one draft, seed 8 another In a padded batch of 8, scores moved up to 0.00007; no draft changed Repeatable is not right At temperature 0, 25 of 100 drafts still broke a rule. Write \"repeatable on this setup\", never \"deterministic\".",
+      "title": "What repeats a run, and what still moves it?",
+      "text": "Repeatable, on one setup What repeats a run, and what still moves it? Greedy decoding (temperature 0): the most likely token, no draw A seed fixes the draws: seed 7 twice gave one draft, seed 8 another In a padded batch of 8, scores moved up to 0.00007; no draft changed Repeatable is not right At temperature 0, 25 of 100 drafts still broke a rule. Write \"repeatable on this setup\", never \"deterministic\".",
       "href": "../slides/day4.html#greedy-decoding"
     },
     {
@@ -1283,8 +1301,8 @@
       "id": "constrained-decoding",
       "n": 11,
       "session": 1,
-      "title": "A mask makes every answer valid; it cannot make it right",
-      "text": "Constrained decoding A mask makes every answer valid; it cannot make it right masked = full(-inf) # before each draw masked[allowed] = scores[allowed] \"Which pattern? One word of eight\", 50 queries. Reply Valid Right Free 13 8 Free, first pattern word found 18 11 Masked 50 16 What goes wrong. 40 of 50 masked answers were \"diamond\": the mask locked in the model's first-token habit.",
+      "title": "Constrained decoding: a mask lets only valid answers through",
+      "text": "Forcing a format Constrained decoding: a mask lets only valid answers through masked = full(-inf) # before each draw masked[allowed] = scores[allowed] \"Which pattern? One word of eight\", 50 queries. Reply Valid Right Free 13 8 Free, first pattern word found 18 11 Masked 50 16 Valid, not right. 40 of 50 masked answers were \"diamond\": the mask locked in the model's first-token habit.",
       "href": "../slides/day4.html#constrained-decoding"
     },
     {
@@ -1292,8 +1310,8 @@
       "id": "eight-settings",
       "n": 12,
       "session": 1,
-      "title": "The instruction moved the numbers more than any sampling setting did",
-      "text": "What the lab measured The instruction moved the numbers more than any sampling setting did 100 drafts per setting Words per draft Over 20 words Not English only Break any rule Temperature 0 18.1 0.25 0.00 0.25 Temperature 0.7 19.9 0.43 0.01 0.44 Temperature 1.5 24.3 0.69 0.89 0.93 Temperature 1.5, top_p 0.5 21.5 0.52 0.05 0.56 Temperature 0.7, strict instruction 11.2 0.01 0.02 0.05 Temperature 1.5, strict instruction 21.8 0.55 0.88 0.95 The instruction changes the scores; sampling only chooses among them.",
+      "title": "Which change moved the numbers most?",
+      "text": "Sampling, measured Which change moved the numbers most? 100 drafts per setting Words per draft Over 20 words Not English only Break any rule Temperature 0 18.1 0.25 0.00 0.25 Temperature 0.7 19.9 0.43 0.01 0.44 Temperature 1.5 24.3 0.69 0.89 0.93 Temperature 1.5, top_p 0.5 21.5 0.52 0.05 0.56 Temperature 0.7, strict instruction 11.2 0.01 0.02 0.05 Temperature 1.5, strict instruction 21.8 0.55 0.88 0.95 The instruction moved the numbers most: it changes the scores; sampling only chooses among them.",
       "href": "../slides/day4.html#eight-settings"
     },
     {
@@ -1320,7 +1338,7 @@
       "n": 15,
       "session": 2,
       "title": "From base models to assistants",
-      "text": "Session 2 From base models to assistants Show what a chat template adds to a prompt Compare a base and an instruction-tuned model on the same tasks Make a base model do a task with a few-shot prompt 02",
+      "text": "Session 2 From base models to assistants Show what a chat template adds to a prompt Compare a base and an instruction-tuned model on the same tasks Make a base model do a task with a few-shot prompt 02 Day 1 Tensors and training Day 2 Vision and transfer Day 3 Transformers and embeddings Day 4 Generation and model choice You are here Capstone",
       "href": "../slides/day4.html#s2"
     },
     {
@@ -1329,7 +1347,7 @@
       "n": 16,
       "session": 2,
       "title": "A base model has learnt one thing: to continue text",
-      "text": "Where an assistant starts A base model has learnt one thing: to continue text Pretraining : predict the next token over vast amounts of text It knows much about language and the world It has no notion that a question is addressed to it TypedWrite this in capital letters: wool rug Base modelWoRlG rug Instruction-tunedWOOL RUG",
+      "text": "Where an assistant starts A base model has learnt one thing: to continue text Pretraining : predict the next token over vast amounts of text It knows much about language and the world It has no notion that a question is addressed to it TypedWrite this in capital letters: wool rug Base modelWoRlG rug Instruct versionWOOL RUG",
       "href": "../slides/day4.html#base-model"
     },
     {
@@ -1338,7 +1356,7 @@
       "n": 17,
       "session": 2,
       "title": "You type the same prompt; the two models do not read the same text",
-      "text": "What each model receives You type the same prompt; the two models do not read the same text <|im_start|>system You are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|> <|im_start|>user What is the capital of Saudi Arabia? Answer with one word.<|im_end|> <|im_start|>assistant The chat template wraps your prompt in turns marked by special tokens The tuned model continues it with an answer",
+      "text": "What each model receives You type the same prompt; the two models do not read the same text <|im_start|>system You are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|> <|im_start|>user What is the capital of Saudi Arabia? Answer with one word.<|im_end|> <|im_start|>assistant The chat template wraps your prompt in turns marked by special tokens The Instruct version continues it with an answer",
       "href": "../slides/day4.html#chat-template"
     },
     {
@@ -1347,7 +1365,7 @@
       "n": 18,
       "session": 2,
       "title": "Instruction tuning is more training on conversations, with nothing added to the network",
-      "text": "Concept Instruction tuning is more training on conversations, with nothing added to the network Base model next-token training on text → Instruction tuning the same training, on instructions with good answers → Preference tuning pushed toward the answers people rated better Same architecture and weights: only their values change The model learns the turns, to answer, and to end its turn",
+      "text": "How Instruct is made Instruction tuning is more training on conversations, with nothing added to the network Base model next-token training on text → Instruction tuning the same training, on instructions with good answers → Preference tuning pushed toward the answers people rated better Same architecture and weights: only their values change The model learns the turns, to answer, and to end its turn",
       "href": "../slides/day4.html#instruction-tuning"
     },
     {
@@ -1355,8 +1373,8 @@
       "id": "ten-tasks",
       "n": 19,
       "session": 2,
-      "title": "On ten small tasks the base model fails, until the prompt is written for it",
-      "text": "What the lab measured On ten small tasks the base model fails, until the prompt is written for it Ten tasks, temperature 0, at most 40 new tokens Right Stopped by itself Clean Instruction-tuned, plain prompt 7 of 10 9 of 10 7 of 10 Base, plain prompt 3 of 10 7 of 10 2 of 10 Base, few-shot prompt 10 of 10 0 of 10 0 of 10 Clean : right, stopped, one line only, so a program can use it as it is.",
+      "title": "Ten small tasks: can the base model do them?",
+      "text": "Prompts, measured Ten small tasks: can the base model do them? Ten tasks, temperature 0, at most 40 new tokens Right Stopped by itself Clean Instruction-tuned, plain prompt 7 of 10 9 of 10 7 of 10 Base, plain prompt 3 of 10 7 of 10 2 of 10 Base, two solved examples first 10 of 10 0 of 10 0 of 10 Clean : right, stopped, one line: a program can use it as it is.",
       "href": "../slides/day4.html#ten-tasks"
     },
     {
@@ -1365,7 +1383,7 @@
       "n": 20,
       "session": 2,
       "title": "A few-shot prompt is a text whose most likely continuation is the answer",
-      "text": "Writing for a model that continues text A few-shot prompt is a text whose most likely continuation is the answer Country: France Capital: Paris Country: Japan Capital: Tokyo Country: Saudi Arabia Capital: Two solved examples, then the new case with the answer left open The examples fix the format: three tasks the tuned model missed came out right",
+      "text": "Writing for a model that continues text A few-shot prompt is a text whose most likely continuation is the answer Country: France Capital: Paris Country: Japan Capital: Tokyo Country: Saudi Arabia Capital: Two solved examples, then the new case with the answer left open The examples fix the format: three tasks the Instruct version missed came out right",
       "href": "../slides/day4.html#few-shot-prompt"
     },
     {
@@ -1373,8 +1391,8 @@
       "id": "when-to-stop",
       "n": 21,
       "session": 2,
-      "title": "Knowing the answer and knowing when to stop are learnt separately",
-      "text": "The other half of an answer Knowing the answer and knowing when to stop are learnt separately prompt ends Country: Saudi Arabia / Capital: answer Riyadh runs on Country: South Korea / Capital: Seoul / Country: Thailand / Capital: Bangkok / Country: Turkey ... Generation ends at an end token or the token limit After two examples, the likeliest continuation is a third The caller sets a stop sequence",
+      "title": "Why did the base model run on after the answer?",
+      "text": "The other half of an answer Why did the base model run on after the answer? prompt ends Country: Saudi Arabia / Capital: answer Riyadh runs on Country: South Korea / Capital: Seoul / Country: Thailand / Capital: Bangkok / Country: Turkey ... Generation ends at an end token or the token limit After two examples, the likeliest continuation is a third The caller sets a stop sequence",
       "href": "../slides/day4.html#when-to-stop"
     },
     {
@@ -1383,7 +1401,7 @@
       "n": 22,
       "session": 2,
       "title": "Preference tuning shapes how an assistant behaves, not what it knows",
-      "text": "Concept Preference tuning shapes how an assistant behaves, not what it knows People, or a model trained on their ratings, compare answers; the model moves toward the preferred Tone, refusals and \"I don't have that information\" come from here It adds no facts A learnt habit of declining is not knowledge of what the model knows: fabricated answers (FN-105) survive it.",
+      "text": "Behaviour, not knowledge Preference tuning shapes how an assistant behaves, not what it knows People, or a model trained on their ratings, compare answers; the model moves toward the preferred Tone, refusals and \"I don't have that information\" come from here It adds no facts A learnt habit of declining is not knowledge of what the model knows: made-up answers survive it.",
       "href": "../slides/day4.html#preference-tuning"
     },
     {
@@ -1391,8 +1409,8 @@
       "id": "reasoning-effort",
       "n": 23,
       "session": 2,
-      "title": "Reasoning effort buys quality on hard tasks with tokens you pay for and wait for",
-      "text": "Concept Reasoning effort buys quality on hard tasks with tokens you pay for and wait for Some models write reasoning tokens first; a setting says how many Each is one run of the model, like any token They help multi-step problems; a one-word extraction gains nothing In the week's numbers At 3 tokens a second, 300 reasoning tokens are over a minute.",
+      "title": "Reasoning effort buys quality on hard tasks, paid in tokens and time",
+      "text": "Thinking costs tokens Reasoning effort buys quality on hard tasks, paid in tokens and time Some models write reasoning tokens first; a setting says how many Each is one run of the model, like any token They help multi-step problems; a one-word extraction gains nothing In the week's numbers At 3 tokens a second, 300 reasoning tokens are over a minute.",
       "href": "../slides/day4.html#reasoning-effort"
     },
     {
@@ -1419,7 +1437,7 @@
       "n": 26,
       "session": 3,
       "title": "Output heads, losses and thresholds",
-      "text": "Session 3 Output heads, losses and thresholds Match the output and the loss to single-label, multi-label and numeric targets Count the weights of an averaged and a flattened head Apply a threshold on the right scale and choose one per label from validation data 03",
+      "text": "Session 3 Output heads, losses and thresholds Match the output and the loss to single-label, multi-label and numeric targets Count the weights of an averaged and a flattened head Apply a threshold on the right scale and choose one per label from validation data 03 Day 1 Tensors and training Day 2 Vision and transfer Day 3 Transformers and embeddings Day 4 Generation and model choice You are here Capstone",
       "href": "../slides/day4.html#s3"
     },
     {
@@ -1428,7 +1446,7 @@
       "n": 27,
       "session": 3,
       "title": "The last layer and the loss decide what is asked",
-      "text": "The head states the question The last layer and the loss decide what is asked Each example has Last layer gives Read with Loss One pattern of eight (the pattern classifier) 8 scores softmax cross-entropy Any number of motifs 8 scores a sigmoid per motif binary cross-entropy A width in centimetres 1 number nothing squared or absolute error The next token (the description drafter) 151,936 scores softmax cross-entropy",
+      "text": "The head states the question The last layer and the loss decide what is asked Each example has Last layer gives Read with Loss One pattern of eight (the pattern classifier) 8 scores softmax cross-entropy Any number of motifs 8 scores a sigmoid per motif: a probability each binary cross-entropy: one per yes or no A width in centimetres 1 number nothing squared or absolute error The next token (the description drafter) 151,936 scores softmax cross-entropy",
       "href": "../slides/day4.html#every-network-ends-in-a-head"
     },
     {
@@ -1446,7 +1464,7 @@
       "n": 29,
       "session": 3,
       "title": "A rug with stripes and stars needs a yes or no for each motif",
-      "text": "One label or several A rug with stripes and stars needs a yes or no for each motif Motif Score Softmax Sigmoid stripe 2.4 0.55 0.92 star 2.0 0.37 0.88 wave −0.4 0.03 0.40 five others −2.6 to −0.8 0.02 or less 0.07 to 0.31 Sum 1.00 3.01 List each piece under every motif it carries Softmax motifs share one unit: only stripe passes 0.5 A sigmoid per motif answers eight questions",
+      "text": "One label or several A rug with stripes and stars needs a yes or no for each motif Motif Score Softmax Sigmoid stripe 2.4 0.55 0.92 star 2.0 0.37 0.88 wave −0.4 0.03 0.40 five others −2.6 to −0.8 0.02 or less 0.07 to 0.31 Sum 1.00 3.01 A multi-label target lists each piece under every motif it carries Softmax motifs share one unit: only stripe passes 0.5 A sigmoid per motif answers eight questions",
       "href": "../slides/day4.html#several-labels"
     },
     {
@@ -1454,8 +1472,8 @@
       "id": "sigmoid-per-label",
       "n": 30,
       "session": 3,
-      "title": "Measured: a softmax head never lists both motifs of a piece",
-      "text": "The head for several labels Measured: a softmax head never lists both motifs of a piece head = nn.Linear(512, 8) # the same layer loss = F.binary_cross_entropy_with_logits( head(f), Y) # Y: (N, 8) of 0 and 1 tags = torch.sigmoid(head(f)) > 0.5 600 test pieces Softmax Sigmoid Both motifs found, two-motif pieces 0.000 0.326 Recall of all motifs 0.424 0.678 Training loss, and its floor 0.572 ≥ 0.419 0.125 ≥ 0",
+      "title": "Measured: does a softmax head ever list both motifs?",
+      "text": "The head for several labels Measured: does a softmax head ever list both motifs? head = nn.Linear(512, 8) # the same layer loss = F.binary_cross_entropy_with_logits( head(f), Y) # Y: (N, 8) of 0 and 1 tags = torch.sigmoid(head(f)) > 0.5 600 test pieces Softmax Sigmoid Both motifs found, two-motif pieces 0.000 0.326 Recall of all motifs 0.424 0.678 Training loss, and its floor 0.572 ≥ 0.419 0.125 ≥ 0",
       "href": "../slides/day4.html#sigmoid-per-label"
     },
     {
@@ -1463,8 +1481,8 @@
       "id": "logits-or-probabilities",
       "n": 31,
       "session": 3,
-      "title": "A threshold is a number on one scale: write down which",
-      "text": "Threshold time A threshold is a number on one scale: write down which Probability Logit 0.10 −2.20 0.50 0 0.62 0.50 0.90 2.20 p = σ(z), so p > t exactly when z > ln(t / (1 − t)) logits > 0.5 is p > 0.62: 136 of 4,800 decisions change Recall 0.678 → 0.628, and no error message Same order, new cut. Calibration or a temperature keeps the ranking and moves every probability.",
+      "title": "A threshold, the cut-off for a yes, sits on one scale: name it",
+      "text": "Which scale? A threshold, the cut-off for a yes, sits on one scale: name it Probability Logit 0.10 −2.20 0.50 0 0.62 0.50 0.90 2.20 p = σ(z), so p > t exactly when z > ln(t / (1 − t)) logits > 0.5 is p > 0.62: 136 of 4,800 decisions change Recall 0.678 → 0.628, and no error message Same order, new cut. A temperature keeps the ranking and moves every probability.",
       "href": "../slides/day4.html#logits-or-probabilities"
     },
     {
@@ -1473,7 +1491,7 @@
       "n": 32,
       "session": 3,
       "title": "Choose each threshold on validation data; check once on test",
-      "text": "Recall · AE-201: thresholds Choose each threshold on validation data; check once on test Motif Threshold for recall ≥ 0.90 Test recall Test precision At 0.5: recall, precision stripe 0.95 0.91 0.98 0.98, 0.98 chevron 0.10 0.94 0.42 0.61, 0.65 wave 0.30 0.80 0.54 0.65, 0.60 all eight 0.05 to 0.95 0.88 0.46 0.68, 0.71 A threshold is fitted: wave aimed at 0.90 and reached 0.80.",
+      "text": "One threshold per label Choose each threshold on validation data; check once on test Motif Threshold for recall ≥ 0.90 Test recall Test precision At 0.5: recall, precision stripe 0.95 0.91 0.98 0.98, 0.98 chevron 0.10 0.94 0.42 0.61, 0.65 wave 0.30 0.80 0.54 0.65, 0.60 all eight 0.05 to 0.95 0.88 0.46 0.68, 0.71 A threshold is fitted: wave aimed at 0.90 and reached 0.80.",
       "href": "../slides/day4.html#threshold-per-label"
     },
     {
@@ -1509,7 +1527,7 @@
       "n": 36,
       "session": 4,
       "title": "Choosing a model family",
-      "text": "Session 4 Choosing a model family Match a model family to a task Apply licence and data constraints before comparing quality Justify a model choice with measured quality, size, latency and cost 04",
+      "text": "Session 4 Choosing a model family Match a model family to a task Apply licence and data constraints before comparing quality Justify a model choice with measured quality, size, latency and cost 04 Day 1 Tensors and training Day 2 Vision and transfer Day 3 Transformers and embeddings Day 4 Generation and model choice You are here Capstone",
       "href": "../slides/day4.html#s4"
     },
     {
@@ -1518,7 +1536,7 @@
       "n": 37,
       "session": 4,
       "title": "The family follows from what goes in and what must come out",
-      "text": "Model families The family follows from what goes in and what must come out Family Reads Produces This week Convolutional network An image A class or a feature vector Pattern classifier: ResNet-18, 11.7 million weights Encoder A text One vector, or a label Catalogue search: multilingual-e5-small, 118 million Decoder A text The next token, again and again Description drafter: Qwen2.5-0.5B, 494 million Diffusion model Noise and a text An image Not used Vision-language model Images and text Text Shortlisted for the pattern classifier, not measured Start from the task: only drafting needs generation.",
+      "text": "Model families The family follows from what goes in and what must come out Family Reads Produces This week Convolutional network An image A class or a feature vector Pattern classifier: ResNet-18, 11.7 million weights Encoder A text One vector, or a label Catalogue search: multilingual-e5-small, 118 million Decoder A text The next token, again and again Description drafter: Qwen2.5-0.5B, 494 million Diffusion model Noise and a text An image Not used Vision-language model Images and text Text Shortlisted, not measured Start from the task: only drafting needs generation.",
       "href": "../slides/day4.html#families"
     },
     {
@@ -1535,8 +1553,8 @@
       "id": "size-and-latency",
       "n": 39,
       "session": 4,
-      "title": "Size and latency span four orders of magnitude across the three models",
-      "text": "What the week measured Size and latency span four orders of magnitude across the three models One request on a laptop processor File Latency Small convolutional network (Lab 2.1) 0.1 MB 1.9 ms ResNet-18, one photograph 45 MB 35 ms multilingual-e5-small, one query and the search 470 MB 39 ms Qwen2.5-0.5B, one product line of 19 tokens 990 MB 6,500 ms An encoder runs once per request; a decoder once per token",
+      "title": "Size and latency of the week's three models",
+      "text": "What the week measured Size and latency of the week's three models One request on a laptop processor File Latency Small convolutional network 0.1 MB 1.9 ms ResNet-18, one photograph 45 MB 35 ms multilingual-e5-small, one query and the search 470 MB 39 ms Qwen2.5-0.5B, one product line of 19 tokens 990 MB 6,500 ms An encoder runs once per request; a decoder once per token",
       "href": "../slides/day4.html#size-and-latency"
     },
     {
@@ -1544,8 +1562,8 @@
       "id": "licences-and-provenance",
       "n": 40,
       "session": 4,
-      "title": "Read the licence of each size, and ask what the model was trained on",
-      "text": "May we use it? Read the licence of each size, and ask what the model was trained on Model Licence of the weights For a shop multilingual-e5-small MIT Yes Qwen2.5-0.5B-Instruct, Qwen2.5-7B-Instruct Apache 2.0 Yes Qwen2.5-3B-Instruct A research licence of its own No ResNet-18, ImageNet weights BSD 3-Clause Sign-off: ImageNet's terms name non-commercial research What goes wrong. \"Same family, same licence.\" One size can carry other terms.",
+      "title": "Which licence does each size carry, and what was it trained on?",
+      "text": "May we use it? Which licence does each size carry, and what was it trained on? Model Licence of the weights For a shop multilingual-e5-small MIT Yes Qwen2.5-0.5B-Instruct, Qwen2.5-7B-Instruct Apache 2.0 Yes Qwen2.5-3B-Instruct A research licence of its own No ResNet-18, ImageNet weights BSD 3-Clause Sign-off: ImageNet's terms name non-commercial research What goes wrong. \"Same family, same licence.\" One size can carry other terms.",
       "href": "../slides/day4.html#licences-and-provenance"
     },
     {
@@ -1554,7 +1572,7 @@
       "n": 41,
       "session": 4,
       "title": "Screen first, compare second, then write two lines",
-      "text": "The method Screen first, compare second, then write two lines 1 · Screen licence, data, size, latency → 2 · Compare quality against the simpler alternative, and cost → 3 · Justify \"because\" with numbers; \"but\" with the risk Quality comes after the screen Open weights keep data and version; hosted is larger, paid per token, and data leaves",
+      "text": "The method Screen first, compare second, then write two lines 1 · Screen licence, data, size, latency → 2 · Compare quality against the simpler alternative, and cost → 3 · Justify \"because\" with numbers; \"but\" with the risk Quality comes after the screen Open weights, a file you run yourself, keep data and version; hosted is larger, paid per token, and data leaves",
       "href": "../slides/day4.html#screen-then-compare"
     },
     {
@@ -1590,7 +1608,7 @@
       "n": 45,
       "session": 4,
       "title": "One small model for one use case, built alone and defended live",
-      "text": "Tomorrow One small model for one use case, built alone and defended live Pattern classifier Eight patterns from photographs, against the small network from scratch. Catalogue search A bilingual search, against keyword search. Description drafter Product lines under rules, against a sentence template. A public repository with a README: curves, test results, the simpler alternative, latency, licences Eight minutes of defence, four of questions; change one hyperparameter live",
+      "text": "Tomorrow One small model for one use case, built alone and defended live Pattern classifier Eight patterns from photographs, against the small network from scratch. Catalogue search A bilingual search, against keyword search. Description drafter Product lines under rules, against a sentence template. A public repository with a README: curves, test results, the simpler alternative, latency, licences Defend eight minutes, answer four; change one hyperparameter live: a setting you chose, such as the learning rate",
       "href": "../slides/day4.html#capstone-brief"
     },
     {

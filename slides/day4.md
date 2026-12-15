@@ -1,7 +1,7 @@
 ---
 course: "Deep Learning and Generative AI Fundamentals"
 code: "AE-202"
-version: "2027.3.0"
+version: "2027.4.0"
 deck: "day4"
 day: 4
 language: "en"
@@ -51,9 +51,9 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 2. **2 · Embeddings** Day 3
 3. **3 · Attention** Day 3
 4. **4 · Scores** one per vocabulary token
-5. **5 · Sampling** one token is chosen
+5. **5 · Choice** one token is chosen
 
-Station 4 is a head like any other (session 3).
+Station 4 is a head (session 3).
 
 ### Session 1: Sampling mechanics
 
@@ -65,16 +65,18 @@ Station 4 is a head like any other (session 3).
 - Explain what a seed, greedy decoding and batching do to repeatability
 - Apply a constrained-decoding mask and separate a valid answer from a right one
 
+Course map: Day 4 of 4, session 1 of 4
+
 #### [day4#one-token-at-a-time] A language model does not write a sentence; it scores the next token
 
-*Recall · FN-105*
+*One token at a time*
 
 1. **Read** all tokens so far, through every block
 2. **Score** one number (a logit) for each of 151,936 tokens
 3. **Choose** one token
 4. **Append** and run the model again
 
-Today: the choice step, at engineering depth.
+Today: the choice step.
 
 #### [day4#scores-to-probabilities] The scores for the first token of one product line
 
@@ -86,11 +88,11 @@ Today: the choice step, at engineering depth.
 | " | 0.128 |
 | Explore | 0.098 |
 
-Temperature 1, shared among the 200 kept.
+Shared among the 200 kept.
 
 - The **softmax** turns scores into probabilities
 - The lab keeps the 200 most likely: 0.92 of the whole
-- That long, thin **tail** is what the settings act on
+- A random draw by these probabilities is sampling; the settings act on the long, thin **tail**
 
 #### [day4#temperature] Temperature divides the scores before the softmax
 
@@ -127,11 +129,11 @@ p = np.exp(z) / np.exp(z).sum()
 
 > **Top-p adapts:** few tokens where the model is sure, many where it is not.
 
-#### [day4#greedy-decoding] Greedy decoding and a seed repeat a run; a batch still moves the scores
+#### [day4#greedy-decoding] What repeats a run, and what still moves it?
 
 *Repeatable, on one setup*
 
-- **Greedy** (temperature 0): the most likely token, no draw
+- Greedy decoding (temperature 0): the most likely token, no draw
 - A **seed** fixes the draws: seed 7 twice gave one draft, seed 8 another
 - In a padded batch of 8, scores moved up to 0.00007; no draft changed
 
@@ -139,9 +141,9 @@ p = np.exp(z) / np.exp(z).sum()
 
 > **Write** "repeatable on this setup", never "deterministic".
 
-#### [day4#constrained-decoding] A mask makes every answer valid; it cannot make it right
+#### [day4#constrained-decoding] Constrained decoding: a mask lets only valid answers through
 
-*Constrained decoding*
+*Forcing a format*
 
 ```python
 masked = full(-inf)          # before each draw
@@ -156,11 +158,11 @@ masked[allowed] = scores[allowed]
 | Free, first pattern word found | 18 | 11 |
 | Masked | 50 | 16 |
 
-> **What goes wrong.** 40 of 50 masked answers were "diamond": the mask locked in the model's first-token habit.
+> **Valid, not right.** 40 of 50 masked answers were "diamond": the mask locked in the model's first-token habit.
 
-#### [day4#eight-settings] The instruction moved the numbers more than any sampling setting did
+#### [day4#eight-settings] Which change moved the numbers most?
 
-*What the lab measured*
+*Sampling, measured*
 
 | 100 drafts per setting | Words per draft | Over 20 words | Not English only | Break any rule |
 | --- | --- | --- | --- | --- |
@@ -171,7 +173,7 @@ masked[allowed] = scores[allowed]
 | Temperature 0.7, strict instruction | 11.2 | 0.01 | 0.02 | 0.05 |
 | Temperature 1.5, strict instruction | 21.8 | 0.55 | 0.88 | 0.95 |
 
-> **The instruction changes the scores;** sampling only chooses among them.
+> **The instruction moved the numbers most:** it changes the scores; sampling only chooses among them.
 
 #### [day4#check-sampling] Which change does the table support?
 
@@ -209,6 +211,8 @@ Apply temperature, top-p and top-k to a real next-token distribution, test what 
 - Compare a base and an instruction-tuned model on the same tasks
 - Make a base model do a task with a few-shot prompt
 
+Course map: Day 4 of 4, session 2 of 4
+
 #### [day4#base-model] A base model has learnt one thing: to continue text
 
 *Where an assistant starts*
@@ -221,7 +225,7 @@ Apply temperature, top-p and top-k to a real next-token distribution, test what 
 
 **Base model (weak example):** WoRlG rug
 
-**Instruction-tuned (good example):** WOOL RUG
+**Instruct version (good example):** WOOL RUG
 
 #### [day4#chat-template] You type the same prompt; the two models do not read the same text
 
@@ -235,12 +239,12 @@ What is the capital of Saudi Arabia? Answer with one word.<|im_end|>
 <|im_start|>assistant
 ```
 
-- The **chat template** wraps your prompt in turns marked by special tokens
-- The tuned model continues it with an answer
+- The chat template wraps your prompt in turns marked by special tokens
+- The Instruct version continues it with an answer
 
 #### [day4#instruction-tuning] Instruction tuning is more training on conversations, with nothing added to the network
 
-*Concept*
+*How Instruct is made*
 
 1. **Base model** next-token training on text
 2. **Instruction tuning** the same training, on instructions with good answers
@@ -249,17 +253,17 @@ What is the capital of Saudi Arabia? Answer with one word.<|im_end|>
 - Same architecture and weights: only their **values** change
 - The model learns the turns, to answer, and to **end its turn**
 
-#### [day4#ten-tasks] On ten small tasks the base model fails, until the prompt is written for it
+#### [day4#ten-tasks] Ten small tasks: can the base model do them?
 
-*What the lab measured*
+*Prompts, measured*
 
 | Ten tasks, temperature 0, at most 40 new tokens | Right | Stopped by itself | Clean |
 | --- | --- | --- | --- |
 | Instruction-tuned, plain prompt | 7 of 10 | 9 of 10 | 7 of 10 |
 | Base, plain prompt | 3 of 10 | 7 of 10 | 2 of 10 |
-| Base, few-shot prompt | 10 of 10 | 0 of 10 | 0 of 10 |
+| Base, two solved examples first | 10 of 10 | 0 of 10 | 0 of 10 |
 
-**Clean**: right, stopped, one line only, so a program can use it as it is.
+**Clean**: right, stopped, one line: a program can use it as it is.
 
 #### [day4#few-shot-prompt] A few-shot prompt is a text whose most likely continuation is the answer
 
@@ -277,9 +281,9 @@ Capital:
 ```
 
 - Two solved examples, then the new case with the answer left open
-- The examples fix the **format**: three tasks the tuned model missed came out right
+- The examples fix the **format**: three tasks the Instruct version missed came out right
 
-#### [day4#when-to-stop] Knowing the answer and knowing when to stop are learnt separately
+#### [day4#when-to-stop] Why did the base model run on after the answer?
 
 *The other half of an answer*
 
@@ -293,16 +297,16 @@ Capital:
 
 #### [day4#preference-tuning] Preference tuning shapes how an assistant behaves, not what it knows
 
-*Concept*
+*Behaviour, not knowledge*
 
 - People, or a model trained on their ratings, compare answers; the model moves toward the preferred
 - Tone, refusals and "I don't have that information" come from here
 
-- **It adds no facts.** A learnt habit of declining is not knowledge of what the model knows: fabricated answers (FN-105) survive it.
+- **It adds no facts.** A learnt habit of declining is not knowledge of what the model knows: made-up answers survive it.
 
-#### [day4#reasoning-effort] Reasoning effort buys quality on hard tasks with tokens you pay for and wait for
+#### [day4#reasoning-effort] Reasoning effort buys quality on hard tasks, paid in tokens and time
 
-*Concept*
+*Thinking costs tokens*
 
 - Some models write **reasoning tokens** first; a setting says how many
 - Each is one run of the model, like any token
@@ -345,6 +349,8 @@ Compare a base model and an instruction-tuned model of the same size on ten task
 - Count the weights of an averaged and a flattened head
 - Apply a threshold on the right scale and choose one per label from validation data
 
+Course map: Day 4 of 4, session 3 of 4
+
 #### [day4#every-network-ends-in-a-head] The last layer and the loss decide what is asked
 
 *The head states the question*
@@ -352,7 +358,7 @@ Compare a base model and an instruction-tuned model of the same size on ten task
 | Each example has | Last layer gives | Read with | Loss |
 | --- | --- | --- | --- |
 | One pattern of eight (the pattern classifier) | 8 scores | softmax | cross-entropy |
-| Any number of motifs | 8 scores | a sigmoid per motif | binary cross-entropy |
+| Any number of motifs | 8 scores | a sigmoid per motif: a probability each | binary cross-entropy: one per yes or no |
 | A width in centimetres | 1 number | nothing | squared or absolute error |
 | The next token (the description drafter) | 151,936 scores | softmax | cross-entropy |
 
@@ -379,11 +385,11 @@ Compare a base model and an instruction-tuned model of the same size on ten task
 | five others | −2.6 to −0.8 | 0.02 or less | 0.07 to 0.31 |
 | Sum |  | 1.00 | 3.01 |
 
-- List each piece under **every** motif it carries
+- A multi-label target lists each piece under **every** motif it carries
 - Softmax motifs share one unit: only stripe passes 0.5
 - A sigmoid per motif answers eight questions
 
-#### [day4#sigmoid-per-label] Measured: a softmax head never lists both motifs of a piece
+#### [day4#sigmoid-per-label] Measured: does a softmax head ever list both motifs?
 
 *The head for several labels*
 
@@ -400,9 +406,9 @@ tags = torch.sigmoid(head(f)) > 0.5
 | Recall of all motifs | 0.424 | 0.678 |
 | Training loss, and its floor | 0.572 ≥ 0.419 | 0.125 ≥ 0 |
 
-#### [day4#logits-or-probabilities] A threshold is a number on one scale: write down which
+#### [day4#logits-or-probabilities] A threshold, the cut-off for a yes, sits on one scale: name it
 
-*Threshold time*
+*Which scale?*
 
 | Probability | Logit |
 | --- | --- |
@@ -415,11 +421,11 @@ tags = torch.sigmoid(head(f)) > 0.5
 - `logits > 0.5` is p > 0.62: **136 of 4,800** decisions change
 - Recall 0.678 → 0.628, and no error message
 
-> **Same order, new cut.** Calibration or a temperature keeps the ranking and moves every probability.
+> **Same order, new cut.** A temperature keeps the ranking and moves every probability.
 
 #### [day4#threshold-per-label] Choose each threshold on validation data; check once on test
 
-*Recall · AE-201: thresholds*
+*One threshold per label*
 
 | Motif | Threshold for recall ≥ 0.90 | Test recall | Test precision | At 0.5: recall, precision |
 | --- | --- | --- | --- | --- |
@@ -477,6 +483,8 @@ Put a softmax head and a sigmoid head on the same frozen image features of two-m
 - Apply licence and data constraints before comparing quality
 - Justify a model choice with measured quality, size, latency and cost
 
+Course map: Day 4 of 4, session 4 of 4
+
 #### [day4#families] The family follows from what goes in and what must come out
 
 *Model families*
@@ -487,7 +495,7 @@ Put a softmax head and a sigmoid head on the same frozen image features of two-m
 | Encoder | A text | One vector, or a label | Catalogue search: multilingual-e5-small, 118 million |
 | Decoder | A text | The next token, again and again | Description drafter: Qwen2.5-0.5B, 494 million |
 | Diffusion model | Noise and a text | An image | Not used |
-| Vision-language model | Images and text | Text | Shortlisted for the pattern classifier, not measured |
+| Vision-language model | Images and text | Text | Shortlisted, not measured |
 
 > **Start from the task:** only drafting needs generation.
 
@@ -498,20 +506,20 @@ Put a softmax head and a sigmoid head on the same frozen image features of two-m
 - **Diffusion model.** From noise, a network predicts and removes noise, tens of times, guided by text. Illustrations, never a real product.
 - **Vision-language model.** An image encoder gives a vector per patch, read beside the text tokens. For the pattern classifier: not measured; photographs would leave the server.
 
-#### [day4#size-and-latency] Size and latency span four orders of magnitude across the three models
+#### [day4#size-and-latency] Size and latency of the week's three models
 
 *What the week measured*
 
 | One request on a laptop processor | File | Latency |
 | --- | --- | --- |
-| Small convolutional network (Lab 2.1) | 0.1 MB | 1.9 ms |
+| Small convolutional network | 0.1 MB | 1.9 ms |
 | ResNet-18, one photograph | 45 MB | 35 ms |
 | multilingual-e5-small, one query and the search | 470 MB | 39 ms |
 | Qwen2.5-0.5B, one product line of 19 tokens | 990 MB | 6,500 ms |
 
 - An encoder runs **once** per request; a decoder once per token
 
-#### [day4#licences-and-provenance] Read the licence of each size, and ask what the model was trained on
+#### [day4#licences-and-provenance] Which licence does each size carry, and what was it trained on?
 
 *May we use it?*
 
@@ -533,7 +541,7 @@ Put a softmax head and a sigmoid head on the same frozen image features of two-m
 3. **3 · Justify** "because" with numbers; "but" with the risk
 
 - Quality comes **after** the screen
-- Open weights keep data and version; hosted is larger, paid per token, and data leaves
+- Open weights, a file you run yourself, keep data and version; hosted is larger, paid per token, and data leaves
 
 #### [day4#what-decides] In each use case something other than the top score decides
 
@@ -582,7 +590,7 @@ Fill a model-choice table for three cooperative use cases from supplied lab meas
 - **Description drafter.** Product lines under rules, against a sentence template.
 
 - A **public repository** with a README: curves, test results, the simpler alternative, latency, licences
-- Eight minutes of defence, four of questions; change **one hyperparameter live**
+- Defend eight minutes, answer four; change **one hyperparameter live**: a setting you chose, such as the learning rate
 
 #### [day4#wrap-up] Three things to keep
 

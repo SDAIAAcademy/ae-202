@@ -1,7 +1,7 @@
 ---
 course: "Deep Learning and Generative AI Fundamentals"
 code: "AE-202"
-version: "2027.3.0"
+version: "2027.4.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -32,15 +32,19 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - **Session 3 · Learning rates, batches and regularisation**: How the learning rate, the batch size, dropout and weight decay change a learning curve, and when to stop
 - **Session 4 · When training goes wrong**: A checklist for a loss that does not fall, starting with the cheapest test
 
+#### [day1#course-map] The course at a glance
+
+*Deep Learning and Generative AI Fundamentals*
+
 #### [day1#case-study] One cooperative, three small models
 
 *The case study*
 
-- **The pattern classifier.** Names the pattern in a photograph: eight classes. Days 1 and 2.
+- **The pattern classifier.** Names the pattern in a photograph. Days 1 and 2.
 - **The catalogue search.** Searches 4,000 Arabic and English descriptions. Day 3.
 - **The description drafter.** A small language model that writes one product line. Day 4.
 
-> **A fictional cooperative of weavers and basket makers.** All data is synthetic, from fixed seeds. You are its junior machine learning engineer.
+> **A fictional cooperative of weavers and basket makers.** All data is synthetic. You are its junior machine learning engineer.
 
 #### [day1#what-you-keep] Each day removes one layer of magic
 
@@ -48,10 +52,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 1. **Day 1**: Tensors and training (the loop, by hand)
 2. **Day 2**: Vision and transfer (800 labels are enough)
-3. **Day 3**: Transformers and embeddings (tokens, attention, search)
-4. **Day 4**: Generation and choice (sampling, heads, licences)
-
-Day 5 is yours: a small model for one use case, defended live.
+3. **Day 3**: Transformers and embeddings (text as numbers, and a search)
+4. **Day 4**: Generation and model choice (writing text, choosing a model)
 
 ### Session 1: Tensors, shapes and gradients
 
@@ -63,9 +65,22 @@ Day 5 is yours: a small model for one use case, defended live.
 - Compute the gradients of a two-layer network with the chain rule
 - Check a hand-computed gradient against automatic differentiation
 
+Course map: Day 1 of 4, session 1 of 4
+
+#### [day1#course-assumes] What this course assumes you know
+
+*Before we start*
+
+- A model is fitted on the training set, tuned on the validation set, and scored once on the test set.
+- A gradient says, for each weight, how fast the loss rises when that weight grows.
+- The chain rule multiplies the local derivatives along a computation: how its output changes with its input.
+- The softmax turns a row of scores into probabilities: each positive, together adding up to 1.
+
+Depth: AE-201, FN-103 and the pre-work notebook.
+
 #### [day1#tensor-is-array] A tensor is an array with a shape, a number format and a device
 
-*What a tensor is*
+*The data structure*
 
 - **Shape**: how many axes, how long each one is
 - **Number format**: 32-bit floats by default
@@ -85,7 +100,7 @@ W1.requires_grad   # True
 
 *Today's data*
 
-Figure: 4,000 synthetic swatches: 3,000 to train, 500 to validate, 500 to test. Grey, 24 by 24 pixels, 576 numbers each.
+Figure: 4,000 synthetic swatches: 3,000 to train, 500 to validate, 500 to test.
 
 #### [day1#shapes-first] Predict the shape before you run the line
 
@@ -99,11 +114,11 @@ Figure: 4,000 synthetic swatches: 3,000 to train, 500 to validate, 500 to test. 
 | `X.mean(axis=1, keepdims=True)` | (4, 576) | (4, 1) |
 | `X - X.mean(axis=1)` | (4, 576) and (4,) | an error |
 
-> **What goes wrong.** Most deep learning bugs are shape bugs that do not raise an error: a shape of `(4,)` against `(4, 1)` broadcasts to `(4, 4)` and trains on nonsense.
+> **What goes wrong.** Most deep learning bugs are shape bugs that raise no error and train on nonsense.
 
-#### [day1#broadcasting-rule] Shapes align from the right; a size of 1 stretches
+#### [day1#broadcasting-rule] Broadcasting: shapes align from the right; a size of 1 stretches
 
-*Broadcasting*
+*When shapes differ*
 
 - **Works.** `(4, 576)` with `(576,)`: the last axes match, the vector is repeated over the 4 rows.
   `(4, 576)` with `(4, 1)`: the 1 stretches over the 576 columns.
@@ -117,14 +132,14 @@ Figure: 4,000 synthetic swatches: 3,000 to train, 500 to validate, 500 to test. 
 *The network of today*
 
 1. **Input** X: (N, 576)
-2. **Layer 1** z1 = X W1 + b1, then relu
+2. **Layer 1** z1 = X W1 + b1, then the activation relu: negatives to 0
 3. **Layer 2** z2 = h W2 + b2: eight scores
 4. **Loss** softmax, then −log p of the true class
 
-- The eight raw scores are called **logits**; softmax turns them into probabilities
-- **Cross-entropy** is the mean of −log p(true class): 0 when certain and right, ln 8 = 2.08 when guessing among eight
+- The eight raw scores are the logits; the softmax turns them into probabilities
+- Cross-entropy is the mean of −log p(true class): 0 when certain and right, ln 8 = 2.08 when guessing among eight
 
-#### [day1#chain-rule-backwards] The backward pass is the chain rule, one local step at a time
+#### [day1#chain-rule-backwards] The backward pass (backpropagation) is the chain rule, one local step at a time
 
 *Gradients*
 
@@ -135,11 +150,9 @@ Figure: 4,000 synthetic swatches: 3,000 to train, 500 to validate, 500 to test. 
 
 - **One rule to check everything.** A gradient has the shape of its weight: `dW1` is `(576, 5)` because `W1` is.
 
-> **You know this.** The chain rule of FN-103, written for matrices.
-
 #### [day1#autograd-graph] The library records the forward pass and replays it backwards
 
-*Automatic differentiation*
+*Gradients by the library*
 
 ```python
 W1 = torch.tensor(w1, requires_grad=True)
@@ -150,10 +163,10 @@ W1.grad.shape     # (576, 5)
 ```
 
 - Each operation adds a node to a **graph**
-- `backward()` applies the local rules from the loss back
+- `backward()` applies the local rules from the loss back: automatic differentiation (autograd)
 - Gradients **add up** in `.grad` until cleared
 
-**1e-16** largest gap between hand and autograd in 64-bit numbers (Lab 1.1)
+**1e-16** largest gap between hand and autograd in 64-bit numbers
 
 #### [day1#check-shapes] Which gradient is right?
 
@@ -191,6 +204,8 @@ Compute the gradients of a two-layer network by hand in NumPy and with automatic
 - Draw mini-batches from a shuffled training set
 - Measure validation loss and accuracy without gradients
 
+Course map: Day 1 of 4, session 2 of 4
+
 #### [day1#five-lines] Every training step is the same five lines
 
 *The training step*
@@ -203,7 +218,7 @@ loss.backward()                     # 4 backward
 optimiser.step()                    # 5 update the weights
 ```
 
-> **From a two-layer network to a language model**, these five lines do not change. What changes is the model, the data and the loss.
+> **From this network to a language model**, the five lines stay; the model, the data and the loss change.
 
 #### [day1#what-loss-receives] Cross-entropy takes logits, not probabilities
 
@@ -213,24 +228,22 @@ optimiser.step()                    # 5 update the weights
 - Its inputs: raw scores of shape (N, classes) and class numbers of shape (N,)
 - Give it probabilities and it applies a second softmax: **no error, a loss that cannot reach zero**
 
-**1.27** the loss of a perfect prediction when softmax is applied twice (Lab 1.4)
+**1.27** the loss of a perfect prediction when softmax is applied twice
 
 #### [day1#optimiser-rule] The optimiser is the rule that turns a gradient into a step
 
-*The optimiser*
+*From gradient to step*
 
-- **Gradient descent (SGD).** `w = w − lr × grad`. The learning rate is the step size.
+- **Gradient descent (SGD).** `w = w − lr × grad`: a step against the gradient. The learning rate, lr, is the step size.
 - **Adam.** Scales each step by running averages of the gradient and its square. A rate of 0.001 works on most small problems.
 
-> **In the labs.** Adam in Lab 1.2; plain gradient descent in Labs 1.3 and 1.4.
-
-#### [day1#mini-batches] A mini-batch is a noisy, cheap estimate of the full gradient
+#### [day1#mini-batches] How many swatches per step?
 
 *Batches*
 
 - All 3,000 swatches per step: an exact gradient, one update per pass
-- 32 swatches per step: a noisy gradient, **94 updates per pass**
-- An **epoch** is one pass over the training set, in a new random order
+- A mini-batch of 32 swatches per step: a noisy, cheap gradient, **94 updates per pass**
+- An epoch is one pass over the training set; shuffle before each
 
 > **What goes wrong.** Inputs shuffled without their labels leave nothing to learn.
 
@@ -247,7 +260,7 @@ with torch.no_grad():
           .float().mean()
 ```
 
-- `eval()`: layers such as dropout switch to their test behaviour
+- `eval()`: evaluation mode, where some layers (session 3) switch to their test behaviour
 - `no_grad()`: no graph is recorded, saving memory and time
 - Once per epoch, on data the training step never sees
 
@@ -257,9 +270,9 @@ with torch.no_grad():
 
 Figure: Training and validation loss of the reference run over 12 epochs. Both start at chance, 2.08, and fall together to about 0.7; the validation loss stays just under the training loss.
 
-**0.79** validation accuracy after 12 epochs; chance is 0.125
+37,448 weights, Adam at 0.001, batches of 32. Validation loss from 1.99 to 0.70.
 
-37,448 weights, Adam at 0.001, batches of 32. Validation loss from 1.99 to 0.70 (Lab 1.2, reference run).
+**0.79** validation accuracy after 12 epochs; chance is 0.125
 
 #### [day1#tolerance-not-equality] Two correct runs differ; say by how much they may
 
@@ -307,6 +320,8 @@ Write a training loop with batching, a loss and an optimiser for the textile swa
 - Explain what dropout and weight decay change
 - Choose a stopping epoch from the validation curve
 
+Course map: Day 1 of 4, session 3 of 4
+
 #### [day1#learning-rate-first] Tune the learning rate first: it decides whether anything else matters
 
 *The learning rate*
@@ -330,36 +345,38 @@ Figure: Validation loss over eight epochs at three learning rates. At 0.001 the 
 
 #### [day1#overfitting-gap] The gap between the two losses is what the network memorised
 
-*Overfitting*
+*Memorising*
+
+> **Recap.** Overfitting: a model fits its training examples, noise included, better than it fits new data.
 
 - Training loss keeps falling while the network has capacity to spare
 - Validation loss stops when the rest is **particular to the training examples**
 - The gap grows with a larger network, less data, more epochs
 
-> **At the cooperative.** With 400 swatches and 256 hidden units: training loss 0.52, validation loss 0.95 after 60 epochs. A gap of 0.43 (Lab 1.3).
+> **At the cooperative.** 400 swatches, 256 hidden units (layer 1's outputs), 60 epochs: training loss 0.52, validation loss 0.95, a gap of 0.43.
 
-#### [day1#dropout-weight-decay] Dropout and weight decay make memorising harder
+#### [day1#dropout-weight-decay] Regularisation makes memorising harder
 
-*Regularisation*
+*Against memorising*
 
 - **Dropout.** In training, each hidden unit is switched off with probability p at every step. Off in evaluation mode.
 - **Weight decay.** Every step pulls each weight a little towards zero.
-- **Augmentation.** Changed copies that keep the label: a flipped or shifted image. Day 2.
+- **Changed copies.** A flipped or shifted image that keeps its label. Day 2.
 
 > **What goes wrong.** Validating with dropout still on. `model.eval()` prevents it.
 
-#### [day1#regularisation-evidence] The gap shrank; the validation loss hardly moved
+#### [day1#regularisation-evidence] What did dropout and weight decay change?
 
-*What the lab measured*
+*Regularisation, measured*
 
 | 400 swatches, 60 epochs | Training loss | Validation loss | Gap | Validation accuracy |
 | --- | --- | --- | --- | --- |
 | Plain | 0.52 | 0.95 | 0.43 | 0.64 |
 | Dropout 0.5 | 0.86 | 1.05 | 0.19 | 0.68 |
 | Weight decay 0.001 | 0.60 | 0.93 | 0.33 | 0.64 |
-| All 3,000 swatches, 12 epochs (Lab 1.2) | 0.73 | 0.70 | 0 | 0.79 |
+| All 3,000 swatches, 12 epochs | 0.73 | 0.70 | 0 | 0.79 |
 
-> **Read it honestly.** Regularisation stops a network from flattering itself. It does not replace the data that is missing.
+> **The gap shrank; the validation loss hardly moved.** Regularisation stops a network from flattering itself. It does not replace missing data.
 
 #### [day1#early-stopping] Keep the weights of the best validation epoch
 
@@ -367,9 +384,9 @@ Figure: Validation loss over eight epochs at three learning rates. At 0.001 the 
 
 - Save the weights whenever the validation loss improves
 - **Patience**: stop after this many epochs without an improvement
-- The stopping epoch is chosen on **validation** data; the test set is used once
+- This is early stopping: the epoch is chosen on **validation** data; the test set is used once
 
-> **In Lab 1.3.** Patience 3 keeps epoch 43 (loss 0.98); patience 10 keeps epoch 58 (0.93).
+> Patience 3 keeps epoch 43 (loss 0.98); patience 10 keeps epoch 58 (0.93).
 
 #### [day1#curve-reading-table] Four shapes cover most of what a curve can tell you
 
@@ -417,6 +434,8 @@ Run the same model at three learning rates, then with and without dropout on a s
 - Find a fault in the loss input, the learning rate and the data order
 - Keep a debugging log that another engineer can follow
 
+Course map: Day 1 of 4, session 4 of 4
+
 #### [day1#silent-failure] A broken training script usually runs without an error
 
 *Why this is hard*
@@ -452,7 +471,7 @@ Run the same model at three learning rates, then with and without dropout on a s
 
 > **One change at a time, one log line each:** what you tested, saw and changed.
 
-#### [day1#stacked-faults] A correct fix can leave the test failing
+#### [day1#stacked-faults] The loss input is fixed: does the test pass now?
 
 *Stacked faults*
 
@@ -462,7 +481,7 @@ Run the same model at three learning rates, then with and without dropout on a s
 | Loss input fixed, rate still 30 | 4.4 | Fails: another fault |
 | Loss input fixed, rate 0.1 | 0.08 | Passes |
 
-> **What goes wrong.** Undoing a correct fix because the curve did not improve. Keep the fix when its own check passes (a perfect prediction now costs 0), and look for the next fault.
+> **What goes wrong.** Undoing a correct fix because the curve did not improve. Keep it when its own check passes, and look for the next fault.
 
 #### [day1#pipeline-test] Tag every row and see whether the pairs survive
 
@@ -479,11 +498,11 @@ for xb, yb in make_batches(X, tag, 8, g):
 - Give the pipeline inputs that **are** their labels
 - Any batch where they differ is a pipeline bug
 
-**2.08 → 1.23** validation loss with two fixes, and with the third (the data order), after 8 epochs (Lab 1.4)
+**2.08 → 1.23** validation loss with two fixes, then with the third (the data order), 8 epochs
 
-#### [day1#batches-by-class] A loss that falls within each class and jumps at the next
+#### [day1#batches-by-class] Read this batch log: what is wrong with the data?
 
-*Another data-order fault*
+*Reading a batch log*
 
 - batch 1: 32 stripes · loss 1.98
 - batch 11: 32 stripes · loss 0.51
@@ -495,7 +514,7 @@ for xb, yb in make_batches(X, tag, 8, g):
 - Each class starts high and falls: the network learns "say chevron", and the next class punishes it
 - Broken pairs look different: every batch loss stays near ln 8
 
-#### [day1#batches-by-class-fix] Shuffle the examples, not the batches
+#### [day1#batches-by-class-fix] Which shuffle fixes it?
 
 *The fix*
 
@@ -505,7 +524,7 @@ for xb, yb in make_batches(X, tag, 8, g):
 | One-class batches, taken in a new order each epoch | 1.07 | 0.22 |
 | Swatches in a new random order each epoch | 7.84 | 0.52 |
 
-> **The test.** Print the labels of the first three batches. A representative batch looks like the whole training set: most classes, in about their usual shares.
+> **Shuffle the examples, not the batches.** Then print the labels of the first three batches: a representative batch looks like the whole training set, most classes in about their usual shares.
 
 #### [day1#check-one-batch] Where is the fault?
 
