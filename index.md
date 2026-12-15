@@ -226,4 +226,4 @@ A small model for one cooperative use case (image classifier, bilingual search o
 
 SDAIA Academy · AI Engineering Track · Deep Learning and Generative AI Fundamentals
 
-Course version 2027.3.0 · engine 1.0.3 · built 2026-12-15 · commit c9cef4e
+Course version 2027.3.0 · engine 1.0.4 · built 2026-12-15 · commit c9cef4e
