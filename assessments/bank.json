@@ -55,7 +55,7 @@
       "prompt": "The junior engineer calls backward() on the same loss two times in a row and prints the gradient of a weight after each call. The second value is twice the first. Why?",
       "options": [
         "The new gradient was added to the stored one",
-        "The learning rate was applied twice by the optimiser",
+        "The weight update was applied twice",
         "The loss was computed on two batches",
         "The gradient was rounded in 32 bits"
       ],

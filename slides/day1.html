@@ -4,44 +4,60 @@
 
 <section class="slide" id="agenda" data-auto="agenda"></section>
 
+<section class="slide" id="course-map" data-auto="map">
+  <aside class="notes"><p>Walk the room through the week as one cooperative's three models. Day 1 opens the training loop of a small network, by hand, and debugs one that will not learn. Day 2 moves to photographs: convolutions, then a pretrained image model adapted to 800 labels and evaluated honestly. Day 3 turns text into tokens and vectors, takes attention apart and measures a bilingual search. Day 4 generates text, sets output heads and thresholds, and chooses a model per use case from the week's own numbers. Day 5 is the capstone: one small model, defended live. Ask which day each person's own work most needs, and come back to the map at the start of each day.</p></aside>
+</section>
+
 <section class="slide" id="case-study">
   <div class="kicker">The case study</div>
   <h2>One cooperative, three small models</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>The pattern classifier</h4><p class="small mb0">Names the pattern in a photograph: eight classes. Days 1 and 2.</p></div>
-    <div class="card c-cyan"><h4>The catalogue search</h4><p class="small mb0">Searches 4,000 Arabic and English descriptions. Day 3.</p></div>
-    <div class="card c-coral"><h4>The description drafter</h4><p class="small mb0">A small language model that writes one product line. Day 4.</p></div>
+    <div class="card c-teal frag"><h4>The pattern classifier</h4><p class="small mb0">Names the pattern in a photograph. Days 1 and 2.</p></div>
+    <div class="card c-cyan frag"><h4>The catalogue search</h4><p class="small mb0">Searches 4,000 Arabic and English descriptions. Day 3.</p></div>
+    <div class="card c-coral frag"><h4>The description drafter</h4><p class="small mb0">A small language model that writes one product line. Day 4.</p></div>
   </div>
-  <div class="callout note mt"><b>A fictional cooperative of weavers and basket makers.</b> All data is synthetic, from fixed seeds. You are its junior machine learning engineer.</div>
-  <aside class="notes"><p>Introduce the roles once: the cooperative's director decides; the master weaver owns the pattern labels and wrote the first training script; the online shop manager owns search; the licensing and data protection officer checks licences and data protection. The three models are also the three use cases of the last lab and the three capstone options.</p></aside>
+  <div class="callout note mt"><b>A fictional cooperative of weavers and basket makers.</b> All data is synthetic. You are its junior machine learning engineer.</div>
+  <aside class="notes"><p>Start with the callout: the cooperative and the participant's role. Introduce the roles once: the cooperative's director decides; the master weaver owns the pattern labels and wrote the first training script; the online shop manager owns search; the licensing and data protection officer checks licences and data protection. All data is drawn from fixed seeds, so every number in the course can be reproduced.</p><p>Press 1: the pattern classifier, eight classes of pattern. Press 2: the catalogue search. Press 3: the description drafter. The three models are also the three use cases of the last lab and the three capstone options.</p></aside>
 </section>
 
 <section class="slide" id="what-you-keep">
   <div class="kicker">The week</div>
   <h2>Each day removes one layer of magic</h2>
   <div class="ladder" style="--n:4">
-    <div class="rung c-teal on"><b>Day 1</b>Tensors and training<small>the loop, by hand</small></div>
-    <div class="rung c-cyan off"><b>Day 2</b>Vision and transfer<small>800 labels are enough</small></div>
-    <div class="rung c-purple off"><b>Day 3</b>Transformers and embeddings<small>tokens, attention, search</small></div>
-    <div class="rung c-coral off"><b>Day 4</b>Generation and choice<small>sampling, heads, licences</small></div>
+    <div class="rung c-teal on"><b>Day 1</b><span data-noterm>Tensors and training</span><small>the loop, by hand</small></div>
+    <div class="rung c-cyan off"><b>Day 2</b><span data-noterm>Vision and transfer</span><small>800 labels are enough</small></div>
+    <div class="rung c-purple off"><b>Day 3</b><span data-noterm>Transformers and embeddings</span><small>text as numbers, and a search</small></div>
+    <div class="rung c-coral off"><b>Day 4</b><span data-noterm>Generation and choice</span><small>writing text, choosing a model</small></div>
   </div>
-  <p class="small muted mt">Day 5 is yours: a small model for one use case, defended live.</p>
-  <aside class="notes"><p>AI policy, say it now: AI-off for the supervised checks and for the first attempt at two labs, the training loop (1.2) and attention (3.2). In the other labs an assistant may explain and hint one step at a time. The capstone is AI-full and defended live, with one hyperparameter changed in front of the assessor.</p></aside>
+  <aside class="notes"><p>The four day titles are the names the week will teach; say what each day opens up in plain words, as the small lines do. Day 5 is the participant's own: a small model for one use case, defended live.</p><p>AI policy, say it now: AI-off for the supervised checks and for the first attempt at two labs, the training loop (1.2) and attention (3.2). In the other labs an assistant may explain and hint one step at a time. The capstone is AI-full and defended live, with one hyperparameter changed in front of the assessor.</p></aside>
 </section>
 
 <!-- Session 1 -->
 
 <section class="slide section" id="s1" data-auto="section" data-session="1"></section>
 
+<section class="slide" id="course-assumes" data-label="What this course assumes" data-lo="LO2">
+  <div class="kicker">Before we start</div>
+  <h2>What this course assumes you know</h2>
+  <ul class="bullets">
+    <li class="frag">A model is fitted on the training set, tuned on the <dfn>validation set</dfn>, and scored once on the test set.</li>
+    <li class="frag">A <dfn>gradient</dfn> says, for each weight, how fast the loss rises when that weight grows.</li>
+    <li class="frag">The <dfn>chain rule</dfn> multiplies the local derivatives along a computation: how its output changes with its input.</li>
+    <li class="frag">The <dfn>softmax</dfn> turns a row of scores into probabilities: each positive, together adding up to 1.</li>
+  </ul>
+  <p class="xsmall muted mt-s">Depth: AE-201, FN-103 and the pre-work notebook.</p>
+  <aside class="notes"><p>Two minutes. A refresher, not a lesson: read each line, take one example from the room, move on.</p><p>Press 1: the three sets; the caption of the next slide but one splits the swatches this way, and the validation set is what every curve of today is read on. Press 2: the gradient; session 1 computes one by hand. Press 3: the chain rule; the backward pass is nothing else. Press 4: the softmax; the first network of the day ends in one, and Day 4 divides its scores by a temperature.</p><p>If the room looks unsure on a line, these lines are all the course needs; the depth is in AE-201 (the three sets), FN-103 (gradients and the chain rule) and the pre-work notebook (softmax and cross-entropy by hand, with exercises).</p></aside>
+</section>
+
 <section class="slide" id="tensor-is-array" data-lo="LO2">
-  <div class="kicker">What a tensor is</div>
-  <h2>A tensor is an array with a shape, a number format and a device</h2>
+  <div class="kicker">The data structure</div>
+  <h2>A <dfn>tensor</dfn> is an array with a shape, a number format and a device</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li><b>Shape</b>: how many axes, how long each one is</li>
-      <li><b>Number format</b>: 32-bit floats by default</li>
-      <li><b>Device</b>: the processor or a graphics processor</li>
-      <li>It can <b>remember how it was computed</b></li>
+      <li class="frag" data-frag="a"><b>Shape</b>: how many axes, how long each one is</li>
+      <li class="frag" data-frag="a"><b>Number format</b>: 32-bit floats by default</li>
+      <li class="frag" data-frag="b"><b>Device</b>: the processor or a graphics processor</li>
+      <li class="frag" data-frag="b">It can <b>remember how it was computed</b></li>
     </ul>
     <pre class="code"><code class="language-python">X.shape    # torch.Size([4, 576])
 X.dtype    # torch.float32
@@ -49,7 +65,7 @@ X.device   # cpu
 W1.requires_grad   # True</code></pre>
   </div>
   <div class="callout tip mt"><b>At the cooperative.</b> Four grey swatches of 24 by 24 pixels: shape <code>(4, 576)</code>.</div>
-  <aside class="notes"><p>Everyone has used NumPy arrays (the pre-work). The new parts are the device and the recorded history. Do not go into graphics processors: every lab of this course runs on a laptop processor.</p></aside>
+  <aside class="notes"><p>Everyone has used NumPy arrays (the pre-work). Start from the callout: four swatches, one row of 576 numbers each. Press 1: shape and number format, the two parts an array already has. Press 2: the new parts, the device and the recorded history. Do not go into graphics processors: every lab of this course runs on a laptop processor.</p></aside>
 </section>
 
 <section class="slide" id="swatches" data-lo="LO2">
@@ -57,7 +73,7 @@ W1.requires_grad   # True</code></pre>
   <h2>Eight patterns, laid straight on the sorting table</h2>
   <div class="figure">
     <img src="../assets/swatches.png" width="1040" alt="Two grey swatches for each of eight pattern classes: stripe, chevron, diamond, check, triangle, dot, wave and star. Contrast, weave and noise differ from swatch to swatch.">
-    <div class="caption">4,000 synthetic swatches: 3,000 to train, 500 to validate, 500 to test. Grey, 24 by 24 pixels, 576 numbers each.</div>
+    <div class="caption">4,000 synthetic swatches: 3,000 to train, 500 to validate, 500 to test.</div>
   </div>
   <aside class="notes"><p>Day 1 uses swatches laid straight and cut at the same place, so that a plain two-layer network can learn them. Tomorrow's catalogue photographs are turned and shifted, and the same network fails on them: that failure opens Day 2. Do not give the number away yet.</p></aside>
 </section>
@@ -67,25 +83,25 @@ W1.requires_grad   # True</code></pre>
   <h2>Predict the shape before you run the line</h2>
   <table class="t">
     <tr><th>Operation</th><th>Shapes in</th><th>Shape out</th></tr>
-    <tr><td><code>X @ W1</code></td><td>(4, 576) and (576, 5)</td><td>(4, 5)</td></tr>
-    <tr><td><code>X @ W1 + b1</code></td><td>(4, 5) and (5,)</td><td>(4, 5)</td></tr>
-    <tr><td><code>X.mean(axis=0)</code></td><td>(4, 576)</td><td>(576,)</td></tr>
-    <tr><td><code>X.mean(axis=1, keepdims=True)</code></td><td>(4, 576)</td><td>(4, 1)</td></tr>
-    <tr class="hl"><td><code>X - X.mean(axis=1)</code></td><td>(4, 576) and (4,)</td><td>an error</td></tr>
+    <tr><td><code>X @ W1</code></td><td>(4, 576) and (576, 5)</td><td class="frag">(4, 5)</td></tr>
+    <tr><td><code>X @ W1 + b1</code></td><td>(4, 5) and (5,)</td><td class="frag">(4, 5)</td></tr>
+    <tr><td><code>X.mean(axis=0)</code></td><td>(4, 576)</td><td class="frag" data-frag="m">(576,)</td></tr>
+    <tr><td><code>X.mean(axis=1, keepdims=True)</code></td><td>(4, 576)</td><td class="frag" data-frag="m">(4, 1)</td></tr>
+    <tr class="hl"><td><code>X - X.mean(axis=1)</code></td><td>(4, 576) and (4,)</td><td class="frag">an error</td></tr>
   </table>
-  <div class="callout warn mt"><b>What goes wrong.</b> Most deep learning bugs are shape bugs that do not raise an error: a shape of <code>(4,)</code> against <code>(4, 1)</code> broadcasts to <code>(4, 4)</code> and trains on nonsense.</div>
-  <aside class="notes"><p>Cover the right column and ask for each row. The inner sizes of a matrix product must agree and disappear. The last row is task 1 of the lab.</p></aside>
+  <div class="callout warn mt frag"><b>What goes wrong.</b> Most deep learning bugs are shape bugs that raise no error and train on nonsense.</div>
+  <aside class="notes"><p>The right column starts empty: ask for each row before you press. Press 1: the product, (4, 5); the inner sizes of a matrix product must agree and disappear. Press 2: adding the bias keeps (4, 5). Press 3: both means, (576,) and (4, 1); ask what keepdims changed. Press 4: the last row is an error, 576 against 4; it is task 1 of the lab. Press 5: the warning; the next slide shows the case that raises no error.</p></aside>
 </section>
 
 <section class="slide" id="broadcasting-rule" data-lo="LO2">
   <div class="kicker">Broadcasting</div>
   <h2>Shapes align from the right; a size of 1 stretches</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>Works</h4><p class="small mb0"><code>(4, 576)</code> with <code>(576,)</code>: the last axes match, the vector is repeated over the 4 rows.<br><code>(4, 576)</code> with <code>(4, 1)</code>: the 1 stretches over the 576 columns.</p></div>
-    <div class="card c-coral"><h4>Fails, or worse</h4><p class="small mb0"><code>(4, 576)</code> with <code>(4,)</code>: 576 against 4, an error.<br><code>(4,)</code> with <code>(4, 1)</code>: no error, a <code>(4, 4)</code> table nobody asked for.</p></div>
+    <div class="card c-teal frag"><h4>Works</h4><p class="small mb0"><code>(4, 576)</code> with <code>(576,)</code>: the last axes match, the vector is repeated over the 4 rows.<br><code>(4, 576)</code> with <code>(4, 1)</code>: the 1 stretches over the 576 columns.</p></div>
+    <div class="card c-coral frag"><h4>Fails, or worse</h4><p class="small mb0"><code>(4, 576)</code> with <code>(4,)</code>: 576 against 4, an error.<br><code>(4,)</code> with <code>(4, 1)</code>: no error, a <code>(4, 4)</code> table nobody asked for.</p></div>
   </div>
-  <div class="callout tip mt"><b>Habit.</b> Print <code>.shape</code> after every new line until the shapes are boring.</div>
-  <aside class="notes"><p>The second failing case is the dangerous one: predictions of shape (N, 1) against labels of shape (N,) in a mean squared error give an N by N difference, and the loss still falls a little. Mention it; the debugging session returns to "runs without an error".</p></aside>
+  <div class="callout tip mt frag"><b>Habit.</b> Print <code>.shape</code> after every new line until the shapes are boring.</div>
+  <aside class="notes"><p>The pre-work called this broadcasting; the heading is its whole rule. Press 1: the two cases that work. Before press 2, ask what (4,) against (4, 1) gives. Press 2: the failures; the second one is the dangerous one: predictions of shape (N, 1) against labels of shape (N,) in a mean squared error give an N by N difference, and the loss still falls a little. Mention it; the debugging session returns to "runs without an error". Press 3: the habit.</p></aside>
 </section>
 
 <section class="slide" id="two-layer-network" data-lo="LO2">
@@ -93,18 +109,18 @@ W1.requires_grad   # True</code></pre>
   <h2>Two layers: multiply, bend, multiply, compare</h2>
   <div class="flow">
     <div class="step c-teal"><b>Input</b>X: (N, 576)</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>Layer 1</b>z1 = X W1 + b1, then relu</div>
-    <div class="arrow">→</div>
-    <div class="step c-purple"><b>Layer 2</b>z2 = h W2 + b2: eight scores</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>Loss</b>softmax, then −log p of the true class</div>
+    <div class="arrow frag" data-frag="l1">→</div>
+    <div class="step c-cyan frag" data-frag="l1"><b>Layer 1</b>z1 = X W1 + b1, then relu: negatives to 0</div>
+    <div class="arrow frag" data-frag="l2">→</div>
+    <div class="step c-purple frag" data-frag="l2"><b>Layer 2</b>z2 = h W2 + b2: eight scores</div>
+    <div class="arrow frag" data-frag="ls">→</div>
+    <div class="step c-coral frag" data-frag="ls"><b>Loss</b>softmax, then −log p of the true class</div>
   </div>
   <ul class="bullets mt">
-    <li>The eight raw scores are called <b>logits</b>; softmax turns them into probabilities</li>
-    <li><b>Cross-entropy</b> is the mean of −log p(true class): 0 when certain and right, ln 8 = 2.08 when guessing among eight</li>
+    <li class="frag" data-frag="l2">The eight raw scores are the <dfn data-term="logit">logits</dfn>; the softmax turns them into probabilities</li>
+    <li class="frag" data-frag="ls"><dfn>Cross-entropy</dfn> is the mean of −log p(true class): 0 when certain and right, ln 8 = 2.08 when guessing among eight</li>
   </ul>
-  <aside class="notes"><p>Keep ln 8 = 2.08 on the board all day: it is the loss of a network that knows nothing, and every flat curve today sits on it. In the lab the untrained network starts at 2.20, a little worse than guessing, because its random weights are confidently wrong on some swatches.</p></aside>
+  <aside class="notes"><p>Press 1: layer 1 multiplies and bends; relu (the rectified linear unit) keeps positive numbers and sets negatives to 0, which is the "bend" of the heading. Press 2: layer 2 gives eight scores, and their name, logits. Before press 3, ask what the loss should be when the network guesses evenly among eight classes. Press 3: the loss compares the scores with the true class, which is cross-entropy, and the answer, ln 8.</p><p>Keep ln 8 = 2.08 on the board all day: it is the loss of a network that knows nothing, and every flat curve today sits on it. In the lab the untrained network starts at 2.20, a little worse than guessing, because its random weights are confidently wrong on some swatches.</p></aside>
 </section>
 
 <section class="slide" id="chain-rule-backwards" data-lo="LO2">
@@ -113,18 +129,17 @@ W1.requires_grad   # True</code></pre>
   <div class="cols cols-2">
     <ol class="bullets">
       <li>Softmax with cross-entropy: <code>dz2 = (p − onehot) / N</code></li>
-      <li>Linear layer: <code>dW = a.T @ dz</code>, <code>db = dz.sum(0)</code></li>
-      <li>Pass back: <code>da = dz @ W.T</code></li>
-      <li>Relu: the gradient passes where <code>z1 &gt; 0</code></li>
+      <li class="frag" data-frag="lin">Linear layer: <code>dW = a.T @ dz</code>, <code>db = dz.sum(0)</code></li>
+      <li class="frag" data-frag="lin">Pass back: <code>da = dz @ W.T</code></li>
+      <li class="frag">Relu: the gradient passes where <code>z1 &gt; 0</code></li>
     </ol>
-    <div class="card c-teal"><h4>One rule to check everything</h4><p class="small mb0">A gradient has the shape of its weight: <code>dW1</code> is <code>(576, 5)</code> because <code>W1</code> is.</p></div>
+    <div class="card c-teal frag"><h4>One rule to check everything</h4><p class="small mb0">A gradient has the shape of its weight: <code>dW1</code> is <code>(576, 5)</code> because <code>W1</code> is.</p></div>
   </div>
-  <div class="callout note mt"><b>You know this.</b> The chain rule of FN-103, written for matrices.</div>
-  <aside class="notes"><p>Recap, not a derivation: participants computed derivatives with the chain rule in FN-103. Write the four lines on the board next to the forward flow, right to left. If someone asks where p minus onehot comes from: the derivative of minus log softmax, three lines of algebra, in the lab notes.</p></aside>
+  <aside class="notes"><p>Not a derivation: the chain rule is in the opening recap, written here for matrices. Write the four lines on the board next to the forward flow, right to left. Line 1 is visible: where the loss starts the backward pass. If someone asks where p minus onehot comes from: the derivative of minus log softmax, three lines of algebra, in the lab notes. Press 1: a linear layer, its own gradients and the one it passes back. Press 2: relu lets the gradient through only where its input was positive. Before press 3, ask how you would check dW1 without redoing the algebra. Press 3: by its shape.</p></aside>
 </section>
 
 <section class="slide" id="autograd-graph" data-lo="LO2">
-  <div class="kicker">Automatic differentiation</div>
+  <div class="kicker">Gradients by the library</div>
   <h2>The library records the forward pass and replays it backwards</h2>
   <div class="cols cols-2">
     <pre class="code"><code class="language-python">W1 = torch.tensor(w1, requires_grad=True)
@@ -133,13 +148,13 @@ loss = F.cross_entropy(z2, y)
 loss.backward()
 W1.grad.shape     # (576, 5)</code></pre>
     <ul class="bullets">
-      <li>Each operation adds a node to a <b>graph</b></li>
-      <li><code>backward()</code> applies the local rules from the loss back</li>
-      <li>Gradients <b>add up</b> in <code>.grad</code> until cleared</li>
+      <li class="frag" data-frag="g">Each operation adds a node to a <b>graph</b></li>
+      <li class="frag" data-frag="g"><code>backward()</code> applies the local rules from the loss back: <dfn data-term="automatic differentiation|autograd">automatic differentiation</dfn> (autograd)</li>
+      <li class="frag">Gradients <b>add up</b> in <code>.grad</code> until cleared</li>
     </ul>
   </div>
-  <div class="stat center mt"><div class="big">1e-16</div><div class="lbl">largest gap between hand and autograd in 64-bit numbers (Lab 1.1)</div></div>
-  <aside class="notes"><p>The two numbers are from the lab's reference run: hand and autograd differ by at most 1.0e-16 in 64 bits; the same gradients in 32 bits differ from the 64-bit ones by 8.7e-8. The lesson of the second number: comparisons need a tolerance that fits the number format. "Gradients add up" is the reason for zero_grad in session 2.</p></aside>
+  <div class="stat center mt frag"><div class="big">1e-16</div><div class="lbl">largest gap between hand and autograd in 64-bit numbers</div></div>
+  <aside class="notes"><p>The code is the forward pass of the previous slides, written once with tensors that record their history. Press 1: the graph, and what backward() does with it; the name is automatic differentiation, autograd for short. Press 2: gradients add up; that is the reason for zero_grad in session 2. Before press 3, ask how close hand and library should be. Press 3: the gap, from the reference run of Lab 1.1: hand and autograd differ by at most 1.0e-16 in 64 bits; the same gradients in 32 bits differ from the 64-bit ones by 8.7e-8. The lesson of the second number: comparisons need a tolerance that fits the number format.</p></aside>
 </section>
 
 <section class="slide" id="check-shapes" data-lo="LO2">
@@ -174,8 +189,8 @@ loss = F.cross_entropy(logits, yb)  # 2 loss
 optimiser.zero_grad()               # 3 clear old gradients
 loss.backward()                     # 4 backward
 optimiser.step()                    # 5 update the weights</code></pre>
-  <div class="callout tip mt"><b>From a two-layer network to a language model</b>, these five lines do not change. What changes is the model, the data and the loss.</div>
-  <aside class="notes"><p>Say each line aloud with the room. Line 3 can sit anywhere before line 4. In Lab 1.2 participants write exactly these lines, AI-off for the first attempt.</p></aside>
+  <div class="callout tip mt frag"><b>From this network to a language model</b>, the five lines stay; the model, the data and the loss change.</div>
+  <aside class="notes"><p>Say each line aloud with the room. Line 3 can sit anywhere before line 4; the optimiser of line 5 is the subject of the slide after next. Press 1: the takeaway. In Lab 1.2 participants write exactly these lines, AI-off for the first attempt.</p></aside>
 </section>
 
 <section class="slide" id="what-loss-receives" data-lo="LO2 LO3">
@@ -185,34 +200,33 @@ optimiser.step()                    # 5 update the weights</code></pre>
     <ul class="bullets">
       <li><code>F.cross_entropy</code> applies the softmax itself, in a numerically safe way</li>
       <li>Its inputs: raw scores of shape (N, classes) and class numbers of shape (N,)</li>
-      <li>Give it probabilities and it applies a second softmax: <b>no error, a loss that cannot reach zero</b></li>
+      <li class="frag">Give it probabilities and it applies a second softmax: <b>no error, a loss that cannot reach zero</b></li>
     </ul>
-    <div class="stat center"><div class="big">1.27</div><div class="lbl">the loss of a perfect prediction when softmax is applied twice (Lab 1.4)</div></div>
+    <div class="stat center frag"><div class="big">1.27</div><div class="lbl">the loss of a perfect prediction when softmax is applied twice</div></div>
   </div>
-  <aside class="notes"><p>This is the first of the three faults of Lab 1.4; do not announce that. The number: a perfect one-hot probability vector, pushed through a second softmax over eight classes, gives minus log of e over (e + 7), which is 1.27. Sources: PyTorch documentation, torch.nn.CrossEntropyLoss.</p></aside>
+  <aside class="notes"><p>This is the first of the three faults of Lab 1.4; do not announce that. The first two lines are visible: what the function expects. Ask what happens if it is given probabilities instead. Press 1: no error, and a loss with a floor. Before press 2, ask how high the floor is for a perfect prediction. Press 2: 1.27: a perfect one-hot probability vector, pushed through a second softmax over eight classes, gives minus log of e over (e + 7). Sources: PyTorch documentation, torch.nn.CrossEntropyLoss.</p></aside>
 </section>
 
 <section class="slide" id="optimiser-rule" data-lo="LO2">
-  <div class="kicker">The optimiser</div>
-  <h2>The optimiser is the rule that turns a gradient into a step</h2>
+  <div class="kicker">From gradient to step</div>
+  <h2>The <dfn data-term="optimiser|optimizer">optimiser</dfn> is the rule that turns a gradient into a step</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>Gradient descent (SGD)</h4><p class="small mb0"><code>w = w − lr × grad</code>. The learning rate is the step size.</p></div>
-    <div class="card c-cyan"><h4>Adam</h4><p class="small mb0">Scales each step by running averages of the gradient and its square. A rate of 0.001 works on most small problems.</p></div>
+    <div class="card c-teal frag"><h4><dfn>Gradient descent</dfn></h4><p class="small mb0"><code>w = w − lr × grad</code>: a step against the gradient. The <dfn>learning rate</dfn>, lr, is the step size.</p></div>
+    <div class="card c-cyan frag"><h4>Adam</h4><p class="small mb0">Scales each step by running averages of the gradient and its square. A rate of 0.001 works on most small problems.</p></div>
   </div>
-  <div class="callout note mt"><b>In the labs.</b> Adam in Lab 1.2; plain gradient descent in Labs 1.3 and 1.4.</div>
-  <aside class="notes"><p>No momentum formulas. The practical message: start with Adam at 0.001; know that plain gradient descent exists and shows the effect of the learning rate without anything in between. Sources: Kingma and Ba, Adam (2014).</p></aside>
+  <aside class="notes"><p>Press 1: gradient descent, the simplest rule; depth is in FN-103. Press 2: Adam. No momentum formulas. The practical message: start with Adam at 0.001; know that plain gradient descent exists and shows the effect of the learning rate without anything in between. In the labs: Adam in Lab 1.2; plain gradient descent (torch.optim.SGD) in Labs 1.3 and 1.4. Sources: Kingma and Ba, Adam (2014).</p></aside>
 </section>
 
 <section class="slide" id="mini-batches" data-lo="LO2">
   <div class="kicker">Batches</div>
-  <h2>A mini-batch is a noisy, cheap estimate of the full gradient</h2>
+  <h2>How many swatches per step?</h2>
   <ul class="bullets">
     <li>All 3,000 swatches per step: an exact gradient, one update per pass</li>
-    <li>32 swatches per step: a noisy gradient, <b>94 updates per pass</b></li>
-    <li>An <b>epoch</b> is one pass over the training set, in a new random order</li>
+    <li class="frag">A <dfn>mini-batch</dfn> of 32 swatches per step: a noisy, cheap gradient, <b>94 updates per pass</b></li>
+    <li class="frag">An <dfn>epoch</dfn> is one pass over the training set, in a new random order</li>
   </ul>
-  <div class="callout warn mt"><b>What goes wrong.</b> Inputs shuffled without their labels leave nothing to learn.</div>
-  <aside class="notes"><p>3,000 divided by 32 is 93.75, so 94 batches, the last one smaller. The warning is the third fault of Lab 1.4 (inputs shuffled, labels not). Data stored class by class waits for session 4; if someone asks what a batch of 32 stripes teaches the network, say "we will read its log this afternoon".</p></aside>
+  <div class="callout warn mt frag"><b>What goes wrong.</b> Inputs shuffled without their labels leave nothing to learn.</div>
+  <aside class="notes"><p>The first line is visible: the exact gradient costs a pass over all 3,000 swatches for one step. Ask what a step on 32 swatches would buy. Press 1: the mini-batch, a noisy and cheap estimate of the full gradient; 3,000 divided by 32 is 93.75, so 94 batches, the last one smaller. Press 2: the epoch. Press 3: the warning, which is the third fault of Lab 1.4 (inputs shuffled, labels not). Data stored class by class waits for session 4; if someone asks what a batch of 32 stripes teaches the network, say "we will read its log this afternoon".</p></aside>
 </section>
 
 <section class="slide" id="validation-pass" data-lo="LO2">
@@ -226,12 +240,12 @@ with torch.no_grad():
     acc = (logits.argmax(1) == yva)
           .float().mean()</code></pre>
     <ul class="bullets">
-      <li><code>eval()</code>: layers such as dropout switch to their test behaviour</li>
-      <li><code>no_grad()</code>: no graph is recorded, saving memory and time</li>
-      <li>Once per epoch, on data the training step never sees</li>
+      <li class="frag" data-frag="v"><code>eval()</code>: evaluation mode, where some layers (session 3) switch to their test behaviour</li>
+      <li class="frag" data-frag="v"><code>no_grad()</code>: no graph is recorded, saving memory and time</li>
+      <li class="frag">Once per epoch, on data the training step never sees</li>
     </ul>
   </div>
-  <aside class="notes"><p>The split into training, validation and test sets is AE-201's subject and is assumed here. The code on the slide breaks the last line for width; in a notebook it is one line. Remind them to call model.train() again before the next epoch.</p></aside>
+  <aside class="notes"><p>The three sets are in the opening recap; depth is in AE-201. The code on the slide breaks the last line for width; in a notebook it is one line. Press 1: the two calls that keep the pass from learning; the layers that change in evaluation mode come in session 3 (dropout). Press 2: when the pass runs. Remind them to call model.train() again before the next epoch.</p></aside>
 </section>
 
 <section class="slide" id="reference-curves" data-lo="LO2">
@@ -242,11 +256,11 @@ with torch.no_grad():
       <img src="../assets/d1_2_curves.png" width="760" alt="Training and validation loss of the reference run over 12 epochs. Both start at chance, 2.08, and fall together to about 0.7; the validation loss stays just under the training loss.">
     </div>
     <div class="stack">
-      <div class="stat"><div class="big">0.79</div><div class="lbl">validation accuracy after 12 epochs; chance is 0.125</div></div>
-      <p class="small">37,448 weights, Adam at 0.001, batches of 32. Validation loss from 1.99 to 0.70 (Lab 1.2, reference run).</p>
+      <p class="small">37,448 weights, Adam at 0.001, batches of 32. Validation loss from 1.99 to 0.70.</p>
+      <div class="stat frag"><div class="big">0.79</div><div class="lbl">validation accuracy after 12 epochs; chance is 0.125</div></div>
     </div>
   </div>
-  <aside class="notes"><p>This is the reference run of Lab 1.2; the participants' curves are compared with it within a tolerance (last validation loss within 0.15, accuracy within 0.08). Ask why the validation loss is below the training loss here: the training loss is averaged over an epoch during which the network was still improving, the validation loss is measured at its end.</p></aside>
+  <aside class="notes"><p>This is the reference run of Lab 1.2; the participants' curves are compared with it within a tolerance (last validation loss within 0.15, accuracy within 0.08). Ask why the validation loss is below the training loss here: the training loss is averaged over an epoch during which the network was still improving, the validation loss is measured at its end. Before press 1, ask what accuracy a loss of 0.70 might mean against a chance of one in eight. Press 1: 0.79.</p></aside>
 </section>
 
 <section class="slide" id="tolerance-not-equality" data-lo="LO2">
@@ -254,11 +268,11 @@ with torch.no_grad():
   <h2>Two correct runs differ; say by how much they may</h2>
   <ul class="bullets">
     <li>Another batch order or seed gives a different path to a similar place</li>
-    <li>Fix the seed to repeat <b>your</b> run; state a tolerance to compare with <b>another</b></li>
-    <li>Keep each curve as a file, with its settings</li>
+    <li class="frag">Fix the seed to repeat <b>your</b> run; state a tolerance to compare with <b>another</b></li>
+    <li class="frag" data-frag="k">Keep each curve as a file, with its settings</li>
   </ul>
-  <div class="callout tip mt"><b>Experiment tracking</b> (MLflow, TensorBoard) keeps one record per run: settings, curves, code version.</div>
-  <aside class="notes"><p>The labs write each run to a JSON file in labs/runs; the capstone rubric gives 20 points to reproducibility, and training logs with the commit history are the authenticity evidence. Tools are examples: any tracker that stores settings with curves will do.</p></aside>
+  <div class="callout tip mt frag" data-frag="k"><b>Experiment tracking</b> (MLflow, TensorBoard) keeps one record per run: settings, curves, code version.</div>
+  <aside class="notes"><p>The first line is visible: the seed is the starting number of the random generator, which decides the first weights and the batch order. Ask how two people can then compare their runs. Press 1: the seed for your own run, a tolerance for another's. Press 2: keep every curve with its settings; experiment tracking does it for you. The labs write each run to a JSON file in labs/runs; the capstone rubric gives 20 points to reproducibility, and training logs with the commit history are the authenticity evidence. Tools are examples: any tracker that stores settings with curves will do.</p></aside>
 </section>
 
 <section class="slide" id="check-zero-grad" data-lo="LO2">
@@ -293,12 +307,12 @@ with torch.no_grad():
       <img src="../assets/d1_3_rates.png" width="760" alt="Validation loss over eight epochs at three learning rates. At 0.001 the loss stays flat at chance, 2.08. At 0.1 it falls steadily to 1.23. At 3.0 it jumps between 2.4 and above 4.">
     </div>
     <ul class="bullets small">
-      <li><b>0.001</b>: flat at 2.08, accuracy 0.11. Too low: the weights barely move</li>
-      <li><b>0.1</b>: falls to 1.23, accuracy 0.62. Usable</li>
-      <li><b>3.0</b>: between 2.4 and 12. Too high: every step overshoots</li>
+      <li class="frag"><b>0.001</b>: flat at 2.08, accuracy 0.11. Too low: the weights barely move</li>
+      <li class="frag"><b>0.1</b>: falls to 1.23, accuracy 0.62. Usable</li>
+      <li class="frag"><b>3.0</b>: between 2.4 and 12. Too high: every step overshoots</li>
     </ul>
   </div>
-  <aside class="notes"><p>Numbers from Lab 1.3, plain gradient descent on the swatches, eight epochs. Point out that "too low" and "broken" look the same on this plot: a flat line at ln 8. Session 4 separates the two.</p></aside>
+  <aside class="notes"><p>Numbers from Lab 1.3, plain gradient descent on the swatches, eight epochs. Let the room read the plot first and say which curve is too low and which too high. Presses 1 to 3: one rate each, with its verdict. Point out that "too low" and "broken" look the same on this plot: a flat line at ln 8. Session 4 separates the two.</p></aside>
 </section>
 
 <section class="slide" id="sweep-powers-of-ten" data-lo="LO2">
@@ -306,54 +320,55 @@ with torch.no_grad():
   <h2>Sweep powers of ten, read curves, then refine</h2>
   <div class="flow">
     <div class="step c-teal"><b>1 · Coarse</b>0.001, 0.01, 0.1, 1: a few epochs each</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>2 · Read</b>too low, usable or too high, from the validation curve</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>3 · Refine</b>two or three values around the best one</div>
+    <div class="arrow frag" data-frag="r">→</div>
+    <div class="step c-cyan frag" data-frag="r"><b>2 · Read</b>too low, usable or too high, from the validation curve</div>
+    <div class="arrow frag" data-frag="f">→</div>
+    <div class="step c-coral frag" data-frag="f"><b>3 · Refine</b>two or three values around the best one</div>
   </div>
   <ul class="bullets mt">
-    <li>Change <b>one setting at a time</b>, from the same starting weights</li>
-    <li>A larger batch gives a less noisy gradient and often tolerates a larger rate</li>
+    <li class="frag" data-frag="b">Change <b>one setting at a time</b>, from the same starting weights</li>
+    <li class="frag" data-frag="b">A larger batch gives a less noisy gradient and often tolerates a larger rate</li>
   </ul>
-  <aside class="notes"><p>Batch size is the lab's stretch item. Keep schedules to this one line: the fine-tuning lab of Day 2 uses two rates, a small one for the pretrained block and a larger one for the new head, and that is as far as this course goes.</p></aside>
+  <aside class="notes"><p>Press 1: read each coarse run as one of the three verdicts of the last slide. Press 2: refine around the best. Press 3: the two rules of any sweep. Batch size is the lab's stretch item. Keep schedules to this one line: the fine-tuning lab of Day 2 uses two rates, a small one for the pretrained block and a larger one for the new head, and that is as far as this course goes.</p></aside>
 </section>
 
 <section class="slide" id="overfitting-gap" data-lo="LO2">
-  <div class="kicker">Overfitting</div>
+  <div class="kicker">Memorising</div>
   <h2>The gap between the two losses is what the network memorised</h2>
-  <ul class="bullets">
-    <li>Training loss keeps falling while the network has capacity to spare</li>
-    <li>Validation loss stops when the rest is <b>particular to the training examples</b></li>
-    <li>The gap grows with a larger network, less data, more epochs</li>
+  <div class="callout recap"><b>Recap.</b> <dfn data-term="overfitting|overfit|overfits">Overfitting</dfn>: a model fits its training examples, noise included, better than it fits new data.</div>
+  <ul class="bullets mt">
+    <li class="frag">Training loss keeps falling while the network has capacity to spare</li>
+    <li class="frag">Validation loss stops when the rest is <b>particular to the training examples</b></li>
+    <li class="frag">The gap grows with a larger network, less data, more epochs</li>
   </ul>
-  <div class="callout tip mt"><b>At the cooperative.</b> With 400 swatches and 256 hidden units: training loss 0.52, validation loss 0.95 after 60 epochs. A gap of 0.43 (Lab 1.3).</div>
-  <aside class="notes"><p>AE-201 taught overfitting with classical models; the picture is the same, the knob "more epochs" is new. The 400-swatch run is the plain run of task 3.</p></aside>
+  <div class="callout tip mt frag"><b>At the cooperative.</b> 400 swatches, 256 hidden units (layer 1's outputs), 60 epochs: training loss 0.52, validation loss 0.95, a gap of 0.43.</div>
+  <aside class="notes"><p>The recap line is all the room needs; depth for classical models is in AE-201. The picture is the same for a network, and the knob "more epochs" is new. Presses 1 to 3: what each loss does, and what widens the gap. Before press 4, ask how large the gap could be on 400 swatches. Press 4: the plain run of Lab 1.3, task 3.</p></aside>
 </section>
 
 <section class="slide" id="dropout-weight-decay" data-lo="LO2">
-  <div class="kicker">Regularisation</div>
-  <h2>Dropout and weight decay make memorising harder</h2>
+  <div class="kicker">Against memorising</div>
+  <h2><dfn data-term="regularisation|regularise|regulariser">Regularisation</dfn> makes memorising harder</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Dropout</h4><p class="small mb0">In training, each hidden unit is switched off with probability p at every step. Off in evaluation mode.</p></div>
-    <div class="card c-cyan"><h4>Weight decay</h4><p class="small mb0">Every step pulls each weight a little towards zero.</p></div>
-    <div class="card c-purple"><h4>Augmentation</h4><p class="small mb0">Changed copies that keep the label: a flipped or shifted image. Day 2.</p></div>
+    <div class="card c-teal frag"><h4><dfn>Dropout</dfn></h4><p class="small mb0">In training, each hidden unit is switched off with probability p at every step. Off in evaluation mode.</p></div>
+    <div class="card c-cyan frag"><h4><dfn>Weight decay</dfn></h4><p class="small mb0">Every step pulls each weight a little towards zero.</p></div>
+    <div class="card c-purple frag"><h4>Changed copies</h4><p class="small mb0">A flipped or shifted image that keeps its label. Day 2.</p></div>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> Validating with dropout still on. <code>model.eval()</code> prevents it.</div>
-  <aside class="notes"><p>Sources: Srivastava et al., Dropout (2014). Augmentation is taught and used in Lab 2.3; here it is named so that the three sit side by side.</p></aside>
+  <div class="callout warn mt frag"><b>What goes wrong.</b> Validating with dropout still on. <code>model.eval()</code> prevents it.</div>
+  <aside class="notes"><p>The heading names the family; each card is one member. Press 1: dropout. Press 2: weight decay. Press 3: changed copies of the training images; Day 2 names them (augmentation) and uses them in Lab 2.3; here they sit beside the other two. Press 4: the fault that goes with dropout. Sources: Srivastava et al., Dropout (2014).</p></aside>
 </section>
 
 <section class="slide" id="regularisation-evidence" data-lo="LO2">
-  <div class="kicker">What the lab measured</div>
-  <h2>The gap shrank; the validation loss hardly moved</h2>
+  <div class="kicker">Regularisation, measured</div>
+  <h2>What did dropout and weight decay change?</h2>
   <table class="t">
     <tr><th>400 swatches, 60 epochs</th><th class="num">Training loss</th><th class="num">Validation loss</th><th class="num">Gap</th><th class="num">Validation accuracy</th></tr>
     <tr><td>Plain</td><td class="num">0.52</td><td class="num">0.95</td><td class="num">0.43</td><td class="num">0.64</td></tr>
-    <tr><td>Dropout 0.5</td><td class="num">0.86</td><td class="num">1.05</td><td class="num">0.19</td><td class="num">0.68</td></tr>
-    <tr><td>Weight decay 0.001</td><td class="num">0.60</td><td class="num">0.93</td><td class="num">0.33</td><td class="num">0.64</td></tr>
-    <tr class="hl"><td>All 3,000 swatches, 12 epochs (Lab 1.2)</td><td class="num">0.73</td><td class="num">0.70</td><td class="num">0</td><td class="num">0.79</td></tr>
+    <tr class="frag" data-frag="r"><td>Dropout 0.5</td><td class="num">0.86</td><td class="num">1.05</td><td class="num">0.19</td><td class="num">0.68</td></tr>
+    <tr class="frag" data-frag="r"><td>Weight decay 0.001</td><td class="num">0.60</td><td class="num">0.93</td><td class="num">0.33</td><td class="num">0.64</td></tr>
+    <tr class="hl frag"><td>All 3,000 swatches, 12 epochs</td><td class="num">0.73</td><td class="num">0.70</td><td class="num">0</td><td class="num">0.79</td></tr>
   </table>
-  <div class="callout tip mt"><b>Read it honestly.</b> Regularisation stops a network from flattering itself. It does not replace the data that is missing.</div>
-  <aside class="notes"><p>All four rows are reference runs of the labs (1.3 task 3, and 1.2). The finding is unflattering to the textbook and worth keeping: dropout more than halved the gap, added four points of accuracy and left the validation loss slightly worse; seven times more data did what no setting did. The last row's gap is slightly negative (0.70 against 0.73), shown as 0.</p></aside>
+  <div class="callout tip mt frag"><b>The gap shrank; the validation loss hardly moved.</b> Regularisation stops a network from flattering itself. It does not replace missing data.</div>
+  <aside class="notes"><p>The plain run is visible. Ask: with dropout, will the validation loss fall below 0.95? Press 1: dropout and weight decay. Press 2: the run of Lab 1.2 on all 3,000 swatches. Press 3: the reading. All four rows are reference runs of the labs (1.3 task 3, and 1.2). The finding is unflattering to the textbook and worth keeping: dropout more than halved the gap, added four points of accuracy and left the validation loss slightly worse; seven times more data did what no setting did. The last row's gap is slightly negative (0.70 against 0.73), shown as 0.</p></aside>
 </section>
 
 <section class="slide" id="early-stopping" data-lo="LO2">
@@ -361,11 +376,11 @@ with torch.no_grad():
   <h2>Keep the weights of the best validation epoch</h2>
   <ul class="bullets">
     <li>Save the weights whenever the validation loss improves</li>
-    <li><b>Patience</b>: stop after this many epochs without an improvement</li>
-    <li>The stopping epoch is chosen on <b>validation</b> data; the test set is used once</li>
+    <li class="frag"><b>Patience</b>: stop after this many epochs without an improvement</li>
+    <li class="frag">This is <dfn>early stopping</dfn>: the epoch is chosen on <b>validation</b> data; the test set is used once</li>
   </ul>
-  <div class="callout note mt"><b>In Lab 1.3.</b> Patience 3 keeps epoch 43 (loss 0.98); patience 10 keeps epoch 58 (0.93).</div>
-  <aside class="notes"><p>Numbers from the reference run of task 4. Early stopping is itself a regulariser: it limits how far the weights travel.</p></aside>
+  <div class="callout note mt frag">Patience 3 keeps epoch 43 (loss 0.98); patience 10 keeps epoch 58 (0.93).</div>
+  <aside class="notes"><p>The first line is visible: save the best weights as you go. Ask when to give up waiting for a better epoch. Press 1: patience. Press 2: the name, early stopping, and which data chooses the epoch. Early stopping is itself a regulariser: it limits how far the weights travel. Before press 3, ask whether more patience can find a better epoch. Press 3: the numbers, from the reference run of Lab 1.3, task 4.</p></aside>
 </section>
 
 <section class="slide" id="curve-reading-table" data-lo="LO2 LO3">
@@ -378,7 +393,7 @@ with torch.no_grad():
     <tr><td>Training falls, validation rises</td><td>Overfitting</td><td>Stop earlier, more data, regularise</td></tr>
     <tr><td>Both fall slowly and are still falling</td><td>Not finished, or rate a little low</td><td>More epochs, or a rate 3 times larger</td></tr>
   </table>
-  <aside class="notes"><p>This table is on the supervised exit check: "reading a learning curve". Ask the room to match the three curves of the learning-rate slide to rows.</p></aside>
+  <aside class="notes"><p>A reference table, shown whole. This table is on the supervised exit check: "reading a learning curve". Ask the room to match the three curves of the learning-rate slide to rows. "nan" is "not a number": the loss has overflowed.</p></aside>
 </section>
 
 <section class="slide" id="check-curve" data-lo="LO2 LO3">
@@ -410,9 +425,9 @@ with torch.no_grad():
   <h2>A broken training script usually runs without an error</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>Ordinary code fails loudly: an exception, a line number</li>
-      <li>Training code fails quietly: <b>a worse number</b></li>
-      <li>Faults stack and hide each other: use tests with a <b>known right answer</b></li>
+      <li class="frag" data-frag="a">Ordinary code fails loudly: an exception, a line number</li>
+      <li class="frag" data-frag="a">Training code fails quietly: <b>a worse number</b></li>
+      <li class="frag">Faults stack and hide each other: use tests with a <b>known right answer</b></li>
     </ul>
     <div class="trace s">
       <div class="ev user"><b>log</b>epoch 1 · train loss 2.130 · val loss 65.4 · val acc 0.124</div>
@@ -420,7 +435,7 @@ with torch.no_grad():
       <div class="ev error"><b>log</b>epoch 3 · train loss 2.149 · val loss 31.9 · val acc 0.128</div>
     </div>
   </div>
-  <aside class="notes"><p>The log is the master weaver's script as found (Lab 1.4, task 1). Ask what the room would change first, and write the guesses on the board. Come back to them after the lab: most guesses fix one fault and leave the curve flat, which looks as if the fix were wrong.</p></aside>
+  <aside class="notes"><p>The log is visible from the start: the master weaver's script as found (Lab 1.4, task 1). Ask what the room would change first, and write the guesses on the board. Press 1: why nothing crashed. Press 2: why one fix may not show. Come back to the guesses after the lab: most guesses fix one fault and leave the curve flat, which looks as if the fix were wrong.</p></aside>
 </section>
 
 <section class="slide" id="overfit-one-batch" data-lo="LO3">
@@ -433,11 +448,11 @@ with torch.no_grad():
       <li>Seconds, with a known right answer</li>
     </ul>
     <div class="stack">
-      <div class="card c-coral"><h4>It fails</h4><p class="small mb0">The fault is in the model, the loss or the update. More data will not help.</p></div>
-      <div class="card c-teal"><h4>It passes, and full training still fails</h4><p class="small mb0">Those three work. Look at what reaches them: the data pipeline.</p></div>
+      <div class="card c-coral frag"><h4>It fails</h4><p class="small mb0">The fault is in the model, the loss or the update. More data will not help.</p></div>
+      <div class="card c-teal frag"><h4>It passes, and full training still fails</h4><p class="small mb0">Those three work. Look at what reaches them: the data pipeline.</p></div>
     </div>
   </div>
-  <aside class="notes"><p>The test cuts the search in two, which is why it comes first. Sources: Karpathy, A Recipe for Training Neural Networks (2019), where overfitting one batch is a step of the recipe.</p></aside>
+  <aside class="notes"><p>The procedure is visible. Before each press, ask where the fault can be. Press 1: the test fails. Press 2: it passes and full training still fails. The test cuts the search in two, which is why it comes first. Sources: Karpathy, A Recipe for Training Neural Networks (2019), where overfitting one batch is a step of the recipe.</p></aside>
 </section>
 
 <section class="slide" id="checklist" data-lo="LO3">
@@ -445,13 +460,13 @@ with torch.no_grad():
   <h2>Five checks, from cheap to expensive</h2>
   <ol class="bullets">
     <li><b>Run as found</b> and write down the numbers: is the loss at chance, above it, "nan"?</li>
-    <li><b>Overfit one batch</b></li>
-    <li><b>Check the loss on a known case</b>: a perfect prediction must cost about 0</li>
-    <li><b>Sweep the learning rate</b> on the one-batch test, in powers of ten</li>
-    <li><b>Test the pipeline</b>: does every input still travel with its own label?</li>
+    <li class="frag"><b>Overfit one batch</b></li>
+    <li class="frag" data-frag="c"><b>Check the loss on a known case</b>: a perfect prediction must cost about 0</li>
+    <li class="frag" data-frag="c"><b>Sweep the learning rate</b> on the one-batch test, in powers of ten</li>
+    <li class="frag"><b>Test the pipeline</b>: does every input still travel with its own label?</li>
   </ol>
-  <div class="callout tip mt"><b>One change at a time, one log line each:</b> what you tested, saw and changed.</div>
-  <aside class="notes"><p>The log is the evidence of this outcome: it must show the one-batch test, each fault and the corrected curve. Beyond today's three, the usual suspects by where they sit: data (labels shifted or shuffled away; inputs not normalised as the model expects; preprocessing missing at validation), model and loss (wrong loss input; an output layer with the wrong number of classes; a silent broadcast between (N,) and (N, 1)), update (rate too high or too low; gradients never cleared; weights frozen by mistake; evaluation mode left on). The checklist is deliberately short; the capstone defence asks participants to explain one curve or failure the assessor picks, and this is the vocabulary for it.</p></aside>
+  <div class="callout tip mt frag"><b>One change at a time, one log line each:</b> what you tested, saw and changed.</div>
+  <aside class="notes"><p>Check 1 is visible ("nan" is "not a number": the loss has overflowed). Press 1: the one-batch test of the last slide. Press 2: the two checks for a failed one-batch test, the loss and the rate. Press 3: the check for a passed one, the pipeline. Press 4: the log. The log is the evidence of this outcome: it must show the one-batch test, each fault and the corrected curve. Beyond today's three, the usual suspects by where they sit: data (labels shifted or shuffled away; inputs not normalised as the model expects; preprocessing missing at validation), model and loss (wrong loss input; an output layer with the wrong number of classes; a silent broadcast between (N,) and (N, 1)), update (rate too high or too low; gradients never cleared; weights frozen by mistake; evaluation mode left on). The checklist is deliberately short; the capstone defence asks participants to explain one curve or failure the assessor picks, and this is the vocabulary for it.</p></aside>
 </section>
 
 <section class="slide" id="stacked-faults" data-lo="LO3">
@@ -460,11 +475,11 @@ with torch.no_grad():
   <table class="t">
     <tr><th>State of the script</th><th class="num">One-batch loss after 300 steps</th><th>Verdict</th></tr>
     <tr><td>As found</td><td class="num">134.2</td><td>Fails</td></tr>
-    <tr><td>Loss input fixed, rate still 30</td><td class="num">4.4</td><td>Fails: another fault</td></tr>
-    <tr class="hl"><td>Loss input fixed, rate 0.1</td><td class="num">0.08</td><td>Passes</td></tr>
+    <tr class="frag"><td>Loss input fixed, rate still 30</td><td class="num">4.4</td><td>Fails: another fault</td></tr>
+    <tr class="hl frag"><td>Loss input fixed, rate 0.1</td><td class="num">0.08</td><td>Passes</td></tr>
   </table>
-  <div class="callout warn mt"><b>What goes wrong.</b> Undoing a correct fix because the curve did not improve. Keep the fix when its own check passes (a perfect prediction now costs 0), and look for the next fault.</div>
-  <aside class="notes"><p>Numbers from the reference run of Lab 1.4. The sweep on the one-batch test gave 2.04 at 0.001, 1.77 at 0.01, 0.08 at 0.1 and 1.40 at 1.0: only one of the four passes within 300 steps, which is a second lesson on why a sweep beats a guess.</p></aside>
+  <div class="callout warn mt frag"><b>What goes wrong.</b> Undoing a correct fix because the curve did not improve. Keep it when its own check passes, and look for the next fault.</div>
+  <aside class="notes"><p>Press 1: the loss input fixed, and the test still fails. Press 2: the rate fixed as well. Press 3: the warning; the fix's own check is that a perfect prediction now costs 0. Numbers from the reference run of Lab 1.4. The sweep on the one-batch test gave 2.04 at 0.001, 1.77 at 0.01, 0.08 at 0.1 and 1.40 at 1.0: only one of the four passes within 300 steps, which is a second lesson on why a sweep beats a guess.</p></aside>
 </section>
 
 <section class="slide" id="pipeline-test" data-lo="LO3">
@@ -477,17 +492,17 @@ for xb, yb in make_batches(X, tag, 8, g):
     assert torch.equal(
         xb.squeeze(1).long(), yb)</code></pre>
     <ul class="bullets">
-      <li>Give the pipeline inputs that <b>are</b> their labels</li>
-      <li>Any batch where they differ is a pipeline bug</li>
+      <li class="frag" data-frag="p">Give the pipeline inputs that <b>are</b> their labels</li>
+      <li class="frag" data-frag="p">Any batch where they differ is a pipeline bug</li>
     </ul>
   </div>
-  <div class="stat center mt"><div class="big">2.08 → 1.23</div><div class="lbl">validation loss with two fixes, and with the third (the data order), after 8 epochs (Lab 1.4)</div></div>
-  <aside class="notes"><p>With two fixes the full run sits at 2.08 for every epoch; with the third it falls to 1.23 and accuracy reaches 0.62 in 8 epochs. Exactly ln 8, not above it, is the fingerprint of inputs that carry no information about the labels: the best the network can do is predict the class frequencies.</p></aside>
+  <div class="stat center mt frag"><div class="big">2.08 → 1.23</div><div class="lbl">validation loss with two fixes, then with the third (the data order), 8 epochs</div></div>
+  <aside class="notes"><p>Read the code with the room first. Press 1: why the test works. Press 2: the result in Lab 1.4. With two fixes the full run sits at 2.08 for every epoch; with the third it falls to 1.23 and accuracy reaches 0.62 in 8 epochs. Exactly ln 8, not above it, is the fingerprint of inputs that carry no information about the labels: the best the network can do is predict the class frequencies.</p></aside>
 </section>
 
 <section class="slide" id="batches-by-class" data-lo="LO3">
-  <div class="kicker">Another data-order fault</div>
-  <h2>A loss that falls within each class and jumps at the next</h2>
+  <div class="kicker">Reading a batch log</div>
+  <h2>Read this batch log: what is wrong with the data?</h2>
   <div class="cols cols-2">
     <div class="trace s">
       <div class="ev user"><b>batch 1</b>32 stripes · loss 1.98</div>
@@ -497,25 +512,25 @@ for xb, yb in make_batches(X, tag, 8, g):
       <div class="ev error"><b>epoch 3</b>val acc 0.14 · 90% of validation swatches called "dot"</div>
     </div>
     <ul class="bullets">
-      <li>Swatches stored class by class, never shuffled: <b>87 of 94 batches hold one class</b></li>
-      <li>Each class starts high and falls: the network learns "say chevron", and the next class punishes it</li>
-      <li>Broken pairs look different: every batch loss stays near ln 8</li>
+      <li class="frag">Swatches stored class by class, never shuffled: <b>87 of 94 batches hold one class</b></li>
+      <li class="frag">Each class starts high and falls: the network learns "say chevron", and the next class punishes it</li>
+      <li class="frag">Broken pairs look different: every batch loss stays near ln 8</li>
     </ul>
   </div>
-  <aside class="notes"><p>Run of labs/_tools/make_heads_and_order.py: the Day 1 network (37,448 weights, Adam at 0.001, batches of 32) on the 3,000 training swatches sorted by class. Read the log top to bottom and ask what each line says before revealing the bullets. Batch 12 holds the last stripes and the first chevrons, so the log shows the first batch of chevrons only. The validation loss alone would not tell the two faults apart: 2.06 to 2.10 here, 2.08 to 2.09 with the pairs broken (same script). The batch losses do, and so does the share of the most predicted class: 87% to 90% here, 35% to 52% with the pairs broken. Which class wins changes from epoch to epoch (stripe, wave, dot).</p></aside>
+  <aside class="notes"><p>Run of labs/_tools/make_heads_and_order.py: the Day 1 network (37,448 weights, Adam at 0.001, batches of 32) on the 3,000 training swatches sorted by class. Read the log top to bottom and ask what each line says before revealing the bullets. Press 1: the cause. Press 2: why the loss falls and jumps. Press 3: how this log differs from broken pairs. Batch 12 holds the last stripes and the first chevrons, so the log shows the first batch of chevrons only. The validation loss alone would not tell the two faults apart: 2.06 to 2.10 here, 2.08 to 2.09 with the pairs broken (same script). The batch losses do, and so does the share of the most predicted class: 87% to 90% here, 35% to 52% with the pairs broken. Which class wins changes from epoch to epoch (stripe, wave, dot).</p></aside>
 </section>
 
 <section class="slide" id="batches-by-class-fix" data-lo="LO3">
   <div class="kicker">The fix</div>
-  <h2>Shuffle the examples, not the batches</h2>
+  <h2>Which shuffle fixes it?</h2>
   <table class="t">
     <tr><th>Same swatches, same network, 3 epochs</th><th class="num">Classes per batch</th><th class="num">Validation accuracy</th></tr>
     <tr><td>Stored order, class by class</td><td class="num">1.07</td><td class="num">0.14</td></tr>
-    <tr><td>One-class batches, taken in a new order each epoch</td><td class="num">1.07</td><td class="num">0.22</td></tr>
-    <tr class="hl"><td>Swatches in a new random order each epoch</td><td class="num">7.84</td><td class="num">0.52</td></tr>
+    <tr><td>One-class batches, taken in a new order each epoch</td><td class="num frag" data-frag="b">1.07</td><td class="num frag" data-frag="b">0.22</td></tr>
+    <tr class="hl"><td>Swatches in a new random order each epoch</td><td class="num frag" data-frag="s">7.84</td><td class="num frag" data-frag="s">0.52</td></tr>
   </table>
-  <div class="callout tip mt"><b>The test.</b> Print the labels of the first three batches. A representative batch looks like the whole training set: most classes, in about their usual shares.</div>
-  <aside class="notes"><p>Numbers from the same script. The middle row is the tempting half-fix: the order of the batches changes, but each batch still holds one class. A parallel case: the master weaver scans new swatches one pattern at a time and appends each scan to the training file; trained on the file as it stands, the same test on its first three batches shows one pattern each. When a class is rare, a sampler that draws every class in its share (stratified batches) keeps it in most batches.</p></aside>
+  <div class="callout tip mt frag"><b>Shuffle the examples, not the batches.</b> Then print the labels of the first three batches: a <dfn>representative batch</dfn> looks like the whole training set, most classes in about their usual shares.</div>
+  <aside class="notes"><p>The two fixes are visible, their numbers are not. Ask which one works. Press 1: the batches in a new order; each batch still holds one class. Press 2: the swatches in a new order. Press 3: the rule and the test. Numbers from the same script. The middle row is the tempting half-fix: the order of the batches changes, but each batch still holds one class. A parallel case: the master weaver scans new swatches one pattern at a time and appends each scan to the training file; trained on the file as it stands, the same test on its first three batches shows one pattern each. When a class is rare, a sampler that draws every class in its share (stratified batches) keeps it in most batches.</p></aside>
 </section>
 
 
@@ -543,16 +558,16 @@ for xb, yb in make_batches(X, tag, 8, g):
   <div class="kicker">Day 1 · wrap-up</div>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Shapes and gradients</h4><p class="small mb0">Predict the shape first. A gradient has the shape of its weight, and autograd computes what you computed by hand.</p></div>
-    <div class="card c-coral"><h4>Five lines and two curves</h4><p class="small mb0">Forward, loss, clear, backward, update. Then read the training and validation losses together, against chance.</p></div>
-    <div class="card c-purple"><h4>Debug with known answers</h4><p class="small mb0">Overfit one batch first. Keep a correct fix even when the curve stays flat, and log every step.</p></div>
+    <div class="card c-teal frag"><h4>Shapes and gradients</h4><p class="small mb0">Predict the shape first. A gradient has the shape of its weight, and autograd computes what you computed by hand.</p></div>
+    <div class="card c-coral frag"><h4>Five lines and two curves</h4><p class="small mb0">Forward, loss, clear, backward, update. Then read the training and validation losses together, against chance.</p></div>
+    <div class="card c-purple frag"><h4>Debug with known answers</h4><p class="small mb0">Overfit one batch first. Keep a correct fix even when the curve stays flat, and log every step.</p></div>
   </div>
-  <aside class="notes"><p>Return to the guesses on the board from the start of session 4. Which of them would have found all three faults?</p></aside>
+  <aside class="notes"><p>Ask the room for its own three before you press. Presses 1 to 3: one card each, the morning, the middle of the day and the afternoon. Return to the guesses on the board from the start of session 4. Which of them would have found all three faults?</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Next</div>
-  <h2>Day 2: Vision and transfer</h2>
+  <h2>Day 2: <span data-noterm>Vision and transfer</span></h2>
   <p class="lead">The network that reached 0.79 on swatches meets the catalogue photographs. Unfinished labs can be finished at home; each one starts from supplied files.</p>
   <aside class="notes"><p>For tomorrow: Lab 2.2 downloads the weights of a pretrained image model, about 45 MB, on first use. Ask participants on a slow connection to run the setup-check notebook tonight, which fetches them.</p></aside>
 </section>
