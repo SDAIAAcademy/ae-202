@@ -27,7 +27,7 @@
     <div class="rung c-teal on"><b>Day 1</b><span data-noterm>Tensors and training</span><small>the loop, by hand</small></div>
     <div class="rung c-cyan off"><b>Day 2</b><span data-noterm>Vision and transfer</span><small>800 labels are enough</small></div>
     <div class="rung c-purple off"><b>Day 3</b><span data-noterm>Transformers and embeddings</span><small>text as numbers, and a search</small></div>
-    <div class="rung c-coral off"><b>Day 4</b><span data-noterm>Generation and choice</span><small>writing text, choosing a model</small></div>
+    <div class="rung c-coral off"><b>Day 4</b><span data-noterm>Generation and model choice</span><small>writing text, choosing a model</small></div>
   </div>
   <aside class="notes"><p>The four day titles are the names the week will teach; say what each day opens up in plain words, as the small lines do. Day 5 is the participant's own: a small model for one use case, defended live.</p><p>AI policy, say it now: AI-off for the supervised checks and for the first attempt at two labs, the training loop (1.2) and attention (3.2). In the other labs an assistant may explain and hint one step at a time. The capstone is AI-full and defended live, with one hyperparameter changed in front of the assessor.</p></aside>
 </section>
@@ -87,7 +87,7 @@ W1.requires_grad   # True</code></pre>
     <tr><td><code>X @ W1 + b1</code></td><td>(4, 5) and (5,)</td><td class="frag">(4, 5)</td></tr>
     <tr><td><code>X.mean(axis=0)</code></td><td>(4, 576)</td><td class="frag" data-frag="m">(576,)</td></tr>
     <tr><td><code>X.mean(axis=1, keepdims=True)</code></td><td>(4, 576)</td><td class="frag" data-frag="m">(4, 1)</td></tr>
-    <tr class="hl"><td><code>X - X.mean(axis=1)</code></td><td>(4, 576) and (4,)</td><td class="frag">an error</td></tr>
+    <tr><td><code>X - X.mean(axis=1)</code></td><td>(4, 576) and (4,)</td><td class="frag">an error</td></tr>
   </table>
   <div class="callout warn mt frag"><b>What goes wrong.</b> Most deep learning bugs are shape bugs that raise no error and train on nonsense.</div>
   <aside class="notes"><p>The right column starts empty: ask for each row before you press. Press 1: the product, (4, 5); the inner sizes of a matrix product must agree and disappear. Press 2: adding the bias keeps (4, 5). Press 3: both means, (576,) and (4, 1); ask what keepdims changed. Press 4: the last row is an error, 576 against 4; it is task 1 of the lab. Press 5: the warning; the next slide shows the case that raises no error.</p></aside>
@@ -110,7 +110,7 @@ W1.requires_grad   # True</code></pre>
   <div class="flow">
     <div class="step c-teal"><b>Input</b>X: (N, 576)</div>
     <div class="arrow frag" data-frag="l1">→</div>
-    <div class="step c-cyan frag" data-frag="l1"><b>Layer 1</b>z1 = X W1 + b1, then relu: negatives to 0</div>
+    <div class="step c-cyan frag" data-frag="l1"><b>Layer 1</b>z1 = X W1 + b1, then the activation relu: negatives to 0</div>
     <div class="arrow frag" data-frag="l2">→</div>
     <div class="step c-purple frag" data-frag="l2"><b>Layer 2</b>z2 = h W2 + b2: eight scores</div>
     <div class="arrow frag" data-frag="ls">→</div>
@@ -125,7 +125,7 @@ W1.requires_grad   # True</code></pre>
 
 <section class="slide" id="chain-rule-backwards" data-lo="LO2">
   <div class="kicker">Gradients</div>
-  <h2>The backward pass is the chain rule, one local step at a time</h2>
+  <h2>The backward pass (backpropagation) is the chain rule, one local step at a time</h2>
   <div class="cols cols-2">
     <ol class="bullets">
       <li>Softmax with cross-entropy: <code>dz2 = (p − onehot) / N</code></li>
@@ -164,7 +164,7 @@ W1.grad.shape     # (576, 5)</code></pre>
     <p class="lead">A layer computes <code>z = a @ W + b</code> with <code>a</code> of shape (32, 64) and <code>W</code> of shape (64, 8). You have <code>dz</code>, the gradient of the loss with respect to <code>z</code>. Which line gives the gradient for <code>W</code>?</p>
     <div class="opts">
       <div class="opt" data-why="Gives shape (32, 64): this is the gradient passed back to a, not the one for W"><code>dz @ W.T</code></div>
-      <div class="opt" data-why="The shapes (32, 64) and (32, 8) cannot be multiplied: the batch axis must be summed away, which needs the transpose"><code>a @ dz</code></div>
+      <div class="opt" data-why="The shapes (32, 64) and (32, 8) cannot be multiplied: the axis of 32 examples must be summed away, which needs the transpose"><code>a @ dz</code></div>
       <div class="opt" data-ok><code>a.T @ dz</code></div>
       <div class="opt" data-why="Gives shape (8,): this is the gradient for the bias b"><code>dz.sum(axis=0)</code></div>
     </div>
@@ -211,7 +211,7 @@ optimiser.step()                    # 5 update the weights</code></pre>
   <div class="kicker">From gradient to step</div>
   <h2>The <dfn data-term="optimiser|optimizer">optimiser</dfn> is the rule that turns a gradient into a step</h2>
   <div class="cols cols-2">
-    <div class="card c-teal frag"><h4><dfn>Gradient descent</dfn></h4><p class="small mb0"><code>w = w − lr × grad</code>: a step against the gradient. The <dfn>learning rate</dfn>, lr, is the step size.</p></div>
+    <div class="card c-teal frag"><h4><dfn>Gradient descent</dfn> (SGD)</h4><p class="small mb0"><code>w = w − lr × grad</code>: a step against the gradient. The <dfn>learning rate</dfn>, lr, is the step size.</p></div>
     <div class="card c-cyan frag"><h4>Adam</h4><p class="small mb0">Scales each step by running averages of the gradient and its square. A rate of 0.001 works on most small problems.</p></div>
   </div>
   <aside class="notes"><p>Press 1: gradient descent, the simplest rule; depth is in FN-103. Press 2: Adam. No momentum formulas. The practical message: start with Adam at 0.001; know that plain gradient descent exists and shows the effect of the learning rate without anything in between. In the labs: Adam in Lab 1.2; plain gradient descent (torch.optim.SGD) in Labs 1.3 and 1.4. Sources: Kingma and Ba, Adam (2014).</p></aside>
@@ -223,10 +223,10 @@ optimiser.step()                    # 5 update the weights</code></pre>
   <ul class="bullets">
     <li>All 3,000 swatches per step: an exact gradient, one update per pass</li>
     <li class="frag">A <dfn>mini-batch</dfn> of 32 swatches per step: a noisy, cheap gradient, <b>94 updates per pass</b></li>
-    <li class="frag">An <dfn>epoch</dfn> is one pass over the training set, in a new random order</li>
+    <li class="frag">An <dfn>epoch</dfn> is one pass over the training set; shuffle before each</li>
   </ul>
   <div class="callout warn mt frag"><b>What goes wrong.</b> Inputs shuffled without their labels leave nothing to learn.</div>
-  <aside class="notes"><p>The first line is visible: the exact gradient costs a pass over all 3,000 swatches for one step. Ask what a step on 32 swatches would buy. Press 1: the mini-batch, a noisy and cheap estimate of the full gradient; 3,000 divided by 32 is 93.75, so 94 batches, the last one smaller. Press 2: the epoch. Press 3: the warning, which is the third fault of Lab 1.4 (inputs shuffled, labels not). Data stored class by class waits for session 4; if someone asks what a batch of 32 stripes teaches the network, say "we will read its log this afternoon".</p></aside>
+  <aside class="notes"><p>The first line is visible: the exact gradient costs a pass over all 3,000 swatches for one step. Ask what a step on 32 swatches would buy. Press 1: the mini-batch, a noisy and cheap estimate of the full gradient; 3,000 divided by 32 is 93.75, so 94 batches, the last one smaller. Press 2: the epoch. Steps on mini-batches are what "stochastic" means in stochastic gradient descent, SGD (the optimiser slide named it). Press 3: the warning, which is the third fault of Lab 1.4 (inputs shuffled, labels not). Data stored class by class waits for session 4; if someone asks what a batch of 32 stripes teaches the network, say "we will read its log this afternoon".</p></aside>
 </section>
 
 <section class="slide" id="validation-pass" data-lo="LO2">
@@ -471,7 +471,7 @@ with torch.no_grad():
 
 <section class="slide" id="stacked-faults" data-lo="LO3">
   <div class="kicker">Stacked faults</div>
-  <h2>A correct fix can leave the test failing</h2>
+  <h2>The loss input is fixed: does the test pass now?</h2>
   <table class="t">
     <tr><th>State of the script</th><th class="num">One-batch loss after 300 steps</th><th>Verdict</th></tr>
     <tr><td>As found</td><td class="num">134.2</td><td>Fails</td></tr>
@@ -479,7 +479,7 @@ with torch.no_grad():
     <tr class="hl frag"><td>Loss input fixed, rate 0.1</td><td class="num">0.08</td><td>Passes</td></tr>
   </table>
   <div class="callout warn mt frag"><b>What goes wrong.</b> Undoing a correct fix because the curve did not improve. Keep it when its own check passes, and look for the next fault.</div>
-  <aside class="notes"><p>Press 1: the loss input fixed, and the test still fails. Press 2: the rate fixed as well. Press 3: the warning; the fix's own check is that a perfect prediction now costs 0. Numbers from the reference run of Lab 1.4. The sweep on the one-batch test gave 2.04 at 0.001, 1.77 at 0.01, 0.08 at 0.1 and 1.40 at 1.0: only one of the four passes within 300 steps, which is a second lesson on why a sweep beats a guess.</p></aside>
+  <aside class="notes"><p>Before press 1, ask whether the test passes now. Press 1: the loss input fixed, and the test still fails: a correct fix can leave the test failing. Press 2: the rate fixed as well. Press 3: the warning; the fix's own check is that a perfect prediction now costs 0. Numbers from the reference run of Lab 1.4. The sweep on the one-batch test gave 2.04 at 0.001, 1.77 at 0.01, 0.08 at 0.1 and 1.40 at 1.0: only one of the four passes within 300 steps, which is a second lesson on why a sweep beats a guess.</p></aside>
 </section>
 
 <section class="slide" id="pipeline-test" data-lo="LO3">
@@ -527,7 +527,7 @@ for xb, yb in make_batches(X, tag, 8, g):
     <tr><th>Same swatches, same network, 3 epochs</th><th class="num">Classes per batch</th><th class="num">Validation accuracy</th></tr>
     <tr><td>Stored order, class by class</td><td class="num">1.07</td><td class="num">0.14</td></tr>
     <tr><td>One-class batches, taken in a new order each epoch</td><td class="num frag" data-frag="b">1.07</td><td class="num frag" data-frag="b">0.22</td></tr>
-    <tr class="hl"><td>Swatches in a new random order each epoch</td><td class="num frag" data-frag="s">7.84</td><td class="num frag" data-frag="s">0.52</td></tr>
+    <tr><td>Swatches in a new random order each epoch</td><td class="num frag" data-frag="s">7.84</td><td class="num frag" data-frag="s">0.52</td></tr>
   </table>
   <div class="callout tip mt frag"><b>Shuffle the examples, not the batches.</b> Then print the labels of the first three batches: a <dfn>representative batch</dfn> looks like the whole training set, most classes in about their usual shares.</div>
   <aside class="notes"><p>The two fixes are visible, their numbers are not. Ask which one works. Press 1: the batches in a new order; each batch still holds one class. Press 2: the swatches in a new order. Press 3: the rule and the test. Numbers from the same script. The middle row is the tempting half-fix: the order of the batches changes, but each batch still holds one class. A parallel case: the master weaver scans new swatches one pattern at a time and appends each scan to the training file; trained on the file as it stands, the same test on its first three batches shows one pattern each. When a class is rare, a sampler that draws every class in its share (stratified batches) keeps it in most batches.</p></aside>

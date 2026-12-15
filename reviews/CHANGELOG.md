@@ -10,10 +10,11 @@ Pacing pass: the course stands on its own, every term is introduced before it is
 - Plain words before names: the transformer map's stations (Cut, Vectors, Mixing, Scores, Choice), station 5 of `stations-four-five`, the previews on `what-you-keep` and the three `next` slides, and the day 1 card "Changed copies" (augmentation is named on day 2). Homographs: "Standardise" for the colour channels (day 2), "saved weights" for the supplied checkpoint, "cut-off" where a threshold appeared before day 4, "rescaling layers" in `block-and-stack`, "Instruct version" for the published chat variant before instruction tuning is named.
 - Headings and kickers: kickers name the idea, not "What the lab measured" or "Concept"; result headings that gave away the slide's answer are questions or descriptions, with the claim in the last step (`mini-batches`, `regularisation-evidence`, `batches-by-class`, `batches-by-class-fix`, `results-table`, `confident-errors`, `recall-result`, `language-wall`, `two-fixes`, `greedy-decoding`, `eight-settings`, `ten-tasks`, `sigmoid-per-label`).
 - Reveal: all content slides but a few pictures, maps and reference tables reveal in steps; predicted numbers come last, answer cells as table-cell fragments. Notes say what each press shows and what to ask before it.
+- Names said where first used: backpropagation (`chain-rule-backwards`), the activation (`two-layer-network`), SGD (`optimiser-rule`). `block-and-stack` says what a skip connection does; `remove-head` separates frozen weights from evaluation mode.
 - Lab numbers on slides ("(Lab 1.4)" and the like) moved to the notes.
 - Labs, text only (sources and both notebook sets regenerated with `_tools/py2nb.py`): the setup check, Lab 1.2 check-yourself 2, Lab 1.3 carry-forward, Lab 2.1 stretch, Lab 2.4 and Lab 3.3 no longer use a term before its day (dropout, fine-tuned, pretrained, head, cosine similarity, threshold, embedding model, instruction-tuned).
 - Bank, wording only (keys unchanged): `q-gradient-02` option B, `q-debug-06` option D, `q-normalise-01` prompt and misconception C.
-- Pace: on-slide words per day 2,590, 2,464, 2,578 and 2,599 (from 2,560, 2,428, 2,579 and 2,594).
+- Pace: on-slide words per day 2,595, 2,468, 2,588 and 2,591 (from 2,560, 2,428, 2,579 and 2,594).
 
 ## 2027.3.0 (2026-12-14)
 

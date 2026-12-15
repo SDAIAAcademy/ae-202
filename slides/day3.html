@@ -78,14 +78,14 @@
 
 <section class="slide" id="arabic-costs-more" data-lo="LO1">
   <div class="kicker">Arabic, counted</div>
-  <h2>Arabic costs more tokens, by a factor that depends on the tokeniser</h2>
+  <h2>Does a multilingual tokeniser close the gap for Arabic?</h2>
   <table class="t">
     <tr><th>Twelve products, each described in both languages</th><th class="num">Tokens per English word</th><th class="num">Tokens per Arabic word</th><th class="num">Arabic tokens ÷ English tokens</th></tr>
     <tr><td>GPT-2 (built from English)</td><td class="num">1.54</td><td class="num">4.71</td><td class="num">3.14</td></tr>
     <tr class="frag"><td>Qwen2.5 (multilingual)</td><td class="num">1.86</td><td class="num">2.51</td><td class="num">1.39</td></tr>
     <tr class="hl frag"><td>multilingual-e5</td><td class="num">1.68</td><td class="num">1.94</td><td class="num">1.18</td></tr>
   </table>
-  <div class="callout tip mt frag"><b>Two causes.</b> Few Arabic pieces: bytes, two per letter. And an Arabic word carries more: <span class="ar">باللون</span> is "in the colour".</div>
+  <div class="callout tip mt frag"><b>No tokeniser closes it. Two causes.</b> Few Arabic pieces: bytes, two per letter. And an Arabic word carries more: <span class="ar">باللون</span> is "in the colour".</div>
   <aside class="notes"><p>GPT-2's row is visible. Before presses 1 and 2, ask whether a multilingual tokeniser closes the gap. Press 3: the two causes. Lab 3.1, tasks 2 and 3. The descriptions of one product say the same thing in both languages, so the last column compares like with like. GPT-2 is in the lab as the extreme case, not as a model anyone would use for Arabic.</p></aside>
 </section>
 
@@ -95,7 +95,7 @@
   <table class="t">
     <tr><th>The same rug</th><th>Text</th><th class="num">GPT-2</th><th class="num">e5</th><th class="num">Qwen2.5</th></tr>
     <tr><td>Catalogue Arabic</td><td class="ar">سجادة مخططة حمراء</td><td class="num">20</td><td class="num">7</td><td class="num">9</td></tr>
-    <tr class="hl"><td>With short vowels</td><td class="ar">سَجَّادَة مُخَطَّطَة حَمْرَاء</td><td class="num">35</td><td class="num">23</td><td class="num">25</td></tr>
+    <tr><td>With short vowels</td><td class="ar">سَجَّادَة مُخَطَّطَة حَمْرَاء</td><td class="num">35</td><td class="num">23</td><td class="num">25</td></tr>
     <tr><td>Gulf dialect</td><td class="ar">زولية حمرا مقلمة</td><td class="num">17</td><td class="num">7</td><td class="num">8</td></tr>
     <tr><td>Arabizi (Latin letters)</td><td>sajjada mukhattata 7amra</td><td class="num">11</td><td class="num">8</td><td class="num">12</td></tr>
     <tr><td>English</td><td>red striped rug</td><td class="num">3</td><td class="num">4</td><td class="num">3</td></tr>
@@ -205,7 +205,7 @@
   <div class="kicker">The mechanism</div>
   <h2>Scaled dot-product attention is four lines</h2>
   <pre class="code l"><code class="language-python">S = Q @ K.T / math.sqrt(d)          # 1 scores: every query against every key
-S = S.masked_fill(future, -inf)     # 2 the causal mask (decoders only)
+S = S.masked_fill(future, -inf)     # 2 hide later tokens (next slide)
 A = torch.softmax(S, dim=-1)        # 3 weights: each row adds up to 1
 out = A @ V                         # 4 a weighted mean of the values</code></pre>
   <div class="callout tip mt frag"><b>Shapes.</b> Five tokens of 8 numbers: Q, K, V are (5, 8); scores (5, 5); output (5, 8) again.</div>
@@ -230,7 +230,7 @@ out = A @ V                         # 4 a weighted mean of the values</code></pr
       <li class="frag">In training, the next token is the <b>answer</b>: it must not be visible</li>
     </ul>
   </div>
-  <aside class="notes"><p>Ask why the upper right half is zero before you press. Press 1: the mask. Press 2: why a model that writes needs it. The table is the lab's output with the causal mask (random embeddings: read the zeros, not the values). Without the mask a model trained to predict the next token would learn to copy it and could generate nothing. An encoder has no mask: every token sees the whole text, which is right for understanding and wrong for generating.</p></aside>
+  <aside class="notes"><p>Press 1: the mask. Before press 2, ask what would go wrong in training if a row could see the columns to its right. Press 2: why a model that writes needs it. The table is the lab's output with the causal mask (random embeddings: read the zeros, not the values). Without the mask a model trained to predict the next token would learn to copy it and could generate nothing. An encoder has no mask: every token sees the whole text, which is right for understanding and wrong for generating.</p></aside>
 </section>
 
 
@@ -246,7 +246,7 @@ out = A @ V                         # 4 a weighted mean of the values</code></pr
   </div>
   <ul class="bullets mt">
     <li><b>Heads</b>: parts of the vector attend separately, so a token can look for several things</li>
-    <li class="frag" data-frag="r">Skip connections and rescaling layers, as in ResNet: depth that still trains</li>
+    <li class="frag" data-frag="r">Skip connections (each block adds its input to its output) and rescaling layers: depth that still trains</li>
     <li class="frag">Attention's cost grows with the <b>square</b> of the number of tokens</li>
   </ul>
   <aside class="notes"><p>Attention and its heads are visible. Say that these heads are not Day 2's head, a model's last layer: the word has two uses. Press 1: the feed-forward part. Press 2: the repeat, and what keeps a deep stack trainable. Before press 3, ask what doubling the tokens does to attention's cost. Press 3: four times. 24 blocks and 14 heads are in the published configuration of Qwen2.5-0.5B. The feed-forward part is the two-layer network of Day 1, applied to each token. Nobody implements a full block in this course: the lab stops at the four lines, which are the part that is new.</p></aside>
@@ -324,7 +324,7 @@ top = np.argsort(-sims)[:5]</code></pre>
 
 <section class="slide" id="similarities-are-a-ranking" data-lo="LO5">
   <div class="kicker">Similarity, measured</div>
-  <h2>Read similarities as a ranking, not as a scale</h2>
+  <h2>One query against four kinds of text</h2>
   <table class="t">
     <tr><th>Compared with "a red striped rug"</th><th class="num">Cosine similarity</th></tr>
     <tr><td>Its Arabic translation, <span class="ar">سجادة مخططة باللون الأحمر</span></td><td class="num">0.87</td></tr>
@@ -332,7 +332,7 @@ top = np.argsort(-sims)[:5]</code></pre>
     <tr class="frag" data-frag="r"><td>Another product, "a blue dotted shawl"</td><td class="num">0.79</td></tr>
     <tr class="hl frag"><td>An unrelated question, "how do I return an order?"</td><td class="num">0.78</td></tr>
   </table>
-  <div class="callout warn mt frag"><b>What goes wrong.</b> A cut-off such as "similar above 0.7" copied from another model. Here everything is above 0.7; the whole ranking happens between 0.76 and 0.90.</div>
+  <div class="callout warn mt frag"><b>Read them as a ranking, not a scale.</b> A cut-off such as "similar above 0.7" copied from another model fails: here everything is above 0.7; the whole ranking happens between 0.76 and 0.90.</div>
   <aside class="notes"><p>Press 1: the paraphrase and another product. Before press 2, ask for the similarity of an unrelated question. Press 2: 0.78. Press 3: the consequence. Lab 3.3, task 1. The order is right: translation, paraphrase, other product, unrelated. The scale is compressed, which is a known property of this model family. A cut-off must be chosen from your own data, for your own model.</p></aside>
 </section>
 
@@ -445,7 +445,7 @@ top = np.argsort(-sims)[:5]</code></pre>
     <tr><th>Recall at 5</th><th class="num">All 50</th><th class="num">English</th><th class="num">Arabic</th><th class="num">Mixed</th></tr>
     <tr><td>Plain search</td><td class="num">0.225</td><td class="num">0.300</td><td class="num">0.188</td><td class="num">0.150</td></tr>
     <tr><td>A: three results from the query's language, two from the other</td><td class="num frag" data-frag="a">0.210</td><td class="num frag" data-frag="a">0.300</td><td class="num frag" data-frag="a">0.150</td><td class="num frag" data-frag="a">0.150</td></tr>
-    <tr class="hl"><td>B: after each result, add the same product's other description</td><td class="num frag" data-frag="b">0.335</td><td class="num frag" data-frag="b">0.475</td><td class="num frag" data-frag="b">0.250</td><td class="num frag" data-frag="b">0.225</td></tr>
+    <tr><td>B: after each result, add the same product's other description</td><td class="num frag" data-frag="b">0.335</td><td class="num frag" data-frag="b">0.475</td><td class="num frag" data-frag="b">0.250</td><td class="num frag" data-frag="b">0.225</td></tr>
   </table>
   <div class="callout tip mt frag"><b>Fix A asked the model to cross the wall and it could not.</b> Fix B used a fact the catalogue already had: which two descriptions are one product.</div>
   <aside class="notes"><p>The two fixes are visible, their numbers are not. Ask which one works. Press 1: fix A. Press 2: fix B. Press 3: why. Lab 3.4, task 3. Fix A fails because the right description is not among the other language's best two either: cross-language matching finds the right kind of product, not the right pattern and colour. Fix B raises recall by half and still leaves 25 of 50 queries with nothing relevant: those are the failure cases of task 4. The general lesson: before reaching for a larger model, use the structure you already own.</p></aside>
@@ -474,7 +474,7 @@ top = np.argsort(-sims)[:5]</code></pre>
     <li class="frag" data-frag="m">Report results <b>per language</b>; an average hides the group served worst</li>
   </ul>
   <div class="callout note mt frag"><b>Responsible use.</b> A service that works worse in one language treats its users unequally.</div>
-  <aside class="notes"><p>Press 1: what is rare in training. Press 2: the two habits. Press 3: why it matters beyond the numbers; it goes in the README, per language. The entry's responsible-use line asks participants to probe for different quality in Arabic and in English; tomorrow's Lab 4.1 table is English only, and says so among its limits. The SDAIA Principles of AI Ethics are the national reference to cite for fairness; do not paraphrase their text on a slide, point to the document.</p></aside>
+  <aside class="notes"><p>Press 1: what is rare in training. Press 2: the two habits. Press 3: why it matters beyond the numbers; it goes in the README, per language. Responsible use here means probing for different quality in Arabic and in English; tomorrow's Lab 4.1 table is English only, and says so among its limits. The SDAIA Principles of AI Ethics are the national reference to cite for fairness; do not paraphrase their text on a slide, point to the document.</p></aside>
 </section>
 
 <section class="slide" id="what-to-write-down" data-lo="LO5">

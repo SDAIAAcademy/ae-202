@@ -55,7 +55,7 @@
     <div class="step c-purple frag" data-frag="a"><b>Append</b>and run the model again</div>
   </div>
   <p class="small muted mt">Today: the choice step.</p>
-  <aside class="notes"><p>Presses 1 to 3: score, choose, append; ask what happens after the choice before press 3. The whole loop is on this slide; depth on the idea is in FN-105. 151,936 is the size of the output layer of Qwen2.5-0.5B, printed by Lab 4.1: a linear layer from the vector at the last position, the same kind of head as session 3's. A product line of 19 tokens (the mean with the strict instruction, measured for Lab 4.4) is 19 runs of the model, each on a text one token longer. Training was the same task: cross-entropy on the next token, the five lines of Day 1.</p></aside>
+  <aside class="notes"><p>Two minutes, a refresher. Presses 1 to 3: score, choose, append; ask what happens after the choice before press 3. The whole loop is on this slide; depth on the idea is in FN-105. 151,936 is the size of the output layer of Qwen2.5-0.5B, printed by Lab 4.1: a linear layer from the vector at the last position, the same kind of head as session 3's. A product line of 19 tokens (the mean with the strict instruction, measured for Lab 4.4) is 19 runs of the model, each on a text one token longer. Training was the same task: cross-entropy on the next token, the five lines of Day 1.</p></aside>
 </section>
 
 <section class="slide" id="scores-to-probabilities" data-lo="LO1 LO6">
@@ -138,7 +138,7 @@ p = np.exp(z) / np.exp(z).sum()</code></pre>
 </section>
 <section class="slide" id="constrained-decoding" data-lo="LO6">
   <div class="kicker">Forcing a format</div>
-  <h2><dfn>Constrained decoding</dfn>: a mask makes every answer valid, not right</h2>
+  <h2><dfn>Constrained decoding</dfn>: a mask lets only valid answers through</h2>
   <div class="cols cols-2">
     <div>
       <pre class="code"><code class="language-python">masked = full(-inf)          # before each draw
@@ -152,7 +152,7 @@ masked[allowed] = scores[allowed]</code></pre>
       <tr class="hl"><td>Masked</td><td class="num">50</td><td class="num frag">16</td></tr>
     </table>
   </div>
-  <div class="callout warn mt frag"><b>What goes wrong.</b> 40 of 50 masked answers were "diamond": the mask locked in the model's first-token habit.</div>
+  <div class="callout warn mt frag"><b>Valid, not right.</b> 40 of 50 masked answers were "diamond": the mask locked in the model's first-token habit.</div>
   <aside class="notes"><p>Before press 1, ask how many masked answers will be right. Press 1: 16 of 50. Press 2: why. Lab 4.1, task 4, from labs/data/runs/d4_1_decoding.json: Qwen2.5-0.5B-Instruct, greedy, 50 customer queries of Day 3, each labelled with the pattern of its relevant products. The eight pattern names start with eight different tokens, so one mask on the first token decides the answer; a longer format is masked token by token, which is what grammar and JSON-schema options of serving libraries do. The free replies were mostly sentences that start "The customer wants a pattern...", one word only 13 times. Masked, 40 answers were diamond, the first token this model favours whatever the query; in 3 queries the free sentence named the right pattern a few words in, after the mask had already chosen. Right answers by language: English 7 of 20, Arabic 3 of 20, mixed 6 of 10. The probability the model put on the eight allowed first tokens had a median of 0.45 where the masked answer was right and 0.37 where it was wrong: too close to flag the wrong ones. What helps: solved examples in the prompt (session 2), a short reason before the masked field, or a model that follows the instruction. Sources: Willard and Louf, Efficient Guided Generation for Large Language Models (2023).</p></aside>
 </section>
 
@@ -249,7 +249,7 @@ What is the capital of Saudi Arabia? Answer with one word.&lt;|im_end|&gt;
     <li class="frag">Same architecture and weights: only their <b>values</b> change</li>
     <li class="frag">The model learns the turns, to answer, and to <b>end its turn</b></li>
   </ul>
-  <aside class="notes"><p>Press 1: a third step, named here and explained three slides on. Press 2: nothing is added. Press 3: what it learns. Concept level, as the entry says: nobody tunes a language model in this course. Building tuning data and adapters is AE-310 (model adaptation). The link to Day 2 is exact: a pretrained backbone, further training on a smaller, more specific dataset, weights that start from what was learnt. Sources: Ouyang et al., Training language models to follow instructions with human feedback (2022).</p></aside>
+  <aside class="notes"><p>Press 1: a third step, named here and explained three slides on. Press 2: nothing is added. Press 3: what it learns. Concept level: nobody tunes a language model in this course. Building tuning data and adapters is AE-310 (model adaptation). The link to Day 2 is exact: a pretrained backbone, further training on a smaller, more specific dataset, weights that start from what was learnt. Sources: Ouyang et al., Training language models to follow instructions with human feedback (2022).</p></aside>
 </section>
 
 <section class="slide" id="ten-tasks" data-lo="LO6">
@@ -289,7 +289,7 @@ Capital:</code></pre>
 
 <section class="slide" id="when-to-stop" data-lo="LO1 LO6">
   <div class="kicker">The other half of an answer</div>
-  <h2>Knowing the answer and knowing when to stop are learnt separately</h2>
+  <h2>Why did the base model run on after the answer?</h2>
   <div class="cols cols-2">
     <div class="trace s">
       <div class="ev user"><b>prompt ends</b>Country: Saudi Arabia / Capital:</div>
@@ -302,7 +302,7 @@ Capital:</code></pre>
       <li class="frag">The caller sets a <b>stop sequence</b></li>
     </ul>
   </div>
-  <aside class="notes"><p>Ask why the base model ran on before you press. Press 1: why. Press 2: the fix. Lab 4.2, tasks 3 and 4: right on 10 of 10 and never clean. A program that takes the first line gets ten usable answers; one that takes the whole text gets none. This is also why the limit of new tokens matters for latency and cost: text after the answer is paid for.</p></aside>
+  <aside class="notes"><p>Ask why the base model ran on before you press. Press 1: why; knowing the answer and knowing when to stop are learnt separately. Press 2: the fix. Lab 4.2, tasks 3 and 4: right on 10 of 10 and never clean. A program that takes the first line gets ten usable answers; one that takes the whole text gets none. This is also why the limit of new tokens matters for latency and cost: text after the answer is paid for.</p></aside>
 </section>
 
 <section class="slide" id="preference-tuning" data-lo="LO1">
@@ -329,7 +329,7 @@ Capital:</code></pre>
     </ul>
     <div class="card c-amber frag"><h4>In the week's numbers</h4><p class="small mb0">At 3 tokens a second, 300 reasoning tokens are over a minute.</p></div>
   </div>
-  <aside class="notes"><p>Press 1: the cost. Press 2: when it pays. Before press 3, ask how long 300 reasoning tokens take on the laptop. Press 3: over a minute. Concept level, as in the entry; no lab measures it. The 3 tokens a second and the 19 tokens are from the measurements file of Lab 4.4 (one request at a time on a laptop processor). On hosted models reasoning tokens are billed as output tokens; say that the price list of the day decides, and give no figures.</p></aside>
+  <aside class="notes"><p>Press 1: the cost. Press 2: when it pays. Before press 3, say the laptop's speed, 3 tokens a second, then ask how long 300 reasoning tokens take. Press 3: over a minute. Concept level; no lab measures it. The 3 tokens a second and the 19 tokens are from the measurements file of Lab 4.4 (one request at a time on a laptop processor). On hosted models reasoning tokens are billed as output tokens; say that the price list of the day decides, and give no figures.</p></aside>
 </section>
 
 <section class="slide" id="check-base" data-lo="LO6">
@@ -428,12 +428,12 @@ tags = torch.sigmoid(head(f)) &gt; 0.5</code></pre>
       <tr><th class="num">Probability</th><th class="num">Logit</th></tr>
       <tr><td class="num">0.10</td><td class="num">−2.20</td></tr>
       <tr><td class="num">0.50</td><td class="num">0</td></tr>
-      <tr class="hl"><td class="num">0.62</td><td class="num">0.50</td></tr>
+      <tr class="hl frag" data-frag="x"><td class="num">0.62</td><td class="num">0.50</td></tr>
       <tr><td class="num">0.90</td><td class="num">2.20</td></tr>
     </table>
     <ul class="bullets">
       <li>p = σ(z), so p &gt; t exactly when z &gt; ln(t / (1 − t))</li>
-      <li class="frag"><code>logits &gt; 0.5</code> is p &gt; 0.62: <b>136 of 4,800</b> decisions change</li>
+      <li class="frag" data-frag="x"><code>logits &gt; 0.5</code> is p &gt; 0.62: <b>136 of 4,800</b> decisions change</li>
       <li class="frag">Recall 0.678 → 0.628, and no error message</li>
     </ul>
   </div>
@@ -522,7 +522,7 @@ tags = torch.sigmoid(head(f)) &gt; 0.5</code></pre>
 
 <section class="slide" id="size-and-latency" data-lo="LO7">
   <div class="kicker">What the week measured</div>
-  <h2>Size and latency span four orders of magnitude across the three models</h2>
+  <h2>Size and latency of the week's three models</h2>
   <table class="t">
     <tr><th>One request on a laptop processor</th><th class="num">File</th><th class="num">Latency</th></tr>
     <tr><td>Small convolutional network</td><td class="num">0.1 MB</td><td class="num">1.9 ms</td></tr>
@@ -533,12 +533,12 @@ tags = torch.sigmoid(head(f)) &gt; 0.5</code></pre>
   <ul class="bullets mt">
     <li class="frag">An encoder runs <b>once</b> per request; a decoder once per token</li>
   </ul>
-  <aside class="notes"><p>The small network is Lab 2.1's. Before press 1, ask for the decoder's latency against the encoder's 39 ms. Press 1: 6.5 seconds. Press 2: why. From the measurements file of Lab 4.4: medians of repeated single requests on the author's laptop processor, with other work running on it; your machine will give other figures, and the ratios are what to read. The decoder's time is nearly all generation: about 3 tokens a second. 2,000 drafts at 6.5 seconds are under four hours. A latency budget belongs to the use: a customer waiting for a search, or a batch of 2,000 drafts overnight.</p></aside>
+  <aside class="notes"><p>The small network is Lab 2.1's. Before press 1, ask for the decoder's latency against the encoder's 39 ms. Press 1: 6.5 seconds: size and latency span four orders of magnitude. Press 2: why. From the measurements file of Lab 4.4: medians of repeated single requests on the author's laptop processor, with other work running on it; your machine will give other figures, and the ratios are what to read. The decoder's time is nearly all generation: about 3 tokens a second. 2,000 drafts at 6.5 seconds are under four hours. A latency budget belongs to the use: a customer waiting for a search, or a batch of 2,000 drafts overnight.</p></aside>
 </section>
 
 <section class="slide" id="licences-and-provenance" data-lo="LO7">
   <div class="kicker">May we use it?</div>
-  <h2>Read the licence of each size, and ask what the model was trained on</h2>
+  <h2>Which licence does each size carry, and what was it trained on?</h2>
   <table class="t small">
     <tr><th>Model</th><th>Licence of the weights</th><th>For a shop</th></tr>
     <tr><td>multilingual-e5-small</td><td>MIT</td><td>Yes</td></tr>

@@ -35,8 +35,8 @@
 </section>
 
 <section class="slide" id="mlp-fails" data-lo="LO4">
-  <div class="kicker">Yesterday's network on today's data</div>
-  <h2>One weight per pixel position cannot learn a pattern that moves</h2>
+  <div class="kicker">One weight per pixel</div>
+  <h2>What does yesterday's network reach on the photographs?</h2>
   <div class="cols cols-2">
     <div class="stat center frag"><div class="big">0.15</div><div class="lbl">validation accuracy of a two-layer network with 885,896 weights on the photographs. Chance is 0.125; on straight swatches it reached 0.79</div></div>
     <ul class="bullets">
@@ -45,7 +45,7 @@
       <li class="frag" data-frag="w">It would need to see each pattern at <b>every</b> position and angle</li>
     </ul>
   </div>
-  <aside class="notes"><p>Before press 1, ask what yesterday's network will reach on these photographs. Press 1: 0.15, from the first cell of Lab 2.1: five epochs, Adam, the flattened colour photographs. Press 2: the name of yesterday's layer, and what its weights learn. Press 3: why a shift breaks it. More epochs raise the training accuracy, not the validation accuracy: it memorises positions.</p></aside>
+  <aside class="notes"><p>Before press 1, ask what yesterday's network will reach on these photographs. Press 1: 0.15, from the first cell of Lab 2.1: five epochs, Adam, the flattened colour photographs. Press 2: the name of yesterday's layer, and what its weights learn. Press 3: why a shift breaks it: one weight per pixel position cannot learn a pattern that moves. More epochs raise the training accuracy, not the validation accuracy: it memorises positions.</p></aside>
 </section>
 
 <section class="slide" id="convolution-idea" data-lo="LO4">
@@ -69,16 +69,17 @@ out[i, j] = (img[i:i+3, j:j+3] * edge).sum()
 
 <section class="slide" id="weights-shared" data-lo="LO4">
   <div class="kicker">Why it is small</div>
-  <h2>Sharing weights across positions cuts the first layer 700 times</h2>
+  <h2>How many weights does the convolution need?</h2>
   <div class="bars">
     <div class="row"><span>Fully connected, 6,912 inputs to 128 units</span><div class="bar c-coral" style="--w:100%"></div><span class="val">884,864</span></div>
-    <div class="row frag"><span>Convolution, 16 kernels of 5 by 5 by 3</span><div class="bar c-teal" style="--w:1%"></div><span class="val">1,216</span></div>
+    <div class="row"><span>Convolution, 16 kernels of 5 by 5 by 3</span><div class="bar c-teal frag" data-frag="c" style="--w:1%"></div><span class="val frag" data-frag="c">1,216</span></div>
   </div>
   <ul class="bullets mt">
-    <li class="frag" data-frag="b">Whole network of Lab 2.1: three convolution layers and a last linear layer, <b>25,096 weights</b></li>
+    <li class="frag" data-frag="b">Sharing weights across positions cuts the first layer <b>700 times</b></li>
+    <li class="frag" data-frag="b">Whole network: three convolution layers and a last linear layer, <b>25,096 weights</b></li>
     <li class="frag" data-frag="b">Fewer weights to fit, and each one sees every position of every image</li>
   </ul>
-  <aside class="notes"><p>Before press 1, ask the room to count the convolution's weights. Press 1: the count. Press 2: the whole network, and why fewer weights help. Counts from Lab 2.1, task 2. 16 kernels times 5 times 5 times 3 colours is 1,200, plus 16 biases. The fully connected count is 6,912 times 128 plus 128.</p></aside>
+  <aside class="notes"><p>Before press 1, ask the room to count the convolution's weights. Press 1: the count. Press 2: the 700-fold cut, the whole network of Lab 2.1, and why fewer weights help. Counts from Lab 2.1, task 2. 16 kernels times 5 times 5 times 3 colours is 1,200, plus 16 biases. The fully connected count is 6,912 times 128 plus 128.</p></aside>
 </section>
 
 <section class="slide" id="pooling-and-depth" data-lo="LO4">
@@ -104,7 +105,7 @@ out[i, j] = (img[i:i+3, j:j+3] * edge).sum()
 
 <section class="slide" id="cnn-result" data-lo="LO4">
   <div class="kicker">Convolution, measured</div>
-  <h2>35 times fewer weights, and it learns the photographs</h2>
+  <h2>35 times fewer weights: what does it reach?</h2>
   <table class="t">
     <tr><th>Network, 6,000 training photographs</th><th class="num">Weights</th><th class="num">Validation accuracy</th></tr>
     <tr><td>Two layers, fully connected, 5 epochs</td><td class="num">885,896</td><td class="num">0.15</td></tr>
@@ -196,7 +197,7 @@ with torch.no_grad():
     <ul class="bullets">
       <li>The last, 1,000-class layer, the <dfn>head</dfn>, is the only part about ImageNet's classes</li>
       <li class="frag">Everything before it becomes a fixed function: photograph in, 512 numbers out</li>
-      <li class="frag"><dfn data-term="frozen|freeze|freezing|freezes">Frozen</dfn>: evaluation mode, no gradients, nothing trained</li>
+      <li class="frag"><dfn data-term="frozen|freeze|freezing|freezes">Frozen</dfn>: no gradients, nothing trained; the backbone also runs in evaluation mode</li>
     </ul>
   </div>
   <aside class="notes"><p>The code and the first line are visible: the head is the part a new task replaces. Press 1: what is left. Press 2: the name for leaving it untouched. Tasks 1 and 3 of Lab 2.2. Extracting features for 2,800 photographs took 24 seconds in the reference run, 8.6 milliseconds per photograph on a laptop processor: a number that returns in the model-choice table of Day 4.</p></aside>
@@ -241,7 +242,7 @@ with torch.no_grad():
     <div class="card c-coral frag"><h4>The training data</h4><p class="small mb0">ImageNet's terms of access allow non-commercial research and educational use. Whether weights trained on it may be used in a shop is a question for the licensing and data protection officer, not for the engineer alone.</p></div>
   </div>
   <div class="callout note mt frag"><b>The habit for the capstone.</b> For every model and dataset: its licence, its <dfn>provenance</dfn> (where it came from), and who checked. Day 4 makes this a column of the model-choice table.</div>
-  <aside class="notes"><p>Press 1: the code and the weights. Press 2: the data they were trained on. Press 3: the habit, and its name. Do not give legal advice and do not let the room settle the question: the point is that there are two layers of terms, and that the check is recorded. The entry's responsible-use line requires a licence and provenance check for every model and dataset in the capstone README. Sources: the timm/resnet18.tv_in1k model card; the ImageNet terms of access page.</p></aside>
+  <aside class="notes"><p>Press 1: the code and the weights. Press 2: the data they were trained on. Press 3: the habit, and its name. Do not give legal advice and do not let the room settle the question: the point is that there are two layers of terms, and that the check is recorded. The capstone README requires a licence and provenance check for every model and dataset. Sources: the timm/resnet18.tv_in1k model card; the ImageNet terms of access page.</p></aside>
 </section>
 
 <section class="slide" id="check-frozen" data-lo="LO4">
@@ -253,7 +254,7 @@ with torch.no_grad():
       <div class="opt" data-ok>Those of the 800 training features</div>
       <div class="opt" data-why="Statistics of the test set are information that will not exist for one new photograph on the upload page">Those of the 1,000 test features</div>
       <div class="opt" data-why="The ImageNet statistics belong to the pixels entering the backbone, not to the 512 features leaving it">The ImageNet mean and standard deviation of the backbone</div>
-      <div class="opt" data-why="Pooling the two sets lets the test data shape the preprocessing, which is a leak">Those of all 1,800 features together</div>
+      <div class="opt" data-why="Combining the two sets lets the test data shape the preprocessing, which is a leak">Those of all 1,800 features together</div>
     </div>
     <div class="callout tip why"><b>Why.</b> Everything fitted, including a mean, is fitted on training data and then applied unchanged to new data.</div>
   </div>
@@ -329,7 +330,7 @@ for p in m.fc.parameters():
     <li class="frag" data-frag="t">Applied to each batch in <b>training</b> only, with new random choices every time</li>
     <li class="frag" data-frag="t">The validation and test photographs are never augmented</li>
   </ul>
-  <aside class="notes"><p>The changed copies of Day 1's regularisation slide, now named. Press 1: what is safe here. Before press 2, ask for a change that would break a label. Press 2: what is not safe. Press 3: when it is applied. The lab's augment function: a left-right flip and a top-bottom flip, each with probability one half, and a shift of up to four pixels. Ask the room for an augmentation that would break one of our classes: a strong blur along the stripes is a good answer.</p></aside>
+  <aside class="notes"><p>The changed copies of Day 1's regularisation slide, now named. Press 1: what is safe here. Before press 2, ask for a change that would break a label. Press 2: what is not safe. Press 3: when it is applied. The lab's augment function: a left-right flip and a top-bottom flip, each with probability one half, and a shift of up to four pixels. For the ask before press 2, a strong blur along the stripes is a good answer.</p></aside>
 </section>
 
 <section class="slide" id="results-table" data-lo="LO4">

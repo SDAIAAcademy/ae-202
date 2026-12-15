@@ -242,4 +242,4 @@ for name, h in small_runs.items():
 # ## Carry forward
 #
 # The sweep over learning rates and the gap column come back on Day 2, where a downloaded
-# network overfits 800 photographs within a few epochs.
+# network, trained further, overfits 800 photographs within a few epochs.
