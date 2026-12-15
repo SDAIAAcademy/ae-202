@@ -77,8 +77,8 @@ assert ok == 7, "ask the trainer before Day 1: one of the checks failed"
 # | | On a laptop | In Colab |
 # |---|---|---|
 # | Days 1 and 2 | everything, on the processor | everything; a graphics processor is optional |
-# | Day 3 | supplied vectors of the embedding model | the embedding model itself |
-# | Day 4 | logged runs of the two language models | the instruction-tuned model itself, live |
+# | Day 3 | supplied vectors of the search model | the search model itself |
+# | Day 4 | logged runs of the two language models | the chat version of the model itself, live |
 #
 # A free hosted endpoint is the third way to a live model on Day 4: set `LLM_API_KEY`,
 # `LLM_BASE_URL` and `LLM_MODEL` before you start the notebook. Nothing in the course needs it.

@@ -203,8 +203,8 @@ fig = U.plot_curves({"yours": history, "reference": {key: v[:EPOCHS] for key, v 
 # ## Check yourself
 #
 # 1. What happens to the curve if you delete `optimiser.zero_grad()`?
-# 2. Why `model.eval()` and `torch.no_grad()` in the validation pass, when this model has no
-#    dropout?
+# 2. Why `model.eval()` and `torch.no_grad()` in the validation pass, when no layer of this
+#    model behaves differently in training?
 # 3. Your run and a neighbour's differ in the third decimal. Is something wrong?
 #
 # <details><summary>Answers</summary>
@@ -213,7 +213,7 @@ fig = U.plot_curves({"yours": history, "reference": {key: v[:EPOCHS] for key, v 
 #    loss jumps around or grows.
 # 2. `no_grad` saves the memory and time of recording a graph nobody uses. `eval` changes
 #    nothing for this model, and is the habit that saves you the day a layer behaves
-#    differently in training (dropout, batch normalisation).
+#    differently in training (dropout, in session 3, or batch normalisation).
 # 3. No. A different batch order gives a different path to a similar place. That is why the
 #    outcome is checked within a tolerance.
 # </details>

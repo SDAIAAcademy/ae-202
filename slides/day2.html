@@ -211,7 +211,7 @@ with torch.no_grad():
     <li class="frag">These numbers belong to the weights; they are published with them</li>
   </ul>
   <div class="callout warn mt frag"><b>What goes wrong.</b> Raw pixels in [0, 1] fed to a backbone raise no error. The features are just worse, by a little or by a lot: yesterday's quiet kind of fault.</div>
-  <aside class="notes"><p>Press 1: the size. Press 2: where the numbers come from. Before press 3, ask what happens if the step is skipped. Press 3: nothing visible, which is the problem. ImageNet means and standard deviations are in the helper module (U.IMAGENET_MEAN, U.IMAGENET_STD). The lab resizes from 48 to 64 pixels, not to 224: a deliberate trade for laptop speed. Features at 128 pixels were about five points better in a trial run while building the course, and about three times slower.</p></aside>
+  <aside class="notes"><p>The lab and torchvision call the first step normalise (transforms.Normalize); the slide says standardise, which is what it does: subtract the mean, divide by the standard deviation. Press 1: the size. Press 2: where the numbers come from. Before press 3, ask what happens if the step is skipped. Press 3: nothing visible, which is the problem. ImageNet means and standard deviations are in the helper module (U.IMAGENET_MEAN, U.IMAGENET_STD). The lab resizes from 48 to 64 pixels, not to 224: a deliberate trade for laptop speed. Features at 128 pixels were about five points better in a trial run while building the course, and about three times slower.</p></aside>
 </section>
 
 <section class="slide" id="linear-probe" data-lo="LO4">

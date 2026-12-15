@@ -241,5 +241,5 @@ for name, h in small_runs.items():
 #
 # ## Carry forward
 #
-# The sweep over learning rates and the gap column come back on Day 2, where a fine-tuned
+# The sweep over learning rates and the gap column come back on Day 2, where a pretrained
 # network overfits 800 photographs within a few epochs.

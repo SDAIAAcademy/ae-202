@@ -142,7 +142,7 @@ U.save_reference("d2_4_errors", {"accuracy": accuracy, "confusions": pairs, "lab
 # Makers sometimes upload the same photograph twice. If one copy is among the 800 training
 # images and the other in the test set, the test asks the model about something it has
 # seen. `U.thumbs` turns each photograph into a 24 x 24 colour fingerprint of length 1, so
-# the dot product of two fingerprints is their cosine similarity.
+# the dot product of two fingerprints says how alike they are: 1 for the same picture.
 #
 # ✏️ **Exercise** · For every test photograph, return the highest similarity to any training
 # photograph and the index of that training photograph: two tensors of length `len(test)`.
@@ -173,7 +173,7 @@ fig = U.show_images(torch.cat([Xte[show], Xsm[idx[show]]]), [f"test {i}" for i i
 
 # %% [markdown]
 # **Look at** the sorted similarities: they do not fade smoothly. There is a group above
-# 0.99 and then a drop. A threshold belongs in that drop, and you check it by looking at pairs
+# 0.99 and then a drop. A cut-off belongs in that drop, and you check it by looking at pairs
 # on both sides of it.
 
 # %% [markdown]

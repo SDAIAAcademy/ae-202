@@ -210,7 +210,7 @@ assert recalls.mean() > kw.mean(), "on these queries the embedding search should
 # <details><summary>Answers</summary>
 #
 # 1. No. This model's similarities live in a narrow band near the top; only their order
-#    carries meaning. A fixed threshold copied from another model would be wrong here.
+#    carries meaning. A fixed cut-off copied from another model would be wrong here.
 # 2. A query has four relevant descriptions. Recall counts all four, so a search that only
 #    ever returns the query's language cannot exceed 0.5.
 # 3. They use the catalogue's own words ("striped", "rug"). Exact words are what keyword

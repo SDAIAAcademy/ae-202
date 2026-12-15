@@ -223,7 +223,7 @@ fig = U.show_images([(x[0] + 0.5).mean(0).numpy()] + [maps[i].numpy() for i in s
 #
 # ✏️ **Exercise** · Return `(average, flatten)`: the number of weights, biases included, of
 # the last linear layer in each version. Work it out from the shape of the last map: run the
-# layers before the head on one photograph and read the shape (`cnn[:-3]`).
+# network without its last three layers on one photograph and read the shape (`cnn[:-3]`).
 
 # %%
 def head_weights(cnn):
