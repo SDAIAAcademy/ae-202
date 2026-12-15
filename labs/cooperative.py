@@ -1,8 +1,9 @@
-"""Helpers shared by the labs of AE-202 (import nawl as U).
+"""Helpers shared by the labs of AE-202 (import cooperative as U).
 
-The case study is the Al-Nawl Crafts Cooperative: textile-pattern images, a bilingual
-catalogue of product descriptions and a small open-weight language model. Everything here is
-plain PyTorch and NumPy that you could write yourself after Day 1.
+The case study is a fictional cooperative of weavers and basket makers (the case organisation):
+textile-pattern images, a bilingual catalogue of product descriptions and a small open-weight
+language model. Everything here is plain PyTorch and NumPy that you could write yourself after
+Day 1.
 """
 
 from __future__ import annotations
@@ -509,6 +510,32 @@ def partial_backbone(m):
             return m.fc(torch.flatten(m.avgpool(m.layer4(x)), 1))
 
     return Partial(m)
+
+
+def pieces(split: str, n: int, seed: int = 0, two_share: float = 0.6):
+    """Lab 4.3: n two-panel pieces drawn from one split of the photographs. Each piece is two
+    photographs side by side (N x 3 x 48 x 96). With probability two_share the panels carry two
+    different motifs, otherwise the same motif twice. Returns (X, Y) with Y an N x 8 table of 0
+    and 1: one column per motif, 1 when the piece carries it."""
+    import torch
+    d = textiles()
+    idx, y = d[split], d["y"]
+    by_class = [idx[y[idx] == c] for c in range(len(CLASSES))]
+    rng = np.random.default_rng(seed)
+    left, right, Y = [], [], np.zeros((n, len(CLASSES)), dtype=np.float32)
+    for k in range(n):
+        if rng.random() < two_share:
+            a, b = rng.choice(len(CLASSES), 2, replace=False)
+        else:
+            a = b = rng.integers(len(CLASSES))
+        i, j = rng.choice(by_class[a]), rng.choice(by_class[b])
+        while j == i:
+            j = rng.choice(by_class[b])
+        left.append(i)
+        right.append(j)
+        Y[k, a] = Y[k, b] = 1.0
+    X = np.concatenate([d["X"][left], d["X"][right]], axis=2)        # N x 48 x 96 x 3
+    return torch.from_numpy(X).permute(0, 3, 1, 2).float() / 255.0, torch.from_numpy(Y)
 
 
 def thumbs(X):

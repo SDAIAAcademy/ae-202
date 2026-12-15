@@ -1,7 +1,7 @@
 ---
 course: "Deep Learning and Generative AI Fundamentals"
 code: "AE-202"
-version: "2027.2.0"
+version: "2027.3.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ae-202/index.html"
@@ -23,7 +23,7 @@ Participants go from tensors to a working generative model and learn what each l
 
 ## The case study
 
-**Al-Nawl Crafts Cooperative.** A fictional cooperative of weavers and basket makers that sells through one online shop. Participants build three small models for it: Naqsh, which names the pattern of a textile from a photograph; Khayt, the search over the bilingual catalogue; and Wasf, a small open-weight language model that drafts one product line. All data is synthetic and drawn from fixed seeds: 8,000 textile-pattern images in eight classes with planted near-duplicates and wrong labels, 4,000 Arabic and English product descriptions with 50 labelled queries, and logged runs of two small open-weight language models.
+**A cooperative of weavers and basket makers.** A fictional cooperative of weavers and basket makers that sells through one online shop (the case organisation). Participants build three small models for it: the pattern classifier, which names the pattern of a textile from a photograph; the catalogue search, which finds products in the bilingual catalogue; and the description drafter, a small open-weight language model that drafts one product line. All data is synthetic and drawn from fixed seeds: 8,000 textile-pattern images in eight classes with planted near-duplicates and wrong labels, 4,000 Arabic and English product descriptions with 50 labelled queries, and logged runs of two small open-weight language models.
 
 ## The course
 
@@ -84,7 +84,8 @@ Slides: https://sdaiaacademy.github.io/ae-202/slides/day3.md
 - **Session 1: Tokens, including Arabic**
   - Tokenise a sentence and read its pieces
   - Compare token counts of Arabic and English text across tokenisers
-  - Explain what the token count changes: the window, the time and the price
+  - Normalise Arabic spelling variants and say what a rule merges
+  - Price what the token count changes: the window, the time and the cost
   - [Lab 3.1: Three tokenisers (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D3_1_three_tokenisers.ipynb)
 - **Session 2: Attention step by step**
   - Compute attention scores, weights and outputs for a toy sequence
@@ -106,21 +107,21 @@ Slides: https://sdaiaacademy.github.io/ae-202/slides/day3.md
 
 Slides: https://sdaiaacademy.github.io/ae-202/slides/day4.md
 
-- **Session 1: Next-token prediction and sampling**
-  - Turn logits into probabilities at a given temperature
-  - Apply nucleus sampling to a distribution by hand
-  - Measure variation, length and rule violations across samples
-  - [Lab 4.1: Four temperatures (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D4_1_four_temperatures.ipynb)
+- **Session 1: Sampling mechanics**
+  - Turn logits into probabilities at a given temperature and cut them with top-p or top-k
+  - Explain what a seed, greedy decoding and batching do to repeatability
+  - Apply a constrained-decoding mask and separate a valid answer from a right one
+  - [Lab 4.1: Sampling mechanics (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D4_1_four_temperatures.ipynb)
 - **Session 2: From base models to assistants**
   - Show what a chat template adds to a prompt
   - Compare a base and an instruction-tuned model on the same tasks
   - Make a base model do a task with a few-shot prompt
   - [Lab 4.2: Base against instruction-tuned (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D4_2_base_and_instruct.ipynb)
-- **Session 3: Limits: fabrication, cut-off and context**
-  - Separate an abstention from a fabricated answer
-  - Show what a runtime does with a prompt longer than its window
-  - Write the limits of a generated output before a customer sees it
-  - [Lab 4.3: Probe the limits (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D4_3_probe_limits.ipynb)
+- **Session 3: Output heads, losses and thresholds**
+  - Match the output and the loss to single-label, multi-label and numeric targets
+  - Count the weights of an averaged and a flattened head
+  - Apply a threshold on the right scale and choose one per label from validation data
+  - [Lab 4.3: Heads, losses and thresholds (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D4_3_heads_and_thresholds.ipynb)
 - **Session 4: Choosing a model family**
   - Match a model family to a task
   - Apply licence and data constraints before comparing quality
@@ -152,8 +153,9 @@ A small model for one cooperative use case (image classifier, bilingual search o
 - **LO3** Apply a debugging checklist to a network whose loss does not fall and correct each fault found, given a training script with three seeded faults in the loss input, the learning rate and data shuffling (Applied) Evidence: a log showing the overfit-one-batch test, each fault and the corrected learning curve
 - **LO4** Use transfer learning to adapt a pretrained image model to a new label set with little data, and measure the improvement over training from scratch, given 800 labelled textile images in eight classes and a laptop CPU time budget (Applied) Evidence: a results table comparing frozen features, partial fine-tuning and training from scratch on the same test set
 - **LO5** Use sentence embeddings to build and test a bilingual semantic search over product descriptions, given 4,000 Arabic and English descriptions and 50 labelled queries (Applied) Evidence: recall at 5 for Arabic, English and mixed queries, with three failure cases and a likely cause for each
-- **LO6** Measure how temperature, nucleus sampling and the instruction change the outputs of a small open-weight language model, given a locally run model and 20 fixed prompts sampled five times each (Applied) Evidence: a table of variation, length and rule violations per setting, with an explanation of one surprising result
+- **LO6** Measure how temperature, nucleus sampling, the seed and a constrained-decoding mask change the outputs of a small open-weight language model, given a locally run model, its next-token scores and 20 fixed prompts sampled five times each (Applied) Evidence: a table of variation, length and rule violations per setting, the share of valid and of right answers with and without a mask, and an explanation of one surprising result
 - **LO7** Evaluate model families for three stated use cases on quality, size, latency, licence terms and cost, and recommend one per use case, given a supplied shortlist of open-weight and hosted models and results measured in the labs (Performance) Evidence: a model-choice table with a two-line justification per use case, defended in the capstone
+- **LO8** Choose the output head, the loss and the decision threshold for single-label, multi-label and numeric targets, and count the weights of a head, given frozen image features, a validation set and a stated recall floor (Applied) Evidence: a comparison of a softmax and a sigmoid head on the same features, a corrected threshold on the right scale, and one threshold per label with its measured test recall
 
 ## Tools
 
@@ -178,6 +180,7 @@ A small model for one cooperative use case (image classifier, bilingual search o
 - [PyTorch documentation: automatic differentiation with torch.autograd](https://docs.pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html)
 - [PyTorch documentation: torch.nn.CrossEntropyLoss](https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html)
 - [PyTorch documentation: torch.nn.BCEWithLogitsLoss](https://docs.pytorch.org/docs/stable/generated/torch.nn.BCEWithLogitsLoss.html)
+- [PyTorch documentation: reproducibility](https://docs.pytorch.org/docs/stable/notes/randomness.html)
 - [PyTorch documentation: the scaled dot-product attention function](https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html)
 - [torchvision: models and pretrained weights](https://docs.pytorch.org/vision/stable/models.html)
 - [Sentence Transformers documentation](https://sbert.net/)
@@ -203,6 +206,8 @@ A small model for one cooperative use case (image classifier, bilingual search o
 - [Kingma and Ba, Adam: A Method for Stochastic Optimization (2014)](https://arxiv.org/abs/1412.6980)
 - [Yosinski et al., How transferable are features in deep neural networks? (2014)](https://arxiv.org/abs/1411.1792)
 - [Holtzman et al., The Curious Case of Neural Text Degeneration (2019)](https://arxiv.org/abs/1904.09751)
+- [Fan, Lewis and Dauphin, Hierarchical Neural Story Generation (2018)](https://arxiv.org/abs/1805.04833)
+- [Willard and Louf, Efficient Guided Generation for Large Language Models (2023)](https://arxiv.org/abs/2307.09702)
 - [Wang et al., Multilingual E5 Text Embeddings: A Technical Report (2024)](https://arxiv.org/abs/2402.05672)
 - [Karpathy, A Recipe for Training Neural Networks (2019)](https://karpathy.github.io/2019/04/25/recipe/)
 - [Ouyang et al., Training language models to follow instructions with human feedback (2022)](https://arxiv.org/abs/2203.02155)
@@ -221,4 +226,4 @@ A small model for one cooperative use case (image classifier, bilingual search o
 
 SDAIA Academy · AI Engineering Track · Deep Learning and Generative AI Fundamentals
 
-Course version 2027.2.0 · engine 1.0.2 · built 2026-12-14 · commit cf62c40
+Course version 2027.3.0 · engine 1.0.3 · built 2026-12-15 · commit c9cef4e

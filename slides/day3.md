@@ -1,7 +1,7 @@
 ---
 course: "Deep Learning and Generative AI Fundamentals"
 code: "AE-202"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -27,7 +27,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 *Today*
 
-- **Session 1 · Tokens, including Arabic**: How a tokeniser cuts text, why Arabic costs more tokens, and what that changes downstream
+- **Session 1 · Tokens, including Arabic**: How a tokeniser cuts text, why Arabic costs more tokens, how normalisation folds spelling variants, and what the count changes downstream
 - **Session 2 · Attention step by step**: Scaled dot-product attention as four lines of tensor code, with the mask that makes a decoder
 - **Session 3 · Sentence embeddings**: One vector per text, cosine similarity, brute-force search and recall at k
 - **Session 4 · Multilingual search and its failures**: What a multilingual embedding model does with Arabic, English and mixed queries, and how to read its failures
@@ -47,13 +47,13 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 *The map for two days*
 
-1. **1 · Tokens** text cut into pieces, each a number
+1. **1 · Tokens** text cut into numbered pieces
 2. **2 · Embeddings** a vector per token, plus its position
-3. **3 · Attention** each token gathers from the others, layer after layer
-4. **4 · Scores** one number for every token of the vocabulary
-5. **5 · Sampling** one token is chosen and appended
+3. **3 · Attention** tokens gather from each other
+4. **4 · Scores** one per vocabulary token
+5. **5 · Sampling** one token is chosen
 
-All of it must fit in the **context window**: the largest number of tokens the model reads at once. Today: stations 1 to 3. Tomorrow: 4 and 5.
+All of it must fit in the **context window**. Today: stations 1 to 3. Tomorrow: 4 and 5.
 
 ### Session 1: Tokens, including Arabic
 
@@ -63,7 +63,8 @@ All of it must fit in the **context window**: the largest number of tokens the m
 
 - Tokenise a sentence and read its pieces
 - Compare token counts of Arabic and English text across tokenisers
-- Explain what the token count changes: the window, the time and the price
+- Normalise Arabic spelling variants and say what a rule merges
+- Price what the token count changes: the window, the time and the cost
 
 #### [day3#model-reads-tokens] A model never sees text; it sees token numbers
 
@@ -77,18 +78,17 @@ The same in Arabic, سجادة مخططة حمراء: 9 tokens
 
 `س` `ج` `ادة` ` م` `خط` `طة` ` ح` `مر` `اء`
 
-- A **tokeniser** cuts text into pieces from a fixed vocabulary and returns their numbers
-- Frequent words are one token; rare words are several pieces
-- The tokeniser is built before training and **belongs to the model**
+- A **tokeniser** cuts text into pieces of a fixed vocabulary
+- Frequent words are one token; rare words are several
+- The tokeniser **belongs to the model**
 
 #### [day3#subword-vocabulary] Subword vocabularies are learnt from text by merging frequent pairs
 
 *How the vocabulary is built*
 
-- Start from single bytes or characters
-- Merge the most frequent neighbouring pair into a new piece; repeat tens of thousands of times
+- Start from single bytes; merge the most frequent pair; repeat
 - What was frequent in the **training text** becomes one token
-- Anything can still be written: in the worst case, byte by byte
+- Anything can still be written, byte by byte
 
 | Tokeniser in the lab | Vocabulary | Built from |
 | --- | --- | --- |
@@ -106,38 +106,55 @@ The same in Arabic, سجادة مخططة حمراء: 9 tokens
 | Qwen2.5 (multilingual) | 1.86 | 2.51 | 1.39 |
 | multilingual-e5 | 1.68 | 1.94 | 1.18 |
 
-> **Two causes.** A vocabulary with few Arabic pieces falls back to bytes, two per letter. And an Arabic word carries more: باللون is "in the colour" in one word.
+> **Two causes.** Few Arabic pieces: bytes, two per letter. And an Arabic word carries more: باللون is "in the colour".
 
 #### [day3#how-customers-write] Customers do not write like the catalogue
 
 *Beyond the catalogue*
 
-| The same three words | Text | GPT-2 | e5 | Qwen2.5 |
+| The same rug | Text | GPT-2 | e5 | Qwen2.5 |
 | --- | --- | --- | --- | --- |
 | Catalogue Arabic | سجادة مخططة حمراء | 20 | 7 | 9 |
 | With short vowels | سَجَّادَة مُخَطَّطَة حَمْرَاء | 35 | 23 | 25 |
+| Gulf dialect | زولية حمرا مقلمة | 17 | 7 | 8 |
 | Arabizi | sajjada mukhattata 7amra | 11 | 8 | 12 |
 | English | red striped rug | 3 | 4 | 3 |
 
-> **What goes wrong.** Each short-vowel mark is a character of its own. Vowelled text is cut into single letters and marks: three times the tokens, in pieces the model has rarely seen.
+> **What goes wrong.** Each short-vowel mark is a character: vowelled text costs three times the tokens. The dialect row uses other words, not other spellings.
+
+#### [day3#normalise-arabic] Fold the spellings that vary, the same way for the catalogue and the query
+
+*Normalisation*
+
+| Rule | Example |
+| --- | --- |
+| Alef with hamza or madda to bare alef | أ إ آ → ا |
+| Ta marbuta to ha; alef maqsura to ya | ة → ه · ى → ي |
+| Remove tatweel and short-vowel marks | ســجَّادَة → سجاده |
+| Arabic-Indic digits to 0 to 9 | ١٢٠ → 120 |
+
+- Qwen tokens: vowelled rug 25 → 9; size 15 → 9
+- Three spellings become **one string**, so search matches them
+- Dialect and Arabizi do not move: folding is not translating
+
+> **Every rule loses something.** مدرسة (a school) and مدرسه (his teacher) become one word.
 
 #### [day3#three-bills] Three bills are paid in tokens
 
 *Why you count*
 
-- **The window.** A model reads a limited number of tokens at once. A window of 2,048 holds about 86 English descriptions or 62 Arabic ones (Lab 3.1).
-- **The time.** A generating model produces one token per step. More tokens for the same sentence is more waiting.
-- **The price.** Hosted models charge per token read and per token written. The same content can cost more in one language.
+- **The window.** 2,048 tokens hold about 86 English descriptions or 62 Arabic ones (Lab 3.1).
+- **The time.** A generating model writes one token per step: more tokens, more waiting.
+- **The price.** The whole catalogue: about 47,000 tokens in English, 65,000 in Arabic. 39% more on any per-token price.
 
 #### [day3#embedding-and-position] Each token number becomes a vector, and gets its position added
 
 *Station 2*
 
-- The **embedding table** has one row per token of the vocabulary: a vector of a few hundred to a few thousand numbers
-- The rows are weights: learnt by the same five lines as everything else
-- A **position** signal is added, so that "rug" at position 4 differs from "rug" at position 1
+- The **embedding table** has one learnt row per token: a vector of hundreds of numbers
+- A **position** signal is added: attention alone treats text as a bag of tokens
 
-- **In numbers.** Qwen2.5-0.5B: 151,665 rows of 896 numbers, 136 million of its 494 million weights. A small model spends a quarter of itself on the table.
+- **In numbers.** Qwen2.5-0.5B: 151,936 rows of 896 numbers, 136 million of its 494 million weights.
 
 #### [day3#check-tokens] Why did the Arabic prompt not fit?
 
@@ -154,16 +171,16 @@ The same in Arabic, سجادة مخططة حمراء: 9 tokens
 
 Lab 3.1 · 25 min
 
-Tokenise the same Arabic and English product sentences with three tokenisers and compare the token counts.
+Tokenise the same Arabic and English product sentences with three tokenisers, compare the token counts, write an Arabic normaliser and price the difference.
 
 [D3_1_three_tokenisers.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D3_1_three_tokenisers.ipynb)
 
-- [ ] One sentence pair, three tokenisers (5 min)
-- [ ] Token counts for twelve pairs (6 min)
-- [ ] Tokens per word, Arabic against English (5 min)
-- [ ] Diacritics, Arabizi and digits (5 min)
-- [ ] What the count changes (4 min)
-- [ ] ✱ Stretch: Measure what tatweel and spelling variants do to the count
+- [ ] One sentence pair, three tokenisers (4 min)
+- [ ] Token counts for twelve pairs (5 min)
+- [ ] Tokens per word, Arabic against English (4 min)
+- [ ] Variants, dialect and a normaliser (7 min)
+- [ ] What the count changes: the window and the price (5 min)
+- [ ] ✱ Stretch: Normalise the twelve Arabic descriptions and find the rule that saves the most tokens
 
 ### Session 2: Attention step by step
 
@@ -179,11 +196,10 @@ Tokenise the same Arabic and English product sentences with three tokenisers and
 
 *Station 3*
 
-- "red striped wool **rug**": the vector of "rug" should end up knowing its colour, pattern and material
-- A convolution looks at fixed neighbours; text needs to reach **any** other position
-- Attention lets every token collect from every other, with weights computed from the tokens themselves
+- "red striped wool **rug**": the vector of "rug" should learn its colour, pattern and material
+- A convolution looks at fixed neighbours; text needs **any** position
 
-- **One sentence.** Attention replaces each token's vector by a weighted mean of all tokens' vectors, and learns where the weights should be large.
+- **One sentence.** Attention replaces each token's vector by a weighted mean of all tokens' vectors, with weights computed from the tokens.
 
 #### [day3#query-key-value] Every token asks a question, offers a label and carries a content
 
@@ -193,8 +209,8 @@ Tokenise the same Arabic and English product sentences with three tokenisers and
 - **Key.** What this token can be found by. `K = X @ Wk`
 - **Value.** What this token hands over when it is found. `V = X @ Wv`
 
-- Three weight matrices, learnt; the rest of attention has **no weights at all**
-- The score of token i for token j is the dot product of query i and key j
+- Three learnt matrices; the rest of attention has **no weights**
+- Score of token i for token j: query i · key j
 
 #### [day3#four-lines] Scaled dot-product attention is four lines
 
@@ -207,7 +223,7 @@ A = torch.softmax(S, dim=-1)        # 3 weights: each row adds up to 1
 out = A @ V                         # 4 a weighted mean of the values
 ```
 
-> **Shapes.** Five tokens with vectors of 8: Q, K and V are (5, 8), the scores and weights (5, 5), the output (5, 8) again. A layer of attention keeps the shape of what it reads.
+> **Shapes.** Five tokens of 8 numbers: Q, K, V are (5, 8); scores (5, 5); output (5, 8) again.
 
 #### [day3#causal-mask] A decoder may look back, never ahead
 
@@ -221,19 +237,9 @@ out = A @ V                         # 4 a weighted mean of the values
 | rug | 0.18 | 0.19 | 0.15 | 0.48 | 0 |
 | . | 0.18 | 0.16 | 0.38 | 0.05 | 0.22 |
 
-- Rows: the token that looks. Columns: the token looked at
-- Scores above the diagonal are set to minus infinity; their weights become exactly 0
-- In training, the token after position i is the **answer** for position i: it must not be visible
-
-#### [day3#order-needs-position] Attention alone does not know the order of its tokens
-
-*A consequence*
-
-- Shuffle the five tokens: each token's output is unchanged, it only moves with its token (Lab 3.2)
-- "rug red" and "red rug" would be the same to it
-- Hence the **position signal** added to each embedding at station 2
-
-> **Two things put order back.** The position signal, and in a decoder the causal mask, which makes each output depend on what came before it.
+- Rows look; columns are looked at
+- Scores above the diagonal are set to minus infinity: weight exactly 0
+- In training, the next token is the **answer**: it must not be visible
 
 #### [day3#block-and-stack] A transformer repeats one block many times
 
@@ -243,17 +249,17 @@ out = A @ V                         # 4 a weighted mean of the values
 2. **Feed-forward** a small two-layer network on each token by itself
 3. **Repeat** 24 blocks in Qwen2.5-0.5B
 
-- **Heads**: the vectors are split into parts that attend separately, so one token can look for several things at once
-- Around each part: a skip connection and a normalisation, as in yesterday's ResNet, for the same reason: depth that still trains
-- The cost of attention grows with the **square** of the number of tokens: one more reason windows are limited
+- **Heads**: parts of the vector attend separately, so a token can look for several things
+- Skip connections and normalisation, as in ResNet: depth that still trains
+- Attention's cost grows with the **square** of the number of tokens
 
 #### [day3#three-architectures] Encoder, decoder, or both: the mask decides what the model is for
 
 *Three shapes of transformer*
 
-- **Encoder.** No mask: every token sees the whole text. Output: one vector per token or per text. For classifying, tagging, **embedding**. This afternoon's model.
-- **Decoder.** Causal mask: each token sees the past. Output: scores for the next token. For **generating**. Tomorrow's model, and every chat assistant.
-- **Encoder-decoder.** An encoder reads the input; a decoder writes the output while attending to it. For translation and summarising with a fixed input.
+- **Encoder.** No mask: every token sees the whole text. For classifying and **embedding**. This afternoon.
+- **Decoder.** Causal mask: each token sees the past. For **generating**. Tomorrow, and every chat assistant.
+- **Encoder-decoder.** An encoder reads; a decoder writes while attending to it. For translation.
 
 #### [day3#check-attention] What does the mask protect?
 
@@ -300,16 +306,15 @@ Implement scaled dot-product attention for a toy sequence and check it against t
 3. **Pool** the mean over the tokens
 4. **One vector** 384 numbers, scaled to length 1
 
-- Trained on pairs of texts that belong together (a question and its answer, a sentence and its translation): **their vectors are pulled together, others pushed apart**
-- Texts with similar meaning then lie close; you search by distance
+- Trained on pairs that belong together (a question and its answer): **pulled together, others pushed apart**
+- Similar meanings lie close; you search by distance
 
 #### [day3#cosine-similarity] Cosine similarity compares directions, not lengths
 
 *Similarity*
 
 - `cos(a, b) = a · b / (|a| |b|)`: 1 for the same direction, 0 for a right angle
-- For vectors of length 1 it is the **dot product**: one matrix product compares a query with every description
-- Other measures (dot product on raw vectors, Euclidean distance) rank the same when all vectors have length 1
+- For vectors of length 1 it is the **dot product**: one matrix product scores every description
 
 ```python
 D = U.embed(texts, "passage: ")  # (4000, 384)
@@ -335,8 +340,8 @@ top = np.argsort(-sims)[:5]
 
 *Searching*
 
-- **Brute force.** Compare the query with every vector: one matrix product. Exact. 4,000 descriptions take well under a millisecond in NumPy.
-- **An approximate index.** Organise the vectors so that a query visits only some of them (FAISS is one example). Needed from millions; may miss a true neighbour, so recall must be measured again.
+- **Brute force.** Compare the query with every vector. Exact; 4,000 take under a millisecond.
+- **An approximate index.** A query visits only some vectors (FAISS is one example). Needed from millions; it may miss a neighbour.
 
 > **Start exact.** Measure quality with brute force first. Then an index has something to be compared with.
 
@@ -344,9 +349,9 @@ top = np.argsort(-sims)[:5]
 
 *The measure*
 
-- The shop's team wrote 50 queries and marked the **relevant** descriptions of each
-- Each query names a kind of product, a pattern and a colour: two products match, each described in both languages, so **four** relevant descriptions
-- Recall at 5 = relevant found in the first five ÷ 4, averaged over the queries
+- The shop's team wrote 50 queries and marked the **relevant** descriptions
+- Two products match each query, each in two languages: **four** relevant descriptions
+- Recall at 5 = relevant in the first five ÷ 4, averaged over queries
 
 - query: red wavy table runner
 - 1 ✓: This table runner is wavy and red. Material: camel hair.
@@ -365,8 +370,6 @@ top = np.argsort(-sims)[:5]
 
 - Embeddings better on 15 queries, keywords on 4, equal on 31
 - 21 of 50 queries find nothing relevant in the first five
-
-> **A number means something only next to an alternative** measured on the same queries. Then ask where it fails.
 
 #### [day3#check-recall] What does this recall mean?
 
@@ -412,7 +415,7 @@ Embed the product descriptions, build a brute-force search and measure recall at
 3. **3 · Name** a likely cause for each kind of failure
 4. **4 · Try** one small fix per cause, and measure it
 
-> **Mind the group sizes.** 20, 20 and 10 queries: one query is 5 or 10 points of its group. These numbers rank the groups; they do not measure them finely.
+> **Mind the group sizes.** 20, 20 and 10 queries: one query is 5 or 10 points of its group.
 
 #### [day3#language-wall] The search never crossed from one language to the other
 
@@ -422,8 +425,8 @@ Embed the product descriptions, build a brute-force search and measure recall at
 - **0.47** of the same-language relevant descriptions were found
 - **0.00** of the other-language relevant descriptions were found
 
-- The best other-language relevant description sits at a median rank of **1,988 of 4,000**
-- Half of what should come back is behind a wall: recall at 5 could never pass 0.5
+- The best other-language match sits at a median rank of **1,988 of 4,000**
+- Half the relevant descriptions are behind a wall: recall at 5 cannot pass 0.5
 
 #### [day3#two-fixes] The fix that worked used a fact the catalogue already had
 
@@ -452,12 +455,12 @@ Embed the product descriptions, build a brute-force search and measure recall at
 
 *Multilingual models*
 
-- Quality differs by language: by how much text of it was in training, and of which kind
+- Quality follows how much text of a language was in training
 - Standard Arabic is covered far better than **dialects**; **Arabizi** and **code-switching** are rarer still
-- Spelling varies between writers: hamza forms, ta marbuta, short vowels. Normalise both the catalogue and the query, then measure
-- Report results **per language**; an average hides the group that is served worst
+- Spellings vary: normalise the catalogue and the query alike, then measure
+- Report results **per language**; an average hides the group served worst
 
-> **Responsible use.** A service that works better in one language than in another treats its users unequally. Measuring it per language is the first step, and it goes in the README.
+> **Responsible use.** A service that works worse in one language treats its users unequally. Measure it per language, in the README.
 
 #### [day3#what-to-write-down] A failure case has four parts
 
@@ -468,7 +471,7 @@ Embed the product descriptions, build a brute-force search and measure recall at
 3. **A likely cause**: say "likely", you have not proven it
 4. **One fix to try**, small enough to measure
 
-- **Why "likely".** One query does not prove a cause. The fix is the experiment: if recall on the queries of that kind rises, the cause was right.
+- **Why "likely".** One query proves no cause. The fix is the experiment: if recall rises on that kind of query, the cause was right.
 
 #### [day3#check-wall] What do you tell the shop manager?
 
@@ -499,7 +502,7 @@ Compare Arabic, English and mixed queries, find where the relevant descriptions 
 
 *Day 3 · wrap-up*
 
-- **Count tokens.** The window, the time and the price are paid in tokens, and Arabic costs 1.2 to 3 times more depending on the tokeniser.
+- **Count and normalise.** Window, time and price are paid in tokens; Arabic costs 1.2 to 3 times more. Fold spellings at both ends.
 - **Attention is four lines.** Scores, mask, softmax, weighted mean. The mask makes a decoder; the position signal gives it order.
 - **Measure search per language.** 0.23 overall hid a wall between two languages. A baseline, a split and three failure cases found it.
 
@@ -507,4 +510,4 @@ Compare Arabic, English and mixed queries, find where the relevant descriptions 
 
 *Next*
 
-Stations 4 and 5: scores over the vocabulary, and how one token is chosen. Then the limits of a small language model, and a model choice made from this week's measurements.
+Stations 4 and 5: scores over the vocabulary, and how one token is chosen. Then what tuning adds, output heads and thresholds, and a model choice made from this week's measurements.

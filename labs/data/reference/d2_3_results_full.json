@@ -5,7 +5,7 @@
   {
    "approach": "small network from scratch (supplied)",
    "test_accuracy": 0.47600001096725464,
-   "trained_weights": 24152,
+   "trained_weights": 25096,
    "seconds": 60.2
   },
   {

@@ -2,26 +2,26 @@
  "measured_on": "a laptop processor, one request at a time, 2026-11-15",
  "note": "quality figures are the reference results of the labs; latencies are medians of repeated single requests",
  "use_cases": {
-  "naqsh": {
+  "classifier": {
    "task": "name the pattern of a textile photograph on the shop's upload page",
    "quality_measure": "test accuracy, 1,000 photographs, trained on the 800 labelled ones",
    "options": [
     {
-     "id": "naqsh-scratch",
+     "id": "classifier-scratch",
      "model": "small-cnn",
      "what": "small convolutional network trained from scratch",
      "quality": 0.476,
      "latency_ms": 1.9
     },
     {
-     "id": "naqsh-frozen",
+     "id": "classifier-frozen",
      "model": "resnet18-imagenet",
      "what": "frozen ResNet-18 features and a linear layer",
      "quality": 0.774,
      "latency_ms": 35.2
     },
     {
-     "id": "naqsh-finetuned",
+     "id": "classifier-finetuned",
      "model": "resnet18-imagenet",
      "what": "ResNet-18 with its last block fine-tuned",
      "quality": 0.788,
@@ -29,7 +29,7 @@
      "quality_without_near_duplicates": 0.779
     },
     {
-     "id": "naqsh-hosted",
+     "id": "classifier-hosted",
      "model": "hosted-vision-language",
      "what": "a hosted vision-language model asked to name the pattern",
      "quality": null,
@@ -37,12 +37,12 @@
     }
    ]
   },
-  "khayt": {
+  "search": {
    "task": "find products in the bilingual catalogue from a customer's words",
    "quality_measure": "recall at 5 on the 50 labelled queries",
    "options": [
     {
-     "id": "khayt-keywords",
+     "id": "search-keywords",
      "model": "no-model",
      "what": "keyword search",
      "quality": 0.175,
@@ -54,7 +54,7 @@
      }
     },
     {
-     "id": "khayt-embeddings",
+     "id": "search-embeddings",
      "model": "multilingual-e5-small",
      "what": "sentence embeddings, brute-force search",
      "quality": 0.225,
@@ -66,7 +66,7 @@
      }
     },
     {
-     "id": "khayt-embeddings-paired",
+     "id": "search-embeddings-paired",
      "model": "multilingual-e5-small",
      "what": "sentence embeddings, results paired by product",
      "quality": 0.335,
@@ -78,7 +78,7 @@
      }
     },
     {
-     "id": "khayt-hosted",
+     "id": "search-hosted",
      "model": "hosted-embedding",
      "what": "a hosted multilingual embedding service",
      "quality": null,
@@ -90,12 +90,12 @@
     "output": 0
    }
   },
-  "wasf": {
+  "drafter": {
    "task": "draft one product line of at most 20 words from a product's attributes",
    "quality_measure": "share of 100 drafts (20 products, 5 samples) that break none of the four rules",
    "options": [
     {
-     "id": "wasf-template",
+     "id": "drafter-template",
      "model": "no-model",
      "what": "a sentence template filled with the attributes",
      "quality": 1.0,
@@ -103,35 +103,35 @@
      "note": "every product line has the same shape"
     },
     {
-     "id": "wasf-small",
+     "id": "drafter-small",
      "model": "qwen2.5-0.5b-instruct",
      "what": "small model, plain instruction, temperature 0.7",
      "quality": 0.56,
      "latency_ms": 6536
     },
     {
-     "id": "wasf-small-strict",
+     "id": "drafter-small-strict",
      "model": "qwen2.5-0.5b-instruct",
      "what": "small model, strict instruction, temperature 0.7",
      "quality": 0.95,
      "latency_ms": 6536
     },
     {
-     "id": "wasf-3b",
+     "id": "drafter-3b",
      "model": "qwen2.5-3b-instruct",
      "what": "a model six times larger of the same family",
      "quality": null,
      "latency_ms": null
     },
     {
-     "id": "wasf-7b",
+     "id": "drafter-7b",
      "model": "qwen2.5-7b-instruct",
      "what": "a model fifteen times larger of the same family",
      "quality": null,
      "latency_ms": null
     },
     {
-     "id": "wasf-hosted",
+     "id": "drafter-hosted",
      "model": "hosted-language-model",
      "what": "a hosted large language model",
      "quality": null,

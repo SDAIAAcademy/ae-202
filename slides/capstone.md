@@ -1,7 +1,7 @@
 ---
 course: "Deep Learning and Generative AI Fundamentals"
 code: "AE-202"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "capstone"
 day: 5
 language: "en"
@@ -49,9 +49,9 @@ AI Engineering Track · 4 teaching days + capstone day · 8 min talk and demo ·
 
 | Task | You build | The simpler alternative | Measured on |
 | --- | --- | --- | --- |
-| **Naqsh** | A classifier of the eight patterns from the 800 labelled photographs | The small network trained from scratch | The 1,000 test photographs, near-duplicates removed |
-| **Khayt** | A search over the 4,000 descriptions | Keyword search | Recall at 5 per language: the 50 queries and 20 of your own |
-| **Wasf** | One product line of at most 20 words from a small open-weight model | A sentence template | Rule violations and variation on 20 products, and 20 drafts you read yourself |
+| **Pattern classifier** | Eight patterns, from the 800 labelled photographs | The small network trained from scratch | The 1,000 test photographs, near-duplicates removed |
+| **Catalogue search** | A search over the 4,000 descriptions | Keyword search | Recall at 5 per language: the 50 queries and 20 of your own |
+| **Description drafter** | One product line of at most 20 words from a small open-weight model | A sentence template | Rule violations and variation on 20 products, and 20 drafts you read yourself |
 
 > **Alone, with any assistant.** AI assistance is fully allowed. The commit history, the logs and the defence show that the work is yours.
 
@@ -132,7 +132,7 @@ Clone your public repository into a new folder and run one command from its READ
 - **Follow-up task, within two weeks.** Run your capstone model again on a second dataset, unchanged first, then with one change, and add both tables to your README
 - **Write your expectation before you run.** The commit history shows the order
 - **Next in the track.** AE-203 builds applications on language models: prompts, structured output, grounded answers. AE-205 serves and monitors a model
-- **Later, for depth.** AE-301 for language engineering and tuning; AE-309 for vision
+- **Later, for depth.** AE-310 for fine-tuning and small models; AE-408 for multimodal and speech systems
 
 #### [capstone#thanks] Thank you
 

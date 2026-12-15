@@ -1,7 +1,7 @@
 ---
 course: "Deep Learning and Generative AI Fundamentals"
 code: "AE-202"
-version: "2027.2.0"
+version: "2027.3.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -16,7 +16,7 @@ Participants go from tensors to a working generative model and learn what each l
 
 - **Audience:** Practitioners. Graduates and early-career developers who have completed the FN courses or passed the placement test, and software engineers moving into AI work.
 - **Prerequisites:** AE-201 Machine Learning Foundations and Model Evaluation; FN-103 Mathematics for Machine Learning: Vectors, Gradients and Probability; Multiplies matrices and computes a derivative with the chain rule; Has trained and evaluated a model with a train, validation and test split
-- **Case study:** Al-Nawl Crafts Cooperative: A fictional cooperative of weavers and basket makers that sells through one online shop. Participants build three small models for it: Naqsh, which names the pattern of a textile from a photograph; Khayt, the search over the bilingual catalogue; and Wasf, a small open-weight language model that drafts one product line. All data is synthetic and drawn from fixed seeds: 8,000 textile-pattern images in eight classes with planted near-duplicates and wrong labels, 4,000 Arabic and English product descriptions with 50 labelled queries, and logged runs of two small open-weight language models.
+- **Case study:** A cooperative of weavers and basket makers: A fictional cooperative of weavers and basket makers that sells through one online shop (the case organisation). Participants build three small models for it: the pattern classifier, which names the pattern of a textile from a photograph; the catalogue search, which finds products in the bilingual catalogue; and the description drafter, a small open-weight language model that drafts one product line. All data is synthetic and drawn from fixed seeds: 8,000 textile-pattern images in eight classes with planted near-duplicates and wrong labels, 4,000 Arabic and English product descriptions with 50 labelled queries, and logged runs of two small open-weight language models.
 
 ## Outcomes
 
@@ -25,8 +25,9 @@ Participants go from tensors to a working generative model and learn what each l
 - LO3 (Applied): Apply a debugging checklist to a network whose loss does not fall and correct each fault found, given a training script with three seeded faults in the loss input, the learning rate and data shuffling
 - LO4 (Applied): Use transfer learning to adapt a pretrained image model to a new label set with little data, and measure the improvement over training from scratch, given 800 labelled textile images in eight classes and a laptop CPU time budget
 - LO5 (Applied): Use sentence embeddings to build and test a bilingual semantic search over product descriptions, given 4,000 Arabic and English descriptions and 50 labelled queries
-- LO6 (Applied): Measure how temperature, nucleus sampling and the instruction change the outputs of a small open-weight language model, given a locally run model and 20 fixed prompts sampled five times each
+- LO6 (Applied): Measure how temperature, nucleus sampling, the seed and a constrained-decoding mask change the outputs of a small open-weight language model, given a locally run model, its next-token scores and 20 fixed prompts sampled five times each
 - LO7 (Performance): Evaluate model families for three stated use cases on quality, size, latency, licence terms and cost, and recommend one per use case, given a supplied shortlist of open-weight and hosted models and results measured in the labs
+- LO8 (Applied): Choose the output head, the loss and the decision threshold for single-label, multi-label and numeric targets, and count the weights of a head, given frozen image features, a validation set and a stated recall floor
 
 ## Day 1: Tensors and training
 
@@ -53,11 +54,11 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 *The case study*
 
-- **Naqsh · the pattern classifier.** Names the pattern of a textile from a photograph: eight classes, 8,000 images. Days 1 and 2.
-- **Khayt · the catalogue search.** Finds products among 4,000 Arabic and English descriptions. Day 3.
-- **Wasf · the description drafter.** A small open-weight language model that writes one product line. Day 4.
+- **The pattern classifier.** Names the pattern in a photograph: eight classes. Days 1 and 2.
+- **The catalogue search.** Searches 4,000 Arabic and English descriptions. Day 3.
+- **The description drafter.** A small language model that writes one product line. Day 4.
 
-> **Al-Nawl Crafts Cooperative is fictional.** Every image, description and log is synthetic and drawn from a fixed seed. You are its junior machine learning engineer.
+> **A fictional cooperative of weavers and basket makers.** All data is synthetic, from fixed seeds. You are its junior machine learning engineer.
 
 #### [day1#what-you-keep] Each day removes one layer of magic
 
@@ -66,7 +67,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 1. **Day 1**: Tensors and training (the loop, by hand)
 2. **Day 2**: Vision and transfer (800 labels are enough)
 3. **Day 3**: Transformers and embeddings (tokens, attention, search)
-4. **Day 4**: Generation and choice (sampling, limits, licences)
+4. **Day 4**: Generation and choice (sampling, heads, licences)
 
 Day 5 is yours: a small model for one use case, defended live.
 
@@ -85,9 +86,9 @@ Day 5 is yours: a small model for one use case, defended live.
 *What a tensor is*
 
 - **Shape**: how many axes, how long each one is
-- **Number format**: 32-bit floats by default; 64-bit when you check arithmetic
-- **Device**: the processor or a graphics processor; two tensors must share one
-- One more thing than an array: it can **remember how it was computed**
+- **Number format**: 32-bit floats by default
+- **Device**: the processor or a graphics processor
+- It can **remember how it was computed**
 
 ```python
 X.shape    # torch.Size([4, 576])
@@ -96,7 +97,7 @@ X.device   # cpu
 W1.requires_grad   # True
 ```
 
-> **At Al-Nawl.** A batch of four grey swatches of 24 by 24 pixels is a tensor of shape `(4, 576)`.
+> **At the cooperative.** Four grey swatches of 24 by 24 pixels: shape `(4, 576)`.
 
 #### [day1#swatches] Eight patterns, laid straight on the sorting table
 
@@ -150,9 +151,9 @@ Figure: 4,000 synthetic swatches: 3,000 to train, 500 to validate, 500 to test. 
 3. Pass back: `da = dz @ W.T`
 4. Relu: the gradient passes where `z1 > 0`
 
-- **One rule to check everything.** A gradient has the shape of the thing it is the gradient of. `dW1` is `(576, 5)` because `W1` is.
+- **One rule to check everything.** A gradient has the shape of its weight: `dW1` is `(576, 5)` because `W1` is.
 
-> **You know this.** It is the chain rule of FN-103, written for matrices. The lab does it for four swatches.
+> **You know this.** The chain rule of FN-103, written for matrices.
 
 #### [day1#autograd-graph] The library records the forward pass and replays it backwards
 
@@ -166,11 +167,11 @@ loss.backward()
 W1.grad.shape     # (576, 5)
 ```
 
-- Each operation adds a node to a **computational graph**
-- `backward()` applies the local rules from the loss to every leaf
-- Gradients **add up** in `.grad` until you clear them
+- Each operation adds a node to a **graph**
+- `backward()` applies the local rules from the loss back
+- Gradients **add up** in `.grad` until cleared
 
-**1e-16** largest gap between hand and autograd in Lab 1.1, in 64-bit numbers; 9e-8 between a 32-bit and a 64-bit run
+**1e-16** largest gap between hand and autograd in 64-bit numbers (Lab 1.1)
 
 #### [day1#check-shapes] Which gradient is right?
 
@@ -236,10 +237,10 @@ optimiser.step()                    # 5 update the weights
 
 *The optimiser*
 
-- **Gradient descent (SGD).** `w = w − lr × grad`. One setting: the learning rate is the step size and nothing else.
-- **Adam.** Keeps a running average of each weight's gradient and of its square, and scales every step by them. Forgiving: a rate of 0.001 works on most small problems.
+- **Gradient descent (SGD).** `w = w − lr × grad`. The learning rate is the step size.
+- **Adam.** Scales each step by running averages of the gradient and its square. A rate of 0.001 works on most small problems.
 
-> **In the labs.** Adam when the point is the loop (1.2), plain gradient descent when the point is the learning rate (1.3, 1.4).
+> **In the labs.** Adam in Lab 1.2; plain gradient descent in Labs 1.3 and 1.4.
 
 #### [day1#mini-batches] A mini-batch is a noisy, cheap estimate of the full gradient
 
@@ -247,10 +248,9 @@ optimiser.step()                    # 5 update the weights
 
 - All 3,000 swatches per step: an exact gradient, one update per pass
 - 32 swatches per step: a noisy gradient, **94 updates per pass**
-- An **epoch** is one pass over the training set in a new random order
-- Shuffle every epoch, and keep each input with its own label
+- An **epoch** is one pass over the training set, in a new random order
 
-> **What goes wrong.** Inputs shuffled without their labels give a network nothing to learn.
+> **What goes wrong.** Inputs shuffled without their labels leave nothing to learn.
 
 #### [day1#validation-pass] The validation pass measures and must not learn
 
@@ -265,8 +265,8 @@ with torch.no_grad():
           .float().mean()
 ```
 
-- `eval()`: layers that behave differently in training switch to their test behaviour
-- `no_grad()`: no graph is recorded, so no memory and no time are spent on it
+- `eval()`: layers such as dropout switch to their test behaviour
+- `no_grad()`: no graph is recorded, saving memory and time
 - Once per epoch, on data the training step never sees
 
 #### [day1#reference-curves] Both losses fall together, from chance towards zero
@@ -283,11 +283,11 @@ Figure: Training and validation loss of the reference run over 12 epochs. Both s
 
 *Reproducibility*
 
-- A different batch order or seed gives a different path to a similar place
-- Fix the seed to repeat **your** run; state a tolerance to compare with **someone else's**
-- Keep the curve as a file, with the settings that produced it
+- Another batch order or seed gives a different path to a similar place
+- Fix the seed to repeat **your** run; state a tolerance to compare with **another**
+- Keep each curve as a file, with its settings
 
-> **Experiment tracking** (MLflow, TensorBoard) is this habit with a user interface: one record per run with its settings, its curves and its code version.
+> **Experiment tracking** (MLflow, TensorBoard) keeps one record per run: settings, curves, code version.
 
 #### [day1#check-zero-grad] The curve that jumps
 
@@ -344,28 +344,27 @@ Figure: Validation loss over eight epochs at three learning rates. At 0.001 the 
 3. **3 · Refine** two or three values around the best one
 
 - Change **one setting at a time**, from the same starting weights
-- A larger batch gives a less noisy gradient and usually tolerates a larger rate
-- Schedules (warm-up, decay) shape the rate over time; a constant rate is the baseline
+- A larger batch gives a less noisy gradient and often tolerates a larger rate
 
 #### [day1#overfitting-gap] The gap between the two losses is what the network memorised
 
 *Overfitting*
 
-- Training loss keeps falling as long as the network has capacity to spare
-- Validation loss stops falling when the rest is **particular to the training examples**
-- The gap grows with a larger network, a smaller training set, more epochs
+- Training loss keeps falling while the network has capacity to spare
+- Validation loss stops when the rest is **particular to the training examples**
+- The gap grows with a larger network, less data, more epochs
 
-> **At Al-Nawl.** With 400 swatches and 256 hidden units: training loss 0.52, validation loss 0.95 after 60 epochs. A gap of 0.43 (Lab 1.3).
+> **At the cooperative.** With 400 swatches and 256 hidden units: training loss 0.52, validation loss 0.95 after 60 epochs. A gap of 0.43 (Lab 1.3).
 
 #### [day1#dropout-weight-decay] Dropout and weight decay make memorising harder
 
 *Regularisation*
 
-- **Dropout.** In training, each hidden unit is switched off with probability p at every step. No unit can rely on one other unit. Off in evaluation mode.
-- **Weight decay.** Every step also pulls each weight a little towards zero. Large weights must earn their size.
-- **Augmentation.** Show changed copies that keep the label: a flipped or shifted image. More data without new labels. Day 2.
+- **Dropout.** In training, each hidden unit is switched off with probability p at every step. Off in evaluation mode.
+- **Weight decay.** Every step pulls each weight a little towards zero.
+- **Augmentation.** Changed copies that keep the label: a flipped or shifted image. Day 2.
 
-> **What goes wrong.** Validating with dropout still on: the model is measured with half its units missing. This is what `model.eval()` prevents.
+> **What goes wrong.** Validating with dropout still on. `model.eval()` prevents it.
 
 #### [day1#regularisation-evidence] The gap shrank; the validation loss hardly moved
 
@@ -384,12 +383,11 @@ Figure: Validation loss over eight epochs at three learning rates. At 0.001 the 
 
 *When to stop*
 
-- Watch the validation loss; save the weights whenever it improves
+- Save the weights whenever the validation loss improves
 - **Patience**: stop after this many epochs without an improvement
-- A noisy curve needs more patience: with 500 validation swatches, a patience of 3 stops on a bump
-- The stopping epoch is chosen on **validation** data; the test set is used once, at the end
+- The stopping epoch is chosen on **validation** data; the test set is used once
 
-> **In Lab 1.3.** On the plain run, a patience of 3 keeps epoch 43; a patience of 10 keeps epoch 58, with a lower loss (0.93 against 0.98).
+> **In Lab 1.3.** Patience 3 keeps epoch 43 (loss 0.98); patience 10 keeps epoch 58 (0.93).
 
 #### [day1#curve-reading-table] Four shapes cover most of what a curve can tell you
 
@@ -442,9 +440,8 @@ Run the same model at three learning rates, then with and without dropout on a s
 *Why this is hard*
 
 - Ordinary code fails loudly: an exception, a line number
-- Training code fails quietly: **a number that is worse than it should be**
-- Several faults stack, and each hides the others
-- So you need tests with a **known right answer**
+- Training code fails quietly: **a worse number**
+- Faults stack and hide each other: use tests with a **known right answer**
 
 - log: epoch 1 · train loss 2.130 · val loss 65.4 · val acc 0.124
 - log: epoch 2 · train loss 2.148 · val loss 67.3 · val acc 0.126
@@ -454,9 +451,9 @@ Run the same model at three learning rates, then with and without dropout on a s
 
 *The cheapest test*
 
-- Take 16 examples. Train on them alone for a few hundred steps
+- Train on 16 examples alone for a few hundred steps
 - A healthy model, loss and optimiser drive the loss **towards zero**
-- It takes seconds and has a known right answer
+- Seconds, with a known right answer
 
 - **It fails.** The fault is in the model, the loss or the update. More data will not help.
 - **It passes, and full training still fails.** Those three work. Look at what reaches them: the data pipeline.
@@ -471,7 +468,7 @@ Run the same model at three learning rates, then with and without dropout on a s
 4. **Sweep the learning rate** on the one-batch test, in powers of ten
 5. **Test the pipeline**: does every input still travel with its own label?
 
-> **One change at a time, and a log line for each.** What you tested, what it showed, what you changed.
+> **One change at a time, one log line each:** what you tested, saw and changed.
 
 #### [day1#stacked-faults] A correct fix can leave the test failing
 
@@ -499,7 +496,6 @@ for xb, yb in make_batches(X, tag, 8, g):
 
 - Give the pipeline inputs that **are** their labels
 - Any batch where they differ is a pipeline bug
-- Passing the one-batch test and sitting at exactly ln 8 on full data points here
 
 **2.08 → 1.23** validation loss with two fixes, and with the third (the data order), after 8 epochs (Lab 1.4)
 
@@ -513,9 +509,9 @@ for xb, yb in make_batches(X, tag, 8, g):
 - batch 23: 32 chevrons · loss 1.37
 - epoch 3: val acc 0.14 · 90% of validation swatches called "dot"
 
-- The swatches stored class by class and never shuffled: **87 of 94 batches hold one class**
-- From the second class on, each class starts at 2.6 to 4.3 and ends its run at 1.4 to 2.3: the network learns "say chevron", and the next class punishes it
-- Pairs broken (Lab 1.4) look different: every batch loss stays between 2.06 and 2.12, near ln 8
+- Swatches stored class by class, never shuffled: **87 of 94 batches hold one class**
+- Each class starts high and falls: the network learns "say chevron", and the next class punishes it
+- Broken pairs look different: every batch loss stays near ln 8
 
 #### [day1#batches-by-class-fix] Shuffle the examples, not the batches
 
@@ -528,14 +524,6 @@ for xb, yb in make_batches(X, tag, 8, g):
 | Swatches in a new random order each epoch | 7.84 | 0.52 |
 
 > **The test.** Print the labels of the first three batches. A representative batch looks like the whole training set: most classes, in about their usual shares.
-
-#### [day1#other-usual-suspects] The usual suspects, by where they sit
-
-*Beyond today's three*
-
-- **Data.** Labels shifted or shuffled away; inputs not normalised as the model expects; the same preprocessing missing at validation.
-- **Model and loss.** Wrong loss input; an output layer with the wrong number of classes; a silent broadcast between (N,) and (N, 1).
-- **Update.** Rate too high or too low; gradients never cleared; weights frozen by mistake; evaluation mode left on.
 
 #### [day1#check-one-batch] Where is the fault?
 
@@ -677,17 +665,6 @@ out[i, j] = (img[i:i+3, j:j+3] * edge).sum()
 - After two poolings, one unit of the third layer looks at a 20-pixel patch of the photograph
 - The final **average over all positions** asks "does this motif occur?", not "where?"
 
-#### [day2#head-average-or-flatten] Average or flatten: count the layer that follows
-
-*The last map and the head*
-
-| Map 32 × 6 × 6, 8 classes | Inputs | Head weights |
-| --- | --- | --- |
-| Average, then linear | 32 | 264 |
-| Flatten, then linear | 1,152 | 9,224 |
-
-> **Count it.** Flatten: inputs = channels × height × width. Average: inputs = channels. Flattened, the head holds 66% of the network's weights (5% averaged) and accepts one image size only: on a 32 × 32 swatch it fails.
-
 #### [day2#cnn-result] 35 times fewer weights, and it learns the photographs
 
 *What the lab measured*
@@ -748,7 +725,7 @@ Train a small convolutional network on the catalogue photographs from a supplied
 *The real constraint*
 
 - Labels cost an expert's time: the master weaver named 100 photographs per pattern
-- The network of this morning, trained from scratch on those 800 for 20 epochs: **0.48** on the test set
+- This morning's network, trained from scratch on those 800: **0.48** on the test set
 
 **0.48** test accuracy, small network from scratch on 800 photographs (supplied run, 60 seconds)
 
@@ -798,48 +775,11 @@ with torch.no_grad():
 - Extract features once; they are a table of numbers now
 - Standardise with statistics of the **training** features
 - Train `Linear(512, 8)`: 4,104 weights, seconds
-- Nothing in the backbone can overfit, because nothing in it moves
 
 | Item | Value |
 | --- | --- |
 | From scratch, 800 photographs | 0.48 |
 | Frozen features + linear layer | 0.77 |
-
-#### [day2#several-labels] A rug with stripes and stars needs a yes or no for each motif
-
-*One label or several*
-
-| Motif | Score, set by hand | Softmax | Sigmoid |
-| --- | --- | --- | --- |
-| stripe | 2.4 | 0.55 | 0.92 |
-| star | 2.0 | 0.37 | 0.88 |
-| wave | −0.4 | 0.03 | 0.40 |
-| check | −0.8 | 0.02 | 0.31 |
-| four others | −2.6 to −1.5 | 0.01 or less | 0.07 to 0.18 |
-| Sum |  | 1.00 | 3.01 |
-
-- The director wants every piece listed under **each** motif it carries
-- Softmax makes the motifs compete for one unit of probability: only stripe passes 0.5
-- A sigmoid per motif answers eight separate questions: stripe and star both pass
-
-#### [day2#sigmoid-per-label] Independent sigmoids with binary cross-entropy
-
-*The head for several labels*
-
-```python
-head = nn.Linear(512, 8)       # the same layer
-Y = torch.tensor(tags).float() # (N, 8) of 0 and 1
-loss = F.binary_cross_entropy_with_logits(
-    head(f), Y)
-chosen = torch.sigmoid(head(f)) > 0.5
-```
-
-| Each example has | Output | Loss |
-| --- | --- | --- |
-| Exactly one class | softmax | cross-entropy on class numbers |
-| Any number of labels, zero included | a sigmoid per label | binary cross-entropy on a 0/1 table |
-
-> **What goes wrong.** A softmax head with a 0.5 cut runs without an error, and two motifs can never both pass it.
 
 #### [day2#where-features-come-from] A backbone carries the terms of the data it was trained on
 
@@ -962,7 +902,7 @@ optimiser = torch.optim.Adam([
 - Always keep the frozen-feature result as the row to beat: it costs seconds
 - A time budget is part of the task: this outcome says "a laptop CPU time budget"
 
-> **Going further.** Detection, segmentation, export and field tests of vision models are the subject of AE-309 Computer Vision Engineering.
+> **Going further.** Vision-language models and grounding in pixels are AE-408; export and small on-device models are AE-206.
 
 #### [day2#check-finetune] What went wrong in the first epoch?
 
@@ -1118,7 +1058,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 *Today*
 
-- **Session 1 · Tokens, including Arabic**: How a tokeniser cuts text, why Arabic costs more tokens, and what that changes downstream
+- **Session 1 · Tokens, including Arabic**: How a tokeniser cuts text, why Arabic costs more tokens, how normalisation folds spelling variants, and what the count changes downstream
 - **Session 2 · Attention step by step**: Scaled dot-product attention as four lines of tensor code, with the mask that makes a decoder
 - **Session 3 · Sentence embeddings**: One vector per text, cosine similarity, brute-force search and recall at k
 - **Session 4 · Multilingual search and its failures**: What a multilingual embedding model does with Arabic, English and mixed queries, and how to read its failures
@@ -1138,13 +1078,13 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 *The map for two days*
 
-1. **1 · Tokens** text cut into pieces, each a number
+1. **1 · Tokens** text cut into numbered pieces
 2. **2 · Embeddings** a vector per token, plus its position
-3. **3 · Attention** each token gathers from the others, layer after layer
-4. **4 · Scores** one number for every token of the vocabulary
-5. **5 · Sampling** one token is chosen and appended
+3. **3 · Attention** tokens gather from each other
+4. **4 · Scores** one per vocabulary token
+5. **5 · Sampling** one token is chosen
 
-All of it must fit in the **context window**: the largest number of tokens the model reads at once. Today: stations 1 to 3. Tomorrow: 4 and 5.
+All of it must fit in the **context window**. Today: stations 1 to 3. Tomorrow: 4 and 5.
 
 ### Session 1: Tokens, including Arabic
 
@@ -1154,7 +1094,8 @@ All of it must fit in the **context window**: the largest number of tokens the m
 
 - Tokenise a sentence and read its pieces
 - Compare token counts of Arabic and English text across tokenisers
-- Explain what the token count changes: the window, the time and the price
+- Normalise Arabic spelling variants and say what a rule merges
+- Price what the token count changes: the window, the time and the cost
 
 #### [day3#model-reads-tokens] A model never sees text; it sees token numbers
 
@@ -1168,18 +1109,17 @@ The same in Arabic, سجادة مخططة حمراء: 9 tokens
 
 `س` `ج` `ادة` ` م` `خط` `طة` ` ح` `مر` `اء`
 
-- A **tokeniser** cuts text into pieces from a fixed vocabulary and returns their numbers
-- Frequent words are one token; rare words are several pieces
-- The tokeniser is built before training and **belongs to the model**
+- A **tokeniser** cuts text into pieces of a fixed vocabulary
+- Frequent words are one token; rare words are several
+- The tokeniser **belongs to the model**
 
 #### [day3#subword-vocabulary] Subword vocabularies are learnt from text by merging frequent pairs
 
 *How the vocabulary is built*
 
-- Start from single bytes or characters
-- Merge the most frequent neighbouring pair into a new piece; repeat tens of thousands of times
+- Start from single bytes; merge the most frequent pair; repeat
 - What was frequent in the **training text** becomes one token
-- Anything can still be written: in the worst case, byte by byte
+- Anything can still be written, byte by byte
 
 | Tokeniser in the lab | Vocabulary | Built from |
 | --- | --- | --- |
@@ -1197,38 +1137,55 @@ The same in Arabic, سجادة مخططة حمراء: 9 tokens
 | Qwen2.5 (multilingual) | 1.86 | 2.51 | 1.39 |
 | multilingual-e5 | 1.68 | 1.94 | 1.18 |
 
-> **Two causes.** A vocabulary with few Arabic pieces falls back to bytes, two per letter. And an Arabic word carries more: باللون is "in the colour" in one word.
+> **Two causes.** Few Arabic pieces: bytes, two per letter. And an Arabic word carries more: باللون is "in the colour".
 
 #### [day3#how-customers-write] Customers do not write like the catalogue
 
 *Beyond the catalogue*
 
-| The same three words | Text | GPT-2 | e5 | Qwen2.5 |
+| The same rug | Text | GPT-2 | e5 | Qwen2.5 |
 | --- | --- | --- | --- | --- |
 | Catalogue Arabic | سجادة مخططة حمراء | 20 | 7 | 9 |
 | With short vowels | سَجَّادَة مُخَطَّطَة حَمْرَاء | 35 | 23 | 25 |
+| Gulf dialect | زولية حمرا مقلمة | 17 | 7 | 8 |
 | Arabizi | sajjada mukhattata 7amra | 11 | 8 | 12 |
 | English | red striped rug | 3 | 4 | 3 |
 
-> **What goes wrong.** Each short-vowel mark is a character of its own. Vowelled text is cut into single letters and marks: three times the tokens, in pieces the model has rarely seen.
+> **What goes wrong.** Each short-vowel mark is a character: vowelled text costs three times the tokens. The dialect row uses other words, not other spellings.
+
+#### [day3#normalise-arabic] Fold the spellings that vary, the same way for the catalogue and the query
+
+*Normalisation*
+
+| Rule | Example |
+| --- | --- |
+| Alef with hamza or madda to bare alef | أ إ آ → ا |
+| Ta marbuta to ha; alef maqsura to ya | ة → ه · ى → ي |
+| Remove tatweel and short-vowel marks | ســجَّادَة → سجاده |
+| Arabic-Indic digits to 0 to 9 | ١٢٠ → 120 |
+
+- Qwen tokens: vowelled rug 25 → 9; size 15 → 9
+- Three spellings become **one string**, so search matches them
+- Dialect and Arabizi do not move: folding is not translating
+
+> **Every rule loses something.** مدرسة (a school) and مدرسه (his teacher) become one word.
 
 #### [day3#three-bills] Three bills are paid in tokens
 
 *Why you count*
 
-- **The window.** A model reads a limited number of tokens at once. A window of 2,048 holds about 86 English descriptions or 62 Arabic ones (Lab 3.1).
-- **The time.** A generating model produces one token per step. More tokens for the same sentence is more waiting.
-- **The price.** Hosted models charge per token read and per token written. The same content can cost more in one language.
+- **The window.** 2,048 tokens hold about 86 English descriptions or 62 Arabic ones (Lab 3.1).
+- **The time.** A generating model writes one token per step: more tokens, more waiting.
+- **The price.** The whole catalogue: about 47,000 tokens in English, 65,000 in Arabic. 39% more on any per-token price.
 
 #### [day3#embedding-and-position] Each token number becomes a vector, and gets its position added
 
 *Station 2*
 
-- The **embedding table** has one row per token of the vocabulary: a vector of a few hundred to a few thousand numbers
-- The rows are weights: learnt by the same five lines as everything else
-- A **position** signal is added, so that "rug" at position 4 differs from "rug" at position 1
+- The **embedding table** has one learnt row per token: a vector of hundreds of numbers
+- A **position** signal is added: attention alone treats text as a bag of tokens
 
-- **In numbers.** Qwen2.5-0.5B: 151,665 rows of 896 numbers, 136 million of its 494 million weights. A small model spends a quarter of itself on the table.
+- **In numbers.** Qwen2.5-0.5B: 151,936 rows of 896 numbers, 136 million of its 494 million weights.
 
 #### [day3#check-tokens] Why did the Arabic prompt not fit?
 
@@ -1245,16 +1202,16 @@ The same in Arabic, سجادة مخططة حمراء: 9 tokens
 
 Lab 3.1 · 25 min
 
-Tokenise the same Arabic and English product sentences with three tokenisers and compare the token counts.
+Tokenise the same Arabic and English product sentences with three tokenisers, compare the token counts, write an Arabic normaliser and price the difference.
 
 [D3_1_three_tokenisers.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D3_1_three_tokenisers.ipynb)
 
-- [ ] One sentence pair, three tokenisers (5 min)
-- [ ] Token counts for twelve pairs (6 min)
-- [ ] Tokens per word, Arabic against English (5 min)
-- [ ] Diacritics, Arabizi and digits (5 min)
-- [ ] What the count changes (4 min)
-- [ ] ✱ Stretch: Measure what tatweel and spelling variants do to the count
+- [ ] One sentence pair, three tokenisers (4 min)
+- [ ] Token counts for twelve pairs (5 min)
+- [ ] Tokens per word, Arabic against English (4 min)
+- [ ] Variants, dialect and a normaliser (7 min)
+- [ ] What the count changes: the window and the price (5 min)
+- [ ] ✱ Stretch: Normalise the twelve Arabic descriptions and find the rule that saves the most tokens
 
 ### Session 2: Attention step by step
 
@@ -1270,11 +1227,10 @@ Tokenise the same Arabic and English product sentences with three tokenisers and
 
 *Station 3*
 
-- "red striped wool **rug**": the vector of "rug" should end up knowing its colour, pattern and material
-- A convolution looks at fixed neighbours; text needs to reach **any** other position
-- Attention lets every token collect from every other, with weights computed from the tokens themselves
+- "red striped wool **rug**": the vector of "rug" should learn its colour, pattern and material
+- A convolution looks at fixed neighbours; text needs **any** position
 
-- **One sentence.** Attention replaces each token's vector by a weighted mean of all tokens' vectors, and learns where the weights should be large.
+- **One sentence.** Attention replaces each token's vector by a weighted mean of all tokens' vectors, with weights computed from the tokens.
 
 #### [day3#query-key-value] Every token asks a question, offers a label and carries a content
 
@@ -1284,8 +1240,8 @@ Tokenise the same Arabic and English product sentences with three tokenisers and
 - **Key.** What this token can be found by. `K = X @ Wk`
 - **Value.** What this token hands over when it is found. `V = X @ Wv`
 
-- Three weight matrices, learnt; the rest of attention has **no weights at all**
-- The score of token i for token j is the dot product of query i and key j
+- Three learnt matrices; the rest of attention has **no weights**
+- Score of token i for token j: query i · key j
 
 #### [day3#four-lines] Scaled dot-product attention is four lines
 
@@ -1298,7 +1254,7 @@ A = torch.softmax(S, dim=-1)        # 3 weights: each row adds up to 1
 out = A @ V                         # 4 a weighted mean of the values
 ```
 
-> **Shapes.** Five tokens with vectors of 8: Q, K and V are (5, 8), the scores and weights (5, 5), the output (5, 8) again. A layer of attention keeps the shape of what it reads.
+> **Shapes.** Five tokens of 8 numbers: Q, K, V are (5, 8); scores (5, 5); output (5, 8) again.
 
 #### [day3#causal-mask] A decoder may look back, never ahead
 
@@ -1312,19 +1268,9 @@ out = A @ V                         # 4 a weighted mean of the values
 | rug | 0.18 | 0.19 | 0.15 | 0.48 | 0 |
 | . | 0.18 | 0.16 | 0.38 | 0.05 | 0.22 |
 
-- Rows: the token that looks. Columns: the token looked at
-- Scores above the diagonal are set to minus infinity; their weights become exactly 0
-- In training, the token after position i is the **answer** for position i: it must not be visible
-
-#### [day3#order-needs-position] Attention alone does not know the order of its tokens
-
-*A consequence*
-
-- Shuffle the five tokens: each token's output is unchanged, it only moves with its token (Lab 3.2)
-- "rug red" and "red rug" would be the same to it
-- Hence the **position signal** added to each embedding at station 2
-
-> **Two things put order back.** The position signal, and in a decoder the causal mask, which makes each output depend on what came before it.
+- Rows look; columns are looked at
+- Scores above the diagonal are set to minus infinity: weight exactly 0
+- In training, the next token is the **answer**: it must not be visible
 
 #### [day3#block-and-stack] A transformer repeats one block many times
 
@@ -1334,17 +1280,17 @@ out = A @ V                         # 4 a weighted mean of the values
 2. **Feed-forward** a small two-layer network on each token by itself
 3. **Repeat** 24 blocks in Qwen2.5-0.5B
 
-- **Heads**: the vectors are split into parts that attend separately, so one token can look for several things at once
-- Around each part: a skip connection and a normalisation, as in yesterday's ResNet, for the same reason: depth that still trains
-- The cost of attention grows with the **square** of the number of tokens: one more reason windows are limited
+- **Heads**: parts of the vector attend separately, so a token can look for several things
+- Skip connections and normalisation, as in ResNet: depth that still trains
+- Attention's cost grows with the **square** of the number of tokens
 
 #### [day3#three-architectures] Encoder, decoder, or both: the mask decides what the model is for
 
 *Three shapes of transformer*
 
-- **Encoder.** No mask: every token sees the whole text. Output: one vector per token or per text. For classifying, tagging, **embedding**. This afternoon's model.
-- **Decoder.** Causal mask: each token sees the past. Output: scores for the next token. For **generating**. Tomorrow's model, and every chat assistant.
-- **Encoder-decoder.** An encoder reads the input; a decoder writes the output while attending to it. For translation and summarising with a fixed input.
+- **Encoder.** No mask: every token sees the whole text. For classifying and **embedding**. This afternoon.
+- **Decoder.** Causal mask: each token sees the past. For **generating**. Tomorrow, and every chat assistant.
+- **Encoder-decoder.** An encoder reads; a decoder writes while attending to it. For translation.
 
 #### [day3#check-attention] What does the mask protect?
 
@@ -1391,16 +1337,15 @@ Implement scaled dot-product attention for a toy sequence and check it against t
 3. **Pool** the mean over the tokens
 4. **One vector** 384 numbers, scaled to length 1
 
-- Trained on pairs of texts that belong together (a question and its answer, a sentence and its translation): **their vectors are pulled together, others pushed apart**
-- Texts with similar meaning then lie close; you search by distance
+- Trained on pairs that belong together (a question and its answer): **pulled together, others pushed apart**
+- Similar meanings lie close; you search by distance
 
 #### [day3#cosine-similarity] Cosine similarity compares directions, not lengths
 
 *Similarity*
 
 - `cos(a, b) = a · b / (|a| |b|)`: 1 for the same direction, 0 for a right angle
-- For vectors of length 1 it is the **dot product**: one matrix product compares a query with every description
-- Other measures (dot product on raw vectors, Euclidean distance) rank the same when all vectors have length 1
+- For vectors of length 1 it is the **dot product**: one matrix product scores every description
 
 ```python
 D = U.embed(texts, "passage: ")  # (4000, 384)
@@ -1426,8 +1371,8 @@ top = np.argsort(-sims)[:5]
 
 *Searching*
 
-- **Brute force.** Compare the query with every vector: one matrix product. Exact. 4,000 descriptions take well under a millisecond in NumPy.
-- **An approximate index.** Organise the vectors so that a query visits only some of them (FAISS is one example). Needed from millions; may miss a true neighbour, so recall must be measured again.
+- **Brute force.** Compare the query with every vector. Exact; 4,000 take under a millisecond.
+- **An approximate index.** A query visits only some vectors (FAISS is one example). Needed from millions; it may miss a neighbour.
 
 > **Start exact.** Measure quality with brute force first. Then an index has something to be compared with.
 
@@ -1435,9 +1380,9 @@ top = np.argsort(-sims)[:5]
 
 *The measure*
 
-- The shop's team wrote 50 queries and marked the **relevant** descriptions of each
-- Each query names a kind of product, a pattern and a colour: two products match, each described in both languages, so **four** relevant descriptions
-- Recall at 5 = relevant found in the first five ÷ 4, averaged over the queries
+- The shop's team wrote 50 queries and marked the **relevant** descriptions
+- Two products match each query, each in two languages: **four** relevant descriptions
+- Recall at 5 = relevant in the first five ÷ 4, averaged over queries
 
 - query: red wavy table runner
 - 1 ✓: This table runner is wavy and red. Material: camel hair.
@@ -1456,8 +1401,6 @@ top = np.argsort(-sims)[:5]
 
 - Embeddings better on 15 queries, keywords on 4, equal on 31
 - 21 of 50 queries find nothing relevant in the first five
-
-> **A number means something only next to an alternative** measured on the same queries. Then ask where it fails.
 
 #### [day3#check-recall] What does this recall mean?
 
@@ -1503,7 +1446,7 @@ Embed the product descriptions, build a brute-force search and measure recall at
 3. **3 · Name** a likely cause for each kind of failure
 4. **4 · Try** one small fix per cause, and measure it
 
-> **Mind the group sizes.** 20, 20 and 10 queries: one query is 5 or 10 points of its group. These numbers rank the groups; they do not measure them finely.
+> **Mind the group sizes.** 20, 20 and 10 queries: one query is 5 or 10 points of its group.
 
 #### [day3#language-wall] The search never crossed from one language to the other
 
@@ -1513,8 +1456,8 @@ Embed the product descriptions, build a brute-force search and measure recall at
 - **0.47** of the same-language relevant descriptions were found
 - **0.00** of the other-language relevant descriptions were found
 
-- The best other-language relevant description sits at a median rank of **1,988 of 4,000**
-- Half of what should come back is behind a wall: recall at 5 could never pass 0.5
+- The best other-language match sits at a median rank of **1,988 of 4,000**
+- Half the relevant descriptions are behind a wall: recall at 5 cannot pass 0.5
 
 #### [day3#two-fixes] The fix that worked used a fact the catalogue already had
 
@@ -1543,12 +1486,12 @@ Embed the product descriptions, build a brute-force search and measure recall at
 
 *Multilingual models*
 
-- Quality differs by language: by how much text of it was in training, and of which kind
+- Quality follows how much text of a language was in training
 - Standard Arabic is covered far better than **dialects**; **Arabizi** and **code-switching** are rarer still
-- Spelling varies between writers: hamza forms, ta marbuta, short vowels. Normalise both the catalogue and the query, then measure
-- Report results **per language**; an average hides the group that is served worst
+- Spellings vary: normalise the catalogue and the query alike, then measure
+- Report results **per language**; an average hides the group served worst
 
-> **Responsible use.** A service that works better in one language than in another treats its users unequally. Measuring it per language is the first step, and it goes in the README.
+> **Responsible use.** A service that works worse in one language treats its users unequally. Measure it per language, in the README.
 
 #### [day3#what-to-write-down] A failure case has four parts
 
@@ -1559,7 +1502,7 @@ Embed the product descriptions, build a brute-force search and measure recall at
 3. **A likely cause**: say "likely", you have not proven it
 4. **One fix to try**, small enough to measure
 
-- **Why "likely".** One query does not prove a cause. The fix is the experiment: if recall on the queries of that kind rises, the cause was right.
+- **Why "likely".** One query proves no cause. The fix is the experiment: if recall rises on that kind of query, the cause was right.
 
 #### [day3#check-wall] What do you tell the shop manager?
 
@@ -1590,7 +1533,7 @@ Compare Arabic, English and mixed queries, find where the relevant descriptions 
 
 *Day 3 · wrap-up*
 
-- **Count tokens.** The window, the time and the price are paid in tokens, and Arabic costs 1.2 to 3 times more depending on the tokeniser.
+- **Count and normalise.** Window, time and price are paid in tokens; Arabic costs 1.2 to 3 times more. Fold spellings at both ends.
 - **Attention is four lines.** Scores, mask, softmax, weighted mean. The mask makes a decoder; the position signal gives it order.
 - **Measure search per language.** 0.23 overall hid a wall between two languages. A baseline, a split and three failure cases found it.
 
@@ -1598,17 +1541,17 @@ Compare Arabic, English and mixed queries, find where the relevant descriptions 
 
 *Next*
 
-Stations 4 and 5: scores over the vocabulary, and how one token is chosen. Then the limits of a small language model, and a model choice made from this week's measurements.
+Stations 4 and 5: scores over the vocabulary, and how one token is chosen. Then what tuning adds, output heads and thresholds, and a model choice made from this week's measurements.
 
 ## Day 4: Generation and model choice
 
-How a language model writes one token at a time, what tuning adds, where it fails, and how to choose a model
+How a language model chooses one token at a time, what tuning adds, which head and threshold a task needs, and how to choose a model
 
 #### [day4#title] Generation and model choice
 
 *SDAIA Academy · Deep Learning and Generative AI Fundamentals*
 
-Day 4: How a language model writes one token at a time, what tuning adds, where it fails, and how to choose a model
+Day 4: How a language model chooses one token at a time, what tuning adds, which head and threshold a task needs, and how to choose a model
 
 AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs · AE-202
 
@@ -1616,16 +1559,16 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 *Today*
 
-- **Session 1 · Next-token prediction and sampling**: A language model as a distribution over the next token, and what temperature and nucleus sampling do to it
+- **Session 1 · Sampling mechanics**: Temperature, top-p and top-k at engineering depth, what makes a run repeatable, and how constrained decoding masks tokens
 - **Session 2 · From base models to assistants**: What instruction tuning and preference tuning add to a base model, and what reasoning effort costs
-- **Session 3 · Limits: fabrication, cut-off and context**: Why a model answers when it cannot know, what a knowledge cut-off is, and what happens past the context window
+- **Session 3 · Output heads, losses and thresholds**: Softmax or a sigmoid per label, the loss that goes with each, the weights a head costs, and thresholds set on the right scale from validation data
 - **Session 4 · Choosing a model family**: Encoders, decoders, diffusion and vision-language models, open-weight against hosted, and a choice made from measurements
 
 #### [day4#review-day3] Which sentence is safe in a README?
 
 *Review · Day 3*
 
-**Question:** Pairing each result with the same product's other description took recall at 5 from 0.225 to 0.335 on the 50 labelled queries. Which sentence reports that without claiming more?
+**Question:** Pairing each result with the product's other description took recall at 5 from 0.225 to 0.335 on 50 labelled queries. Which sentence claims no more?
 
 - A. "Pairing fixed the model's cross-language search"
 - B. "Pairing raised recall at 5 from 0.225 to 0.335 on the queries it was designed on; new queries will confirm it"
@@ -1639,33 +1582,31 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 1. **1 · Tokens** Day 3
 2. **2 · Embeddings** Day 3
 3. **3 · Attention** Day 3
-4. **4 · Scores** one number for every token of the vocabulary
-5. **5 · Sampling** one token is chosen and appended
+4. **4 · Scores** one per vocabulary token
+5. **5 · Sampling** one token is chosen
 
-Everything must fit in the **context window**. Session 3 shows what happens when it does not.
+Station 4 is a head like any other (session 3).
 
-### Session 1: Next-token prediction and sampling
+### Session 1: Sampling mechanics
 
-#### [day4#s1] Next-token prediction and sampling
+#### [day4#s1] Sampling mechanics
 
 *Session 1*
 
-- Turn logits into probabilities at a given temperature
-- Apply nucleus sampling to a distribution by hand
-- Measure variation, length and rule violations across samples
+- Turn logits into probabilities at a given temperature and cut them with top-p or top-k
+- Explain what a seed, greedy decoding and batching do to repeatability
+- Apply a constrained-decoding mask and separate a valid answer from a right one
 
 #### [day4#one-token-at-a-time] A language model does not write a sentence; it scores the next token
 
-*Station 4*
+*Recall · FN-105*
 
 1. **Read** all tokens so far, through every block
 2. **Score** one number (a logit) for each of 151,936 tokens
 3. **Choose** one token
 4. **Append** and run the model again
 
-- The last layer turns the vector at the **last position** into one score per token of the vocabulary
-- A product line of 19 tokens is 19 runs of the model, each on a text one token longer
-- Training was the same task: given real text, predict its next token. Cross-entropy loss, the five lines of Day 1
+Today: the choice step, at engineering depth.
 
 #### [day4#scores-to-probabilities] The scores for the first token of one product line
 
@@ -1677,24 +1618,11 @@ Everything must fit in the **context window**. Session 3 shows what happens when
 | " | 0.128 |
 | Explore | 0.098 |
 
-Probabilities at temperature 1, for the product "coasters, check, blue, cotton".
+Temperature 1, shared among the 200 kept.
 
-- The **softmax** turns scores into probabilities that add up to 1
-- The three most likely tokens hold about half of the probability
-- The 200 most likely hold 0.92; the other 151,736 tokens share the rest
-- That long, thin **tail** is what the sampling settings act on
-
-#### [day4#greedy-decoding] Greedy decoding takes the most likely token, every time
-
-*The simplest choice*
-
-- The same prompt gives the **same text**: five drafts of a product were one draft
-- "Temperature 0" is the usual name for it
-- Useful where a result must be repeatable: tests, extraction, the ten tasks of Lab 4.2
-
-- **What the lab measured.** At temperature 0, 25 of 100 drafts still broke a rule: every one of them was longer than 20 words.
-
-> **What goes wrong.** "Temperature 0, so the model is right." Greedy decoding makes an output repeatable. It does not make it correct.
+- The **softmax** turns scores into probabilities
+- The lab keeps the 200 most likely: 0.92 of the whole
+- That long, thin **tail** is what the settings act on
 
 #### [day4#temperature] Temperature divides the scores before the softmax
 
@@ -1705,46 +1633,64 @@ z = (logits - logits.max()) / t
 p = np.exp(z) / np.exp(z).sum()
 ```
 
-- The **order** of the tokens never changes
-- Below 1 the first tokens gain; above 1 the tail gains
+- The **order** never changes
+- Below 1 the first tokens gain; above 1 the tail
 
-| Temperature | First token | Tokens holding 90% |
+| Temperature | First token | Of the 200: tokens for 90% |
 | --- | --- | --- |
 | 0.2 | 0.981 | 1 |
 | 0.7 | 0.529 | 8 |
 | 1.0 | 0.296 | 53 |
 | 1.5 | 0.119 | 126 |
 
-#### [day4#nucleus-sampling] Nucleus sampling cuts the tail that temperature opens
+#### [day4#nucleus-sampling] Top-k keeps a fixed number of tokens; top-p keeps a share of the probability
 
-*Station 5, second setting*
+*Station 5, cutting the tail*
 
-- Sort the tokens; keep the most likely until their probabilities add up to `top_p`
-- Drop the rest and share the probability again among those kept
-- The two settings pull in opposite directions, and every request has a value for both, if only the default
+- **top_k**: keep the k most likely tokens
+- **top_p** (nucleus): keep the most likely until they hold `top_p`
+- Then share the probability again among those kept, and draw
 
-| At temperature 1.5 | Tokens that can be drawn | First token |
+| Temperature | top_p 0.9 keeps, of 200 | top_k 40 keeps |
 | --- | --- | --- |
-| top_p 1.0 | all | 0.119 |
-| top_p 0.9 | 126 | 0.132 |
-| top_p 0.5 | 19 | 0.233 |
+| 0.7 | 8 | 40 |
+| 1.0 | 53 | 40 |
+| 1.5 | 126 | 40 |
 
-> **Read the middle row.** At a high temperature a nucleus of 0.9 still holds more than a hundred tokens. It cuts little.
+> **Top-p adapts:** few tokens where the model is sure, many where it is not.
 
-#### [day4#three-drafts] A wide tail is not creative; it is noise
+#### [day4#greedy-decoding] Greedy decoding and a seed repeat a run; a batch still moves the scores
 
-*What the drafts look like*
+*Repeatable, on one setup*
 
-| Setting | One draft for "coasters, check, blue, cotton, 35 x 150 cm" |
-| --- | --- |
-| Temperature 0 | Coasters, check, blue, cotton, 35 x 150 cm, perfect for a cozy summer getaway. |
-| Temperature 0.7 | Coasters, a unique collection of blue blue cotton check coasters measuring 35 inches x 150 cm, perfect for adding a touch of nature to any room. |
-| Temperature 1.5 | Coasters adorned in the muted blue color are coupé them beyond narrvcournoise vaccination strain elite align heading luminance |
+- **Greedy** (temperature 0): the most likely token, no draw
+- A **seed** fixes the draws: seed 7 twice gave one draft, seed 8 another
+- In a padded batch of 8, scores moved up to 0.00007; no draft changed
 
-- Words shared by two drafts of one product: 1.00 at temperature 0, 0.20 at 0.7, 0.01 at 1.5
-- At 1.5, 89 of 100 drafts are no longer English only
+- **Repeatable is not right.** At temperature 0, 25 of 100 drafts still broke a rule.
 
-#### [day4#eight-settings] The instruction moved the numbers more than any sampling setting
+> **Write** "repeatable on this setup", never "deterministic".
+
+#### [day4#constrained-decoding] A mask makes every answer valid; it cannot make it right
+
+*Constrained decoding*
+
+```python
+masked = full(-inf)          # before each draw
+masked[allowed] = scores[allowed]
+```
+
+"Which pattern? One word of eight", 50 queries.
+
+| Reply | Valid | Right |
+| --- | --- | --- |
+| Free | 13 | 8 |
+| Free, first pattern word found | 18 | 11 |
+| Masked | 50 | 16 |
+
+> **What goes wrong.** 40 of 50 masked answers were "diamond": the mask locked in the model's first-token habit.
+
+#### [day4#eight-settings] The instruction moved the numbers more than any sampling setting did
 
 *What the lab measured*
 
@@ -1757,47 +1703,33 @@ p = np.exp(z) / np.exp(z).sum()
 | Temperature 0.7, strict instruction | 11.2 | 0.01 | 0.02 | 0.05 |
 | Temperature 1.5, strict instruction | 21.8 | 0.55 | 0.88 | 0.95 |
 
-> **Two readings.** The instruction changes which tokens are likely; sampling only chooses among them. And an instruction cannot repair a distribution that temperature has flattened.
-
-#### [day4#what-checks-miss] A rule that code can check is not the same as a draft that is true
-
-*The limit of the table*
-
-**Product:** coasters, check, blue, cotton, 35 x 150 cm
-
-**Draft at 0.7 (weak example):** ... blue cotton check coasters measuring 35 inches x 150 cm ...
-
-- The four checks count sentences, words, scripts and price words
-- None of them reads the draft against the product
-- 100 drafts of 20 English products say nothing about Arabic
-
-> **Carry forward.** "Share of drafts that break no rule" is Wasf's quality column in Lab 4.4. Know what it does not measure before you defend it.
+> **The instruction changes the scores;** sampling only chooses among them.
 
 #### [day4#check-sampling] Which change does the table support?
 
 *Checkpoint*
 
-**Question:** The shop manager runs Wasf at temperature 0.7 with the plain request, and 44 of 100 drafts break a rule. He wants fewer violations by tomorrow. Which change do the lab's measurements support first?
+**Question:** At temperature 0.7 with the plain request, 44 of 100 drafts break a rule. Which change do the measurements support first?
 
-- A. Set the temperature to 0, so that the output is fixed and correct
-- B. Raise top_p to 1.0, so that the model has more words to choose from
-- C. Sample five drafts for each product and keep the longest one
-- D. Keep temperature 0.7 and add the strict instruction with the four rules
+- A. Set the temperature to 0, so the output is fixed and correct
+- B. Raise top_p to 1.0, so the model has more words to choose from
+- C. Sample five drafts per product and keep the longest
+- D. Keep temperature 0.7 and add the strict instruction
 
-#### [day4#lab-4-1] Four temperatures
+#### [day4#lab-4-1] Sampling mechanics
 
 Lab 4.1 · 25 min
 
-Apply temperature and nucleus sampling to a real next-token distribution, then measure variation, length and rule violations of a small model across five samples at four temperatures.
+Apply temperature, top-p and top-k to a real next-token distribution, test what a seed and a batch change, mask the scores to allowed answers, then measure rule violations of a small model across eight settings.
 
 [D4_1_four_temperatures.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D4_1_four_temperatures.ipynb)
 
 - [ ] Temperature on a real distribution (5 min)
-- [ ] Nucleus sampling by hand (4 min)
-- [ ] Variation across five samples (6 min)
-- [ ] Length, rule violations and one surprise (6 min)
-- [ ] A live run of your own (4 min)
-- [ ] ✱ Stretch: Draw 1,000 next tokens from your own distribution and compare the frequencies
+- [ ] Top-p and top-k by hand (4 min)
+- [ ] Seeds, greedy decoding and batches (5 min)
+- [ ] A constrained-decoding mask (6 min)
+- [ ] Variation, length and rule violations (5 min)
+- [ ] ✱ Stretch: Run the model yourself: five drafts at a temperature and seed of your choice, then the same five again
 
 ### Session 2: From base models to assistants
 
@@ -1813,8 +1745,8 @@ Apply temperature and nucleus sampling to a real next-token distribution, then m
 
 *Where an assistant starts*
 
-- **Pretraining**: predict the next token over a very large amount of text. No questions, no answers, no roles
-- What comes out knows a great deal about language and the world as written
+- **Pretraining**: predict the next token over vast amounts of text
+- It knows much about language and the world
 - It has no notion that a question is addressed **to it**
 
 **Typed:** Write this in capital letters: wool rug
@@ -1836,20 +1768,18 @@ What is the capital of Saudi Arabia? Answer with one word.<|im_end|>
 ```
 
 - The **chat template** wraps your prompt in turns marked by special tokens
-- The instruction-tuned model continues this text, and the continuation of "the assistant's turn starts here" is an answer
-- The base model receives the bare line
+- The tuned model continues it with an answer
 
 #### [day4#instruction-tuning] Instruction tuning is more training on conversations, with nothing added to the network
 
 *Concept*
 
 1. **Base model** next-token training on text
-2. **Instruction tuning** the same training, on instructions with good answers, wrapped in the template
+2. **Instruction tuning** the same training, on instructions with good answers
 3. **Preference tuning** pushed toward the answers people rated better
 
-- Same architecture, same number of weights: only their **values** change
-- The model learns the turn structure, to answer the request, and to **end its turn**
-- It is the fine-tuning of Day 2, applied to a language model
+- Same architecture and weights: only their **values** change
+- The model learns the turns, to answer, and to **end its turn**
 
 #### [day4#ten-tasks] On ten small tasks the base model fails, until the prompt is written for it
 
@@ -1861,7 +1791,7 @@ What is the capital of Saudi Arabia? Answer with one word.<|im_end|>
 | Base, plain prompt | 3 of 10 | 7 of 10 | 2 of 10 |
 | Base, few-shot prompt | 10 of 10 | 0 of 10 | 0 of 10 |
 
-**Right**: the expected answer is in the first line. **Clean**: right, stopped, one line only, so a program can use it as it is.
+**Clean**: right, stopped, one line only, so a program can use it as it is.
 
 #### [day4#few-shot-prompt] A few-shot prompt is a text whose most likely continuation is the answer
 
@@ -1878,9 +1808,8 @@ Country: Saudi Arabia
 Capital:
 ```
 
-- Two solved examples in a fixed layout, then the new case with the answer left open
-- The examples fix the **format** and show what kind of answer is wanted: three tasks the instruction-tuned model missed came out right
-- Examples help instruction-tuned models too, whenever the shape of the answer matters
+- Two solved examples, then the new case with the answer left open
+- The examples fix the **format**: three tasks the tuned model missed came out right
 
 #### [day4#when-to-stop] Knowing the answer and knowing when to stop are learnt separately
 
@@ -1890,39 +1819,36 @@ Capital:
 - answer: Riyadh
 - runs on: Country: South Korea / Capital: Seoul / Country: Thailand / Capital: Bangkok / Country: Turkey ...
 
-- Generation ends when the model draws an **end token**, or at the limit of new tokens
-- An instruction-tuned model learnt to end its turn; after two examples, a base model's likeliest next text is a third example
-- The calling program sets a **stop sequence** or keeps the first line
+- Generation ends at an **end token** or the token limit
+- After two examples, the likeliest continuation is a third
+- The caller sets a **stop sequence**
 
 #### [day4#preference-tuning] Preference tuning shapes how an assistant behaves, not what it knows
 
 *Concept*
 
-- People, or a model trained on their ratings, compare answers; the model is pushed toward the preferred ones
-- This is where tone, helpfulness, refusals and "I'm sorry, but I don't have that information" come from
-- It adds **no facts**: a learnt habit of declining is not knowledge of what the model knows
+- People, or a model trained on their ratings, compare answers; the model moves toward the preferred
+- Tone, refusals and "I don't have that information" come from here
 
-- **Why it matters this afternoon.** In Lab 4.3 the model declines six questions it cannot know and answers two with invented facts. Both behaviours come from training, and neither is a check.
+- **It adds no facts.** A learnt habit of declining is not knowledge of what the model knows: fabricated answers (FN-105) survive it.
 
 #### [day4#reasoning-effort] Reasoning effort buys quality on hard tasks with tokens you pay for and wait for
 
 *Concept*
 
-- Some models write intermediate **reasoning tokens** before the answer; a setting says how much
-- They are generated like any other token: one run of the model each
-- They help on multi-step problems; a one-word extraction gains nothing
+- Some models write **reasoning tokens** first; a setting says how many
+- Each is one run of the model, like any token
+- They help multi-step problems; a one-word extraction gains nothing
 
-- **In the week's numbers.** The small model wrote about 3 tokens a second on a laptop processor. At that speed, 300 reasoning tokens before a 19-token product line are well over a minute of waiting.
-
-> **Not measured here.** The lab's model has no reasoning setting. Treat effort as one more column of a model-choice table: quality gained against tokens spent.
+- **In the week's numbers.** At 3 tokens a second, 300 reasoning tokens are over a minute.
 
 #### [day4#check-base] How do you get an answer out of a base model?
 
 *Checkpoint*
 
-**Question:** The junior engineer sends "Which colour is this product? Answer with one word." to the base model at temperature 0 and gets nothing useful. He must keep this model. What should he change?
+**Question:** "Which colour is this product? Answer with one word." sent to the base model at temperature 0 gives nothing useful. The model must stay. What should change?
 
-- A. Write two solved examples, leave the new answer open, and keep the first line of the output
+- A. Write two solved examples, leave the new answer open, keep the first line
 - B. Lower the temperature further
 - C. Put "You are a helpful assistant" in front of the question
 - D. Raise the limit of new tokens
@@ -1941,141 +1867,137 @@ Compare a base model and an instruction-tuned model of the same size on ten task
 - [ ] Where the two still differ (5 min)
 - [ ] ✱ Stretch: Write the few-shot prompt for an eleventh task
 
-### Session 3: Limits: fabrication, cut-off and context
+### Session 3: Output heads, losses and thresholds
 
-#### [day4#s3] Limits: fabrication, cut-off and context
+#### [day4#s3] Output heads, losses and thresholds
 
 *Session 3*
 
-- Separate an abstention from a fabricated answer
-- Show what a runtime does with a prompt longer than its window
-- Write the limits of a generated output before a customer sees it
+- Match the output and the loss to single-label, multi-label and numeric targets
+- Count the weights of an averaged and a flattened head
+- Apply a threshold on the right scale and choose one per label from validation data
 
-#### [day4#likely-is-not-true] The model produces a likely continuation; nothing in it checks that the text is true
+#### [day4#every-network-ends-in-a-head] The last layer and the loss decide what is asked
 
-*Fabrication*
+*The head states the question*
 
-**Question:** In which year was Al-Nawl Crafts Cooperative founded, and by whom?
-
-**Small model (weak example):** Al-Nawl Crafts Cooperative was founded in 1998. The cooperative was established by the Al-Nawl family ... a prominent family in the textile industry of Iran.
-
-- The cooperative does not exist: no model has read a word about it
-- The answer is **fluent, specific and false**, and nothing in the text marks it as invented
-- Asked in Arabic: the same year, founded by "a group of engineers in Egypt"
-
-#### [day4#refuse-or-invent] Eight questions it cannot know: six declined, two answered anyway
-
-*What the lab measured*
-
-- **6** answers say "I don't have that information"
-- **2** answers invent a year and founders
-- **8** questions, one wording each: far too few for a rate
-
-- Declining is a habit from tuning. It held for a phone number and a price, and failed for a founding year
-- The lab's rule counts phrases: a polite refusal followed by invented "general information" passes it
-
-> **What goes wrong.** "It refuses 75% of unanswerable questions" in a report. The lab shows that fabrication happens, not how often.
-
-#### [day4#knowledge-cut-off] A model's present is where its training text ended
-
-*The cut-off*
-
-| Asked | The small model answered |
-| --- | --- |
-| What is today's date? | It cannot see the date, and says so |
-| Which team won the football World Cup held in 2026? | It cannot "predict future events" |
-| What is the most recent year you have information about? | "My last update was in 2023" |
-
-- Its weights were published in September 2024. The year it gives for itself is **generated text**, like any other answer
-- Anything newer than the cut-off, or private, has to arrive in the prompt
-
-#### [day4#context-window] The context window counts everything: instructions, documents, question and answer
-
-*The window*
-
-- A fixed number of **tokens** the model can read at once; what is outside does not exist for it
-- The output is written into the same window
-- The model has a limit; the **runtime** is started with one too, often smaller, to save memory
-
-- **In the lab.** The runtime's window is 2,048 tokens. The shop policy and a question are 164 tokens. The policy, 110 catalogue lines and the question are about 3,400.
-
-#### [day4#silent-truncation] A prompt that did not fit lost its beginning, and nobody was told
-
-*What the lab measured*
-
-| Four questions on the shop policy | Tokens dropped | Right | Answers (expected 14, 10, 300, 2) |
+| Each example has | Last layer gives | Read with | Loss |
 | --- | --- | --- | --- |
-| Policy, question: fits | 0 | 4 of 4 | 14 days, 10 working days, 300 riyals, 2 working days |
-| Policy, long extract, question | 1,402 | 0 of 4 | 60 days, 4, 1, 3 |
-| Long extract, policy, question | 1,402 | 4 of 4 | 14 days, 10, 300, 2 |
+| One pattern of eight (the pattern classifier) | 8 scores | softmax | cross-entropy |
+| Any number of motifs | 8 scores | a sigmoid per motif | binary cross-entropy |
+| A width in centimetres | 1 number | nothing | squared or absolute error |
+| The next token (the description drafter) | 151,936 scores | softmax | cross-entropy |
 
-> **What goes wrong.** The runtime kept the end of the prompt and dropped the start, policy included. The model answered each question with a confident number.
+#### [day4#head-average-or-flatten] Average or flatten the last map: count the layer that follows
 
-#### [day4#count-before-sending] Count the tokens before you send, and fail loudly
+*Count before you train*
 
-*What to do about it*
-
-- **Count.** Tokenise the prompt with the model's own tokeniser (Lab 3.1) and compare with the window minus the room for the answer.
-- **Refuse or shorten on purpose.** An error is a fault you can see. If you shorten, you choose what goes, not the runtime.
-- **Know your runtime.** Some return an error for a prompt that is too long; some cut silently, from the start or from the end. Test it once.
-
-> **A silent cut is worse than a crash.** It gives a confident wrong answer that nobody can trace.
-
-#### [day4#arabic-and-english] The same policy, the same questions: 4 of 4 in English, 3 of 4 in Arabic
-
-*Two languages*
-
-| Expected | English | Arabic |
+| Network, last map, 8 outputs | Average, then linear | Flatten, then linear |
 | --- | --- | --- |
-| 14 | 14 days | 14 يوما |
-| 10 | 10 working days | 10 |
-| 300 | 300 riyals | 25 ريال |
-| 2 | 2 working days | 2 |
+| Swatch network, 32 × 6 × 6 | 264 | 9,224 (66% of all weights) |
+| ResNet-18 on a two-panel piece, 512 × 2 × 4 | 4,104 | 32,776 |
 
-- The Arabic miss is another number from the same paragraph of the policy
-- Four questions cannot put a figure on the gap; they can tell you to measure Arabic **by itself**
-- Of the two invented founding stories, one was the Arabic question
+> **Count it.** Flatten: channels × height × width inputs; average: channels. Flattened, the head takes one image size: a 64 × 64 panel (512 × 2 × 2) fails.
 
-> **Responsible use.** A model that serves one language worse treats its users unequally. Per-language results go in the README, as for search.
+#### [day4#several-labels] A rug with stripes and stars needs a yes or no for each motif
 
-#### [day4#limits-note] Write the limits down, each with what is done about it
+*One label or several*
 
-*Before a customer reads it*
+| Motif | Score | Softmax | Sigmoid |
+| --- | --- | --- | --- |
+| stripe | 2.4 | 0.55 | 0.92 |
+| star | 2.0 | 0.37 | 0.88 |
+| wave | −0.4 | 0.03 | 0.40 |
+| five others | −2.6 to −0.8 | 0.02 or less | 0.07 to 0.31 |
+| Sum |  | 1.00 | 3.01 |
 
-| Measured limit | What is done about it |
+- List each piece under **every** motif it carries
+- Softmax motifs share one unit: only stripe passes 0.5
+- A sigmoid per motif answers eight questions
+
+#### [day4#sigmoid-per-label] Measured: a softmax head never lists both motifs of a piece
+
+*The head for several labels*
+
+```python
+head = nn.Linear(512, 8)    # the same layer
+loss = F.binary_cross_entropy_with_logits(
+    head(f), Y)             # Y: (N, 8) of 0 and 1
+tags = torch.sigmoid(head(f)) > 0.5
+```
+
+| 600 test pieces | Softmax | Sigmoid |
+| --- | --- | --- |
+| Both motifs found, two-motif pieces | 0.000 | 0.326 |
+| Recall of all motifs | 0.424 | 0.678 |
+| Training loss, and its floor | 0.572 ≥ 0.419 | 0.125 ≥ 0 |
+
+#### [day4#logits-or-probabilities] A threshold is a number on one scale: write down which
+
+*Threshold time*
+
+| Probability | Logit |
 | --- | --- |
-| It invents facts it does not have | It is given the product's attributes and may state nothing else |
-| It does not know the date or anything recent | It is never asked about dates, prices, stock or delivery |
-| A prompt beyond the window loses its beginning | Prompts are counted first; one that does not fit is refused |
-| Arabic answers were wrong more often | Arabic output gets its own test set |
+| 0.10 | −2.20 |
+| 0.50 | 0 |
+| 0.62 | 0.50 |
+| 0.90 | 2.20 |
 
-> **And say what it is.** A draft written by a language model, read by the shop team before it is published.
+- p = σ(z), so p > t exactly when z > ln(t / (1 − t))
+- `logits > 0.5` is p > 0.62: **136 of 4,800** decisions change
+- Recall 0.678 → 0.628, and no error message
 
-#### [day4#check-limits] Where did "60 days" come from?
+> **Same order, new cut.** Calibration or a temperature keeps the ranking and moves every probability.
+
+#### [day4#threshold-per-label] Choose each threshold on validation data; check once on test
+
+*Recall · AE-201: thresholds*
+
+| Motif | Threshold for recall ≥ 0.90 | Test recall | Test precision | At 0.5: recall, precision |
+| --- | --- | --- | --- | --- |
+| stripe | 0.95 | 0.91 | 0.98 | 0.98, 0.98 |
+| chevron | 0.10 | 0.94 | 0.42 | 0.61, 0.65 |
+| wave | 0.30 | 0.80 | 0.54 | 0.65, 0.60 |
+| all eight | 0.05 to 0.95 | 0.88 | 0.46 | 0.68, 0.71 |
+
+> **A threshold is fitted:** wave aimed at 0.90 and reached 0.80.
+
+#### [day4#read-the-loss-log] Read the loss log before you read the code
+
+*The week's faults in one table*
+
+| What the log shows | Likely cause |
+| --- | --- |
+| Every batch near ln 8 = 2.08 from the start | Inputs and labels paired wrongly |
+| Saw-tooth: falls, jumps, falls again | Batches sorted by class, never shuffled |
+| Multi-label loss stuck near 0.4 to 0.7 | Softmax on pieces with several labels |
+| Falls slowly, probabilities oddly flat | Softmax applied before cross-entropy |
+
+#### [day4#check-heads] What does "scores > 0.9" do?
 
 *Checkpoint*
 
-**Question:** A script sends the shop policy, then 110 catalogue lines, then a question on returns, about 3,400 tokens in all, to a runtime with a window of 2,048 at temperature 0. The answer is "60 days"; the policy says 14. What happened?
+**Question:** Validation chose a probability threshold of 0.9 for stripe. The service tags stripe when the head's raw `scores > 0.9`. What happens?
 
-- A. The policy was written after the model's training cut-off
-- B. The sampling settings let an unlikely token through
-- C. The runtime dropped the start of the prompt, the policy with it, and the model answered without it
-- D. The model cannot read numbers reliably in a long text
+- A. Nothing changes, because the sigmoid keeps the order of the scores
+- B. Stripe is never tagged, because logits stay between 0 and 1
+- C. Stripe is tagged from a probability of 0.71: more tags, higher recall, lower precision
+- D. The head was trained wrongly: its loss needs probabilities
 
-#### [day4#lab-4-3] Probe the limits
+#### [day4#lab-4-3] Heads, losses and thresholds
 
 Lab 4.3 · 25 min
 
-Probe the model with questions it cannot know, questions beyond its cut-off and inputs beyond its context window, in Arabic and English, and record the failures.
+Put a softmax head and a sigmoid head on the same frozen image features of two-motif pieces, count their weights, correct a threshold applied to logits, and choose one threshold per motif for a recall floor.
 
-[D4_3_probe_limits.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D4_3_probe_limits.ipynb)
+[D4_3_heads_and_thresholds.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D4_3_heads_and_thresholds.ipynb)
 
-- [ ] Questions it cannot know (7 min)
-- [ ] Beyond the cut-off (4 min)
-- [ ] Beyond the context window (7 min)
-- [ ] Arabic against English (4 min)
-- [ ] The limits note (3 min)
-- [ ] ✱ Stretch: Put the missing fact in the prompt and measure again
+- [ ] Count two heads before you train (4 min)
+- [ ] Softmax or one sigmoid per motif (7 min)
+- [ ] Logits or probabilities at threshold time (5 min)
+- [ ] One threshold per motif from validation data (6 min)
+- [ ] Match the head to the task (3 min)
+- [ ] ✱ Stretch: Train the sigmoid head on batches sorted by motif and read the loss log
 
 ### Session 4: Choosing a model family
 
@@ -2093,45 +2015,20 @@ Probe the model with questions it cannot know, questions beyond its cut-off and 
 
 | Family | Reads | Produces | This week |
 | --- | --- | --- | --- |
-| Convolutional network | An image | A class or a feature vector | Naqsh: ResNet-18, 11.7 million weights |
-| Encoder | A text | One vector, or a label | Khayt: multilingual-e5-small, 118 million |
-| Decoder | A text | The next token, again and again | Wasf: Qwen2.5-0.5B, 494 million |
+| Convolutional network | An image | A class or a feature vector | Pattern classifier: ResNet-18, 11.7 million weights |
+| Encoder | A text | One vector, or a label | Catalogue search: multilingual-e5-small, 118 million |
+| Decoder | A text | The next token, again and again | Description drafter: Qwen2.5-0.5B, 494 million |
 | Diffusion model | Noise and a text | An image | Not used |
-| Vision-language model | Images and text | Text | Shortlisted for Naqsh, not measured |
+| Vision-language model | Images and text | Text | Shortlisted for the pattern classifier, not measured |
 
-> **Start from the task, not from the newest model.** A search needs vectors; a classifier needs a label; only drafting needs generation.
+> **Start from the task:** only drafting needs generation.
 
-#### [day4#diffusion-models] A diffusion model makes an image by removing noise, step by step
+#### [day4#diffusion-models] One makes images by removing noise; one reads images as tokens
 
-*Concept*
+*Two more families*
 
-1. **Start** an image of pure noise
-2. **Denoise** a network predicts the noise; a little is removed
-3. **Repeat** tens of steps, each guided by the text
-4. **Image** a new picture that matches the text
-
-- Trained on images with added noise: the task is to predict the noise, a regression loss
-- One image costs **many runs** of the network, as one sentence costs many runs of a decoder
-- For the cooperative: catalogue illustrations, never a photograph of a product that exists
-
-#### [day4#vision-language-models] A vision-language model turns image patches into tokens a decoder can read
-
-*Concept*
-
-- An **image encoder** cuts the picture into patches and gives a vector per patch
-- The vectors enter the language model beside the text tokens; attention does the rest
-- Image encoders of this kind are trained on pictures with their captions: matching pairs pulled together, as for yesterday's sentence embeddings
-
-- **For Naqsh.** A hosted vision-language model could be asked "which pattern is this?" with no training at all. Nobody has measured it on the cooperative's photographs, and the photographs would leave the shop's server.
-
-#### [day4#open-weight-or-hosted] Open-weight or hosted: who runs it, and where the data goes
-
-*Where the model runs*
-
-- **Open-weight, on your server.** You download the weights and run them. The data stays. The version never changes unless you change it. You pay for the machine and the work of running it, and the licence is yours to read.
-- **Hosted, behind an interface.** The provider runs it. Much larger models than your server holds. You pay per token. The text or image leaves your server, and the provider updates and retires versions on its own calendar.
-
-> **In the case.** Anything that leaves the shop's server needs the sign-off of the cooperative's data protection officer before a single test request.
+- **Diffusion model.** From noise, a network predicts and removes noise, tens of times, guided by text. Illustrations, never a real product.
+- **Vision-language model.** An image encoder gives a vector per patch, read beside the text tokens. For the pattern classifier: not measured; photographs would leave the server.
 
 #### [day4#size-and-latency] Size and latency span four orders of magnitude across the three models
 
@@ -2144,8 +2041,7 @@ Probe the model with questions it cannot know, questions beyond its cut-off and 
 | multilingual-e5-small, one query and the search | 470 MB | 39 ms |
 | Qwen2.5-0.5B, one product line of 19 tokens | 990 MB | 6,500 ms |
 
-- An encoder runs **once** per request; a decoder runs once per token written
-- A latency budget belongs to the use: a person waiting for a search, or a batch of 2,000 drafts overnight
+- An encoder runs **once** per request; a decoder once per token
 
 #### [day4#licences-and-provenance] Read the licence of each size, and ask what the model was trained on
 
@@ -2156,21 +2052,20 @@ Probe the model with questions it cannot know, questions beyond its cut-off and 
 | multilingual-e5-small | MIT | Yes |
 | Qwen2.5-0.5B-Instruct, Qwen2.5-7B-Instruct | Apache 2.0 | Yes |
 | Qwen2.5-3B-Instruct | A research licence of its own | No |
-| ResNet-18, ImageNet weights | BSD 3-Clause | Sign-off: trained on ImageNet, whose terms of access name non-commercial research and education |
+| ResNet-18, ImageNet weights | BSD 3-Clause | Sign-off: ImageNet's terms name non-commercial research |
 
-> **What goes wrong.** "Same family, same licence." One size of a family can carry other terms than its smaller and larger siblings.
+> **What goes wrong.** "Same family, same licence." One size can carry other terms.
 
 #### [day4#screen-then-compare] Screen first, compare second, then write two lines
 
 *The method*
 
-1. **1 · Screen** licence, data leaving the server, size, measured at all, inside the latency budget
-2. **2 · Compare** quality against the simpler alternative, latency, size, cost
-3. **3 · Justify** "because": the numbers that decide. "But": the risk, and who signs
+1. **1 · Screen** licence, data, size, latency
+2. **2 · Compare** quality against the simpler alternative, and cost
+3. **3 · Justify** "because" with numbers; "but" with the risk
 
-- A model that may not be used cannot be chosen, so quality comes **after** the screen
-- "Not measured" removes an option from this week's table. It is not a verdict on the model
-- Cost: a model on your own server adds nothing per request; a hosted one is paid per token
+- Quality comes **after** the screen
+- Open weights keep data and version; hosted is larger, paid per token, and data leaves
 
 #### [day4#what-decides] In each use case something other than the top score decides
 
@@ -2178,22 +2073,22 @@ Probe the model with questions it cannot know, questions beyond its cut-off and 
 
 | Use case | Eligible options and their quality | What decides |
 | --- | --- | --- |
-| **Naqsh** · test accuracy | From scratch 0.476 · frozen features 0.774 · fine-tuned 0.788 | 14 photographs in 1,000 separate the best two |
-| **Khayt** · recall at 5 | Keywords 0.175 · embeddings 0.225 · paired by product 0.335 | The best row still misses two searches in three |
-| **Wasf** · drafts breaking no rule | Template 1.00 · small model 0.56 · with strict instruction 0.95 | The measure does not see that every template line reads alike |
+| **Pattern classifier** · test accuracy | From scratch 0.476 · frozen features 0.774 · fine-tuned 0.788 | 14 of 1,000 photographs separate the top two |
+| **Catalogue search** · recall at 5 | Keywords 0.175 · embeddings 0.225 · paired by product 0.335 | The best misses two searches in three |
+| **Description drafter** · drafts breaking no rule | Template 1.00 · small model 0.56 · strict instruction 0.95 | Template lines all read alike |
 
-> **Keep the row without a model.** It is the simpler alternative the rubric asks for.
+> **Keep the row without a model:** the simpler alternative.
 
 #### [day4#check-choice] What is the first reply?
 
 *Checkpoint*
 
-**Question:** A colleague proposes Qwen2.5-3B-Instruct for Wasf: "six times the weights, same family, surely better lines". What do you say first?
+**Question:** A colleague proposes Qwen2.5-3B-Instruct for the description drafter: "six times the weights, same family, better lines". What do you say first?
 
-- A. "Let us measure its drafts on the 20 products, then decide"
+- A. "Let us measure its drafts first, then decide"
 - B. "Licence first: this size has a research licence, unlike its siblings, so a shop may not use it"
-- C. "Same family as our Apache 2.0 model, so only the file size needs checking"
-- D. "A larger model is too slow for us, so there is no need to look further"
+- C. "Same family as our Apache 2.0 model, so only size needs checking"
+- D. "A larger model is too slow for us; no need to look further"
 
 #### [day4#lab-4-4] The model-choice table
 
@@ -2214,21 +2109,20 @@ Fill a model-choice table for three cooperative use cases from supplied lab meas
 
 *Tomorrow*
 
-- **Naqsh.** An image classifier for the eight patterns, against the small network trained from scratch.
-- **Khayt.** A bilingual search over the catalogue, against keyword search.
-- **Wasf.** Constrained text generation for product lines, against a sentence template.
+- **Pattern classifier.** Eight patterns from photographs, against the small network from scratch.
+- **Catalogue search.** A bilingual search, against keyword search.
+- **Description drafter.** Product lines under rules, against a sentence template.
 
-- A **public repository**: code, training logs, commit history, and a README from the supplied template
-- The README reports curves, test results, the simpler alternative, latency on a laptop, and every licence
-- Eight minutes of defence, four of questions; you change **one hyperparameter live** and explain what moves
+- A **public repository** with a README: curves, test results, the simpler alternative, latency, licences
+- Eight minutes of defence, four of questions; change **one hyperparameter live**
 
 #### [day4#wrap-up] Three things to keep
 
 *Day 4 · wrap-up*
 
-- **Generation is a draw.** Scores, then one token chosen. Temperature and the nucleus shape the draw; the instruction shapes the scores, and did more: 0.44 to 0.05.
-- **Likely is not true.** A founding year for a cooperative that does not exist; "60 days" from a policy the model never saw. Write the limits before a customer reads the output.
-- **Screen, compare, justify.** Licence and data first, then measured quality against the simpler alternative, then two lines you can defend.
+- **Generation is a draw.** Temperature and top-p shape the draw; a mask fixes the format, not the truth.
+- **The head states the question.** Softmax for one label, a sigmoid per label for several; thresholds from validation, on a stated scale.
+- **Screen, compare, justify.** Licence and data first, then measured quality against the simpler alternative.
 
 #### [day4#next] Capstone day
 
@@ -2274,9 +2168,9 @@ AI Engineering Track · 4 teaching days + capstone day · 8 min talk and demo ·
 
 | Task | You build | The simpler alternative | Measured on |
 | --- | --- | --- | --- |
-| **Naqsh** | A classifier of the eight patterns from the 800 labelled photographs | The small network trained from scratch | The 1,000 test photographs, near-duplicates removed |
-| **Khayt** | A search over the 4,000 descriptions | Keyword search | Recall at 5 per language: the 50 queries and 20 of your own |
-| **Wasf** | One product line of at most 20 words from a small open-weight model | A sentence template | Rule violations and variation on 20 products, and 20 drafts you read yourself |
+| **Pattern classifier** | Eight patterns, from the 800 labelled photographs | The small network trained from scratch | The 1,000 test photographs, near-duplicates removed |
+| **Catalogue search** | A search over the 4,000 descriptions | Keyword search | Recall at 5 per language: the 50 queries and 20 of your own |
+| **Description drafter** | One product line of at most 20 words from a small open-weight model | A sentence template | Rule violations and variation on 20 products, and 20 drafts you read yourself |
 
 > **Alone, with any assistant.** AI assistance is fully allowed. The commit history, the logs and the defence show that the work is yours.
 
@@ -2357,7 +2251,7 @@ Clone your public repository into a new folder and run one command from its READ
 - **Follow-up task, within two weeks.** Run your capstone model again on a second dataset, unchanged first, then with one change, and add both tables to your README
 - **Write your expectation before you run.** The commit history shows the order
 - **Next in the track.** AE-203 builds applications on language models: prompts, structured output, grounded answers. AE-205 serves and monitors a model
-- **Later, for depth.** AE-301 for language engineering and tuning; AE-309 for vision
+- **Later, for depth.** AE-310 for fine-tuning and small models; AE-408 for multimodal and speech systems
 
 #### [capstone#thanks] Thank you
 

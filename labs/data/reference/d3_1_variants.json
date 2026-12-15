@@ -1,32 +1,81 @@
 {
- "catalogue Arabic": {
-  "gpt2": 20,
-  "e5": 7,
-  "qwen": 9
+ "before": {
+  "catalogue Arabic": {
+   "gpt2": 20,
+   "e5": 7,
+   "qwen": 9
+  },
+  "with short vowels": {
+   "gpt2": 35,
+   "e5": 23,
+   "qwen": 25
+  },
+  "ta marbuta as ha, tatweel": {
+   "gpt2": 26,
+   "e5": 8,
+   "qwen": 11
+  },
+  "Gulf dialect": {
+   "gpt2": 17,
+   "e5": 7,
+   "qwen": 8
+  },
+  "Arabizi": {
+   "gpt2": 11,
+   "e5": 8,
+   "qwen": 12
+  },
+  "English": {
+   "gpt2": 3,
+   "e5": 4,
+   "qwen": 3
+  },
+  "Arabic-Indic digits": {
+   "gpt2": 16,
+   "e5": 8,
+   "qwen": 15
+  }
  },
- "with short vowels": {
-  "gpt2": 35,
-  "e5": 23,
-  "qwen": 25
+ "after": {
+  "catalogue Arabic": {
+   "gpt2": 20,
+   "e5": 7,
+   "qwen": 9
+  },
+  "with short vowels": {
+   "gpt2": 20,
+   "e5": 7,
+   "qwen": 9
+  },
+  "ta marbuta as ha, tatweel": {
+   "gpt2": 20,
+   "e5": 7,
+   "qwen": 9
+  },
+  "Gulf dialect": {
+   "gpt2": 17,
+   "e5": 7,
+   "qwen": 8
+  },
+  "Arabizi": {
+   "gpt2": 11,
+   "e5": 8,
+   "qwen": 12
+  },
+  "English": {
+   "gpt2": 3,
+   "e5": 4,
+   "qwen": 3
+  },
+  "Arabic-Indic digits": {
+   "gpt2": 6,
+   "e5": 4,
+   "qwen": 9
+  }
  },
- "Arabizi": {
-  "gpt2": 11,
-  "e5": 8,
-  "qwen": 12
- },
- "English": {
-  "gpt2": 3,
-  "e5": 4,
-  "qwen": 3
- },
- "a size": {
-  "gpt2": 4,
-  "e5": 4,
-  "qwen": 9
- },
- "Arabic-Indic digits": {
-  "gpt2": 16,
-  "e5": 8,
-  "qwen": 15
- }
+ "same_after": [
+  "catalogue Arabic",
+  "with short vowels",
+  "ta marbuta as ha, tatweel"
+ ]
 }

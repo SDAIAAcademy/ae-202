@@ -6,7 +6,7 @@
     "code": "AE-202",
     "title": "Deep Learning and Generative AI Fundamentals",
     "lang": "en",
-    "version": "2027.2.0"
+    "version": "2027.3.0"
   },
   "questions": [
     {
@@ -430,7 +430,7 @@
     {
       "id": "review-day3-q1",
       "type": "single",
-      "prompt": "Pairing each result with the same product's other description took recall at 5 from 0.225 to 0.335 on the 50 labelled queries. Which sentence reports that without claiming more?",
+      "prompt": "Pairing each result with the product's other description took recall at 5 from 0.225 to 0.335 on 50 labelled queries. Which sentence claims no more?",
       "options": [
         "\"Pairing fixed the model's cross-language search\"",
         "\"Pairing raised recall at 5 from 0.225 to 0.335 on the queries it was designed on; new queries will confirm it\"",
@@ -440,7 +440,7 @@
       "correct": [
         1
       ],
-      "explanation": "A fix designed and measured on the same 50 queries is a result to confirm. Say what was measured, on what, and what comes next.",
+      "explanation": "A fix designed and measured on the same 50 queries is a result to confirm.",
       "misconceptions": [
         "The model still never crossed from one language to the other: the catalogue's own structure went around the wall",
         "",
@@ -459,17 +459,17 @@
     {
       "id": "check-sampling-q1",
       "type": "single",
-      "prompt": "The shop manager runs Wasf at temperature 0.7 with the plain request, and 44 of 100 drafts break a rule. He wants fewer violations by tomorrow. Which change do the lab's measurements support first?",
+      "prompt": "At temperature 0.7 with the plain request, 44 of 100 drafts break a rule. Which change do the measurements support first?",
       "options": [
-        "Set the temperature to 0, so that the output is fixed and correct",
-        "Raise top_p to 1.0, so that the model has more words to choose from",
-        "Sample five drafts for each product and keep the longest one",
-        "Keep temperature 0.7 and add the strict instruction with the four rules"
+        "Set the temperature to 0, so the output is fixed and correct",
+        "Raise top_p to 1.0, so the model has more words to choose from",
+        "Sample five drafts per product and keep the longest",
+        "Keep temperature 0.7 and add the strict instruction"
       ],
       "correct": [
         3
       ],
-      "explanation": "With the strict instruction the share of drafts breaking a rule fell from 0.44 to 0.05 at the same temperature. No sampling setting came close.",
+      "explanation": "The strict instruction took violations from 0.44 to 0.05 at the same temperature.",
       "misconceptions": [
         "At temperature 0 a quarter of the drafts still broke a rule: repeatable is not the same as right",
         "A larger nucleus keeps more of the tail, and the tail is where the violations come from",
@@ -489,9 +489,9 @@
     {
       "id": "check-base-q1",
       "type": "single",
-      "prompt": "The junior engineer sends \"Which colour is this product? Answer with one word.\" to the base model at temperature 0 and gets nothing useful. He must keep this model. What should he change?",
+      "prompt": "\"Which colour is this product? Answer with one word.\" sent to the base model at temperature 0 gives nothing useful. The model must stay. What should change?",
       "options": [
-        "Write two solved examples, leave the new answer open, and keep the first line of the output",
+        "Write two solved examples, leave the new answer open, keep the first line",
         "Lower the temperature further",
         "Put \"You are a helpful assistant\" in front of the question",
         "Raise the limit of new tokens"
@@ -499,7 +499,7 @@
       "correct": [
         0
       ],
-      "explanation": "A base model continues text. Give it a text whose likeliest continuation is the answer, and cut where the answer ends.",
+      "explanation": "A base model continues text: give it one whose likeliest continuation is the answer.",
       "misconceptions": [
         "",
         "The run was already at temperature 0: the fault is in the text being continued, not in the draw",
@@ -517,31 +517,31 @@
       "timer": 30
     },
     {
-      "id": "check-limits-q1",
+      "id": "check-heads-q1",
       "type": "single",
-      "prompt": "A script sends the shop policy, then 110 catalogue lines, then a question on returns, about 3,400 tokens in all, to a runtime with a window of 2,048 at temperature 0. The answer is \"60 days\"; the policy says 14. What happened?",
+      "prompt": "Validation chose a probability threshold of 0.9 for stripe. The service tags stripe when the head's raw scores > 0.9. What happens?",
       "options": [
-        "The policy was written after the model's training cut-off",
-        "The sampling settings let an unlikely token through",
-        "The runtime dropped the start of the prompt, the policy with it, and the model answered without it",
-        "The model cannot read numbers reliably in a long text"
+        "Nothing changes, because the sigmoid keeps the order of the scores",
+        "Stripe is never tagged, because logits stay between 0 and 1",
+        "Stripe is tagged from a probability of 0.71: more tags, higher recall, lower precision",
+        "The head was trained wrongly: its loss needs probabilities"
       ],
       "correct": [
         2
       ],
-      "explanation": "About 1,400 tokens were cut from the start. The model never saw the policy and produced a plausible number.",
+      "explanation": "σ(0.9) = 0.71. A probability threshold of 0.9 is a logit threshold of ln 9 = 2.20.",
       "misconceptions": [
-        "The cut-off concerns what is in the weights; here the policy was supplied in the prompt as typed",
-        "At temperature 0 there is no draw: the same wrong answer comes back every time",
+        "The sigmoid keeps the order of the scores, but the cut moves: 0.9 on the logit scale is 0.71 on the probability scale",
+        "Logits are not bounded by 1: any piece with a probability above 0.71 has a logit above 0.9",
         "",
-        "With the policy placed last in an equally long prompt, all four answers were right"
+        "The binary loss on logits applies the sigmoid itself; the fault is at threshold time"
       ],
       "lo": [
-        "LO6"
+        "LO8"
       ],
       "day": 4,
       "session": 3,
-      "slide": "check-limits",
+      "slide": "check-heads",
       "pool": "checkpoint",
       "weight": 1,
       "timer": 30
@@ -549,17 +549,17 @@
     {
       "id": "check-choice-q1",
       "type": "single",
-      "prompt": "A colleague proposes Qwen2.5-3B-Instruct for Wasf: \"six times the weights, same family, surely better lines\". What do you say first?",
+      "prompt": "A colleague proposes Qwen2.5-3B-Instruct for the description drafter: \"six times the weights, same family, better lines\". What do you say first?",
       "options": [
-        "\"Let us measure its drafts on the 20 products, then decide\"",
+        "\"Let us measure its drafts first, then decide\"",
         "\"Licence first: this size has a research licence, unlike its siblings, so a shop may not use it\"",
-        "\"Same family as our Apache 2.0 model, so only the file size needs checking\"",
-        "\"A larger model is too slow for us, so there is no need to look further\""
+        "\"Same family as our Apache 2.0 model, so only size needs checking\"",
+        "\"A larger model is too slow for us; no need to look further\""
       ],
       "correct": [
         1
       ],
-      "explanation": "The screen comes before the comparison, and the licence is its first line. At 6,200 MB the file would not fit the shop's server either.",
+      "explanation": "The screen comes before the comparison, and the licence is its first line.",
       "misconceptions": [
         "Quality first makes it the favourite; a model the shop may not use cannot be chosen however well it writes",
         "",
@@ -656,6 +656,37 @@
       "timer": 30
     },
     {
+      "id": "q-shapes-01",
+      "type": "single",
+      "prompt": "A shape check prints these lines for one forward pass of a two-layer network on grey swatches:\nInput batch: (64, 576);\nW1: (576, 128) and b1: (128,);\nHidden layer after ReLU: (64, 128);\nW2: (128, 8);\nLoss: cross-entropy over 8 classes, averaged over the batch.\nAfter loss.backward(), what is the shape of the gradient of W2, and how many numbers do the gradients of W1 and b1 hold together?",
+      "options": [
+        "(64, 8) for W2, one row for each swatch; 73,728 numbers for W1 and b1 together",
+        "(128, 8) for W2, the shape of W2 itself; 73,856 numbers for W1 and b1 together",
+        "(8, 128) for W2, because backward transposes each weight; 73,856 numbers for W1 and b1",
+        "(128, 8) for W2; 4,726,784 numbers, because each of the 64 swatches keeps its own gradient"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A gradient has the shape of the weight it belongs to, so W2's gradient is (128, 8). W1 holds 576 × 128 = 73,728 numbers and b1 holds 128, together 73,856; the averaged loss sums the contributions of the 64 swatches into these same arrays.",
+      "misconceptions": [
+        "Gives the gradient the shape of the layer's output, and drops the bias",
+        "",
+        "A gradient has the shape of its weight, never its transpose",
+        "The batch loss is averaged, so the gradients of the swatches are summed into one"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": 1,
+      "session": 1,
+      "slide": "chain-rule-backwards",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 75
+    },
+    {
       "id": "q-loop-01",
       "type": "order",
       "prompt": "Put the parts of one training step in the order in which the loop runs them.",
@@ -737,6 +768,37 @@
       "pool": "practice",
       "weight": 1,
       "timer": 60
+    },
+    {
+      "id": "q-loop-04",
+      "type": "single",
+      "prompt": "The cooperative's swatch classifier is retrained each week, and the junior engineer wants to know how much work one run does. The loop trains for 12 epochs on 6,400 swatches in batches of 64, shuffled every epoch. After each epoch it runs validation on 1,600 swatches in batches of 200, in evaluation mode and under torch.no_grad(). Over the whole run, how many optimiser steps are taken, and how many validation batches are computed?",
+      "options": [
+        "1,200 optimiser steps, plus 96 more from the validation batches, which also update the weights",
+        "12 optimiser steps, one at the end of each epoch, and 96 validation batches",
+        "1,500 optimiser steps, since validation swatches join each epoch, and 8 validation batches",
+        "1,200 optimiser steps and 96 validation batches, none of which changes a weight"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Each epoch has 6,400 ÷ 64 = 100 mini-batches and one step for each, so 12 epochs give 1,200 steps. Validation has 1,600 ÷ 200 = 8 batches per epoch, 96 in all; with no_grad and no optimiser call, none of them changes a weight.",
+      "misconceptions": [
+        "Validation under no_grad computes no gradients and takes no step",
+        "The optimiser steps once per mini-batch, not once per epoch",
+        "Validation data never enters training, and validation runs every epoch",
+        ""
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": 1,
+      "session": 2,
+      "slide": "mini-batches",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 75
     },
     {
       "id": "q-rate-01",
@@ -827,6 +889,37 @@
       "pool": "practice",
       "weight": 1,
       "timer": 60
+    },
+    {
+      "id": "q-rate-02",
+      "type": "single",
+      "prompt": "The junior engineer sweeps the learning rate in powers of ten before a longer run. Three runs of the same network on the same data differ only in the learning rate. The log shows the validation loss after epochs 1, 5 and 20:\nRate 0.3: 2.31, 7.95, nan;\nRate 0.03: 1.62, 0.94, 0.88;\nRate 0.0003: 2.07, 2.03, 1.96.\nThe budget is 20 epochs. Which reading of the log is right?",
+      "options": [
+        "Keep 0.0003, because its loss never rises, so that run is the one that cannot overfit",
+        "Keep 0.3 with more epochs, because nan only means that its loss has not settled yet",
+        "Keep 0.03: 0.3 diverges, and 0.0003 is still barely falling when the budget ends",
+        "The rates are equivalent after enough epochs; extend all three runs to 60 epochs and compare"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The 0.3 run rises from 2.31 to 7.95 and ends in nan: it diverged. The 0.0003 run moves from 2.07 to 1.96 in 20 epochs: far too slow for the budget. The 0.03 run falls fast and flattens at 0.88, which is the rate to keep.",
+      "misconceptions": [
+        "A loss that barely falls has not learnt; never rising is not a sign of quality",
+        "nan after a rising loss means the run diverged; more epochs do not bring it back",
+        "",
+        "The budget is fixed, and a diverged run does not converge with time"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": 1,
+      "session": 3,
+      "slide": "sweep-powers-of-ten",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 75
     },
     {
       "id": "q-debug-01",
@@ -1009,6 +1102,37 @@
       "timer": 90
     },
     {
+      "id": "q-debug-06",
+      "type": "single",
+      "prompt": "The cooperative's archive holds 9,600 photographs of woven pieces, stored folder by folder: one folder per pattern, 1,200 photographs for each of 8 patterns. The junior engineer loads them in folder order and trains with batches of 64 and a learning rate of 0.01, without shuffling. The log of the first epoch:\nBatches 1 to 18: loss falls from 2.10 to 0.04;\nBatch 19: loss 1.60;\nBatches 20 to 37: loss falls from 5.90 to 0.05;\nBatch 38: loss 2.95.\nAt the end of the epoch, validation accuracy is 0.13, and the model names almost every validation photograph with the last pattern it was trained on. A colleague proposes lowering the learning rate to 0.001. What is the most likely cause, and what is the fix?",
+      "options": [
+        "The learning rate is too high and each jump is a divergence; lower it to 0.001 as proposed",
+        "Each run of batches holds one pattern; shuffle the photographs every epoch, keeping each label with its photograph",
+        "Photographs and labels are paired wrongly, so the network learns noise; rebuild the labels from the folder names",
+        "The network is too small for eight patterns; add a convolution block, since 0.13 means it learnt nothing"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "1,200 ÷ 64 = 18.75, so the jumps fall exactly where one folder ends and the next begins: batch 19 mixes 48 photographs of the old pattern with 16 of the new, and batch 20 is all new. Within a folder the network learns to say that one pattern; the next folder punishes it. Shuffling every epoch mixes the patterns in each batch; the learning rate is not the cause.",
+      "misconceptions": [
+        "A diverging loss keeps rising; this one recovers after every jump, at the start of each new folder",
+        "",
+        "Broken pairs keep every batch near ln 8 = 2.08; here the loss falls within each folder",
+        "It learns each pattern within a few batches; the order of the batches is what undoes it"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": 1,
+      "session": 4,
+      "slide": "batches-by-class",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
       "id": "q-conv-01",
       "type": "numeric",
       "prompt": "A convolutional layer has 16 filters. Each filter is 3 by 3 and reads 3 input channels. Each filter has one bias. How many weights does the layer have, biases included?",
@@ -1088,34 +1212,35 @@
       "timer": 30
     },
     {
-      "id": "q-head-01",
+      "id": "q-conv-04",
       "type": "single",
-      "prompt": "The last convolution of a network gives 128 maps of 4 by 4 for each image. The junior engineer compares two heads for ten product categories: an average over all positions and then a linear layer, or flattening the maps and then a linear layer. How many weights, biases included, does the linear layer have in each head?",
+      "prompt": "A map of 16 channels of 24 by 24 positions goes into one of two layers. The first flattens the map and applies a linear layer with 32 outputs. The second applies a convolution of 32 filters of 3 by 3 over the 16 channels, giving 32 outputs at each position. How many weights, biases included, does each layer have?",
       "options": [
-        "20,490 after averaging; 1,290 after flattening",
-        "1,280 after averaging; 20,480 after flattening",
-        "1,290 after averaging; 1,290 after flattening",
-        "1,290 after averaging; 20,490 after flattening"
+        "Linear: 294,944; convolution: 4,640, because each filter's 145 numbers are shared over all positions",
+        "Linear: 294,944; convolution: 2,654,240, because every position gets its own 3 by 3 by 16 filter",
+        "Linear: 294,944; convolution: 320, because each filter has 3 by 3 weights and one bias",
+        "Both have 294,944, because a convolution is a linear layer over the same inputs and outputs"
       ],
       "correct": [
-        3
+        0
       ],
-      "explanation": "Averaging leaves 128 numbers: 128 × 10 + 10 = 1,290. Flattening passes 128 × 4 × 4 = 2,048 numbers: 2,048 × 10 + 10 = 20,490.",
+      "explanation": "Flattened, the map has 16 × 24 × 24 = 9,216 inputs, so A has 9,216 × 32 + 32 = 294,944 weights. Each filter of B has 3 × 3 × 16 = 144 weights and one bias, and the same 32 filters slide over every position: 32 × 145 = 4,640.",
       "misconceptions": [
-        "Swaps the two heads",
-        "Leaves out the ten biases",
-        "Thinks flattening keeps one number per map",
-        ""
+        "",
+        "Weight sharing: one filter is reused at every position",
+        "A filter spans all 16 input channels: 3 × 3 × 16 weights",
+        "A convolution connects each output only to a 3 by 3 window, with shared weights"
       ],
       "lo": [
         "LO4"
       ],
       "day": 2,
       "session": 1,
+      "slide": "weights-shared",
       "level": "apply",
       "pool": "practice",
       "weight": 1,
-      "timer": 90
+      "timer": 75
     },
     {
       "id": "q-frozen-01",
@@ -1197,31 +1322,32 @@
       "timer": 30
     },
     {
-      "id": "q-labels-01",
+      "id": "q-frozen-04",
       "type": "single",
-      "prompt": "The shop's baskets are to be tagged with every material they use: palm leaf, wool, cotton and leather. One basket can use two or three. The junior engineer puts a linear layer with four outputs on frozen features. Which output and loss fit this task?",
+      "prompt": "A training log for a new pattern classifier reads:\nBackbone: ResNet-18, frozen, 11.2 million weights;\nFeatures per photograph: 512;\nTraining photographs: 800, features extracted once in 24 s;\nHead: linear, 512 to 8;\nEpochs: 50, each about 0.1 s.\nA colleague says each epoch should take at least 24 s, because the backbone must see every photograph again. What explains the log?",
       "options": [
-        "A sigmoid on each output, binary cross-entropy, one threshold per material",
-        "A softmax over the four outputs, cross-entropy, and the largest one kept",
-        "A softmax over the four outputs, cross-entropy, and every output above 0.5 kept",
-        "A sigmoid on each output, and cross-entropy on the number of the material"
+        "Each epoch must run the backbone again, so 0.1 s is a timing error and 50 epochs take 20 minutes",
+        "The stored features go stale after each epoch, so the log shows a run that learns from old numbers",
+        "Freezing only skips the backward pass, so the log hides a forward pass of the backbone in each epoch",
+        "A frozen backbone gives the same features every epoch, so they are computed once and only the head trains"
       ],
       "correct": [
-        0
+        3
       ],
-      "explanation": "Each material is its own yes or no question, so each output gets its own sigmoid and the loss compares it with a 0 or 1 for that material. A softmax makes the materials compete for one unit of probability.",
+      "explanation": "A frozen backbone has fixed weights, so each photograph's 512 features are the same in every epoch. Extracting them once (24 s) and training the 4,104 weights of the head on the stored table makes each epoch a fraction of a second.",
       "misconceptions": [
-        "",
-        "Gives each basket one material",
-        "Softmax outputs add up to 1, so two materials can never both pass 0.5",
-        "The labels must be a 0 or 1 for each material, not one class number"
+        "Frozen weights do not change, so their output does not change either",
+        "The head changes, the backbone does not; the features stay valid",
+        "Storing the features removes the forward pass too, since its result never changes",
+        ""
       ],
       "lo": [
         "LO4"
       ],
       "day": 2,
       "session": 2,
-      "level": "apply",
+      "slide": "linear-probe",
+      "level": "understand",
       "pool": "practice",
       "weight": 1,
       "timer": 75
@@ -1317,6 +1443,37 @@
       "timer": 30
     },
     {
+      "id": "q-finetune-04",
+      "type": "single",
+      "prompt": "On the same 2,000 test photographs, a frozen backbone with a linear head reaches 0.81 and a model with its last block fine-tuned reaches 0.86. The frozen run trains in 30 s on a laptop processor; the fine-tuned run takes 6 minutes. The cooperative will retrain once a month as new photographs arrive. The team has no graphics processor. Which recommendation do these numbers support?",
+      "options": [
+        "Keep the frozen backbone, because fine-tuning with few labels usually overfits the training photographs",
+        "Train from scratch instead, because a backbone trained on everyday photographs cannot know weaving",
+        "Fine-tune: 100 more test photographs right is a real gap, and 6 minutes a month is cheap",
+        "Keep the frozen backbone, because a gap of 5 points lies within the noise of a test set this size"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Five points on 2,000 photographs is 100 photographs, well beyond what chance moves on a test of that size. The extra cost is minutes once a month. The numbers support fine-tuning; with 200 test photographs the same gap would be far less certain.",
+      "misconceptions": [
+        "The test result shows the fine-tuned model generalises better here",
+        "Transfer already reaches 0.81 to 0.86; from scratch does far worse with this little data",
+        "",
+        "Noise shrinks with the test size: on 2,000 photographs 5 points is 100 photographs"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": 2,
+      "session": 3,
+      "slide": "results-table",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 75
+    },
+    {
       "id": "q-eval-01",
       "type": "numeric",
       "prompt": "The test set has 100 photographs of the class \"chevron\". The model names 55 of them \"chevron\", 40 \"wave\" and 5 another class. What is the recall of the class \"chevron\"? Answer as a number between 0 and 1.",
@@ -1394,6 +1551,37 @@
       "pool": "practice",
       "weight": 1,
       "timer": 30
+    },
+    {
+      "id": "q-eval-04",
+      "type": "single",
+      "prompt": "The pattern classifier is evaluated on 800 test photographs before it goes on the upload page. Three rows of its confusion matrix, 100 photographs per true class (true class, then the predictions):\nstripe: stripe 91, wave 6, check 3;\nchevron: chevron 58, diamond 31, triangle 11;\ndiamond: diamond 85, chevron 12, star 3.\nAccuracy over all eight classes: 0.81.\nWhich statement does this extract support?",
+      "options": [
+        "Stripe is the weakest class shown, because its errors are spread over the most other classes",
+        "Chevron is the weakest class shown, mostly taken for diamond, and the overall 0.81 hides it",
+        "Chevron and diamond are confused equally in both directions, so the two labels must be swapped",
+        "An accuracy of 0.81 means each class is right on about 81 of its 100 photographs"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Chevron is right on 58 of 100 photographs and goes to diamond 31 times; stripe (91) and diamond (85) do far better. The overall 0.81 is an average and hides the weak class, which is why the matrix is read row by row.",
+      "misconceptions": [
+        "Stripe has 9 errors in 100, the fewest of the three rows",
+        "",
+        "31 chevrons go to diamond but only 12 diamonds go to chevron",
+        "An average over classes can hide one class at 58 and another at 91"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": 2,
+      "session": 4,
+      "slide": "confusion-matrix",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 75
     },
     {
       "id": "q-token-01",
@@ -1486,6 +1674,68 @@
       "timer": 30
     },
     {
+      "id": "q-normalise-01",
+      "type": "single",
+      "prompt": "The search normalises every Arabic description before indexing: alef forms to bare alef, ta marbuta to ha, alef maqsura to ya, tatweel and short vowels removed. Queries are sent to the search as typed. On 40 queries typed with full short vowels, recall at 5 is 0.20; on the same 40 queries typed without vowels it is 0.45. What is the most likely cause, and the fix?",
+      "options": [
+        "The queries skip the normaliser; apply the same function to every query as to the catalogue",
+        "The vowel marks carry meaning the catalogue lacks; add short vowels to all 4,000 descriptions",
+        "The search cannot read Arabic; translate every query into English before it is searched",
+        "The normaliser merges different words in the catalogue; remove the ta marbuta rule from the index"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The catalogue was folded and the queries were not, so a vowelled query no longer matches its own words in the index. The same queries without vowels work, which points at the missing step. A normaliser belongs at both ends.",
+      "misconceptions": [
+        "",
+        "Both sides must be folded the same way; adding vowels to the catalogue creates new mismatches",
+        "The same queries without vowels reach 0.45, so Arabic itself is not the problem",
+        "The failing queries are the vowelled ones, which the index never sees in that form"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": 3,
+      "session": 1,
+      "slide": "normalise-arabic",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 75
+    },
+    {
+      "id": "q-token-04",
+      "type": "single",
+      "prompt": "A hosted model charges SAR 3 per million input tokens. The cooperative sends the descriptions of its 2,000 products once a day, each product described in English and in Arabic. With this model's tokeniser an English description averages 24 tokens and its Arabic version 33 tokens. What is the input cost for 30 days, and how much more does the Arabic half cost than the English half?",
+      "options": [
+        "About SAR 10.26 for 30 days; the Arabic half costs 27% more, since 9 is 27% of 33",
+        "About SAR 0.34 for 30 days; the Arabic half costs 37.5% more than the English half",
+        "About SAR 8.64 for 30 days; both halves cost the same, since they describe the same products",
+        "About SAR 10.26 for 30 days; the Arabic half costs 37.5% more than the English half"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Each day sends 2,000 × (24 + 33) = 114,000 tokens; 30 days make 3,420,000 tokens, or SAR 10.26 at SAR 3 per million. The Arabic half has 33 ÷ 24 = 1.375 times the tokens, so it costs 37.5% more whatever the price list.",
+      "misconceptions": [
+        "The increase is measured against the English count: 9 ÷ 24",
+        "That is the cost of one day; 30 days cost 30 times as much",
+        "Price follows tokens, and the Arabic version has 33 tokens against 24",
+        ""
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": 3,
+      "session": 1,
+      "slide": "three-bills",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 75
+    },
+    {
       "id": "q-attention-01",
       "type": "single",
       "prompt": "A model reads \"The red rug with the diamond border is sold\". What does attention let the vector at the position of \"sold\" do?",
@@ -1576,6 +1826,37 @@
       "timer": 30
     },
     {
+      "id": "q-attention-04",
+      "type": "single",
+      "prompt": "In a single attention head of a small transformer, the token \"rug\" is the query and attends to three tokens of the same product line:\nScores q·k: 4.0, 2.0, 0.0;\nKey length d: 4;\nValues: v1 = (1, 0), v2 = (0, 1), v3 = (1, 1).\nThe scores are divided by √d, then turned into weights with the softmax. What are the weights, to two decimals, and the output?",
+      "options": [
+        "Weights 0.87, 0.12 and 0.02, from the scores before scaling; the output is about (0.88, 0.13)",
+        "Weights 0.67, 0.33 and 0.00, each score divided by their sum; the output is (0.67, 0.33)",
+        "Weights 0.67, 0.24 and 0.09; the output is about (0.76, 0.33)",
+        "Weights 0.67, 0.24 and 0.09; the output is the first value, (1, 0), as the largest weight wins"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Divided by √4 = 2 the scores are 2, 1 and 0; the softmax gives 7.39, 2.72 and 1.00 over 11.11, so 0.67, 0.24 and 0.09. The output is 0.67 × (1, 0) + 0.24 × (0, 1) + 0.09 × (1, 1), about (0.76, 0.33).",
+      "misconceptions": [
+        "The scores must be divided by √4 = 2 before the softmax",
+        "Weights come from the softmax, not from dividing by the sum",
+        "",
+        "The output is the weighted sum of all three values"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": 3,
+      "session": 2,
+      "slide": "four-lines",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 75
+    },
+    {
       "id": "q-recall-01",
       "type": "numeric",
       "prompt": "A search is tested with 20 labelled queries. For 7 queries the right product is among the first five results. For 3 more it is at rank six to ten. For the others it is further down. What is recall at 5? Answer as a number between 0 and 1.",
@@ -1653,6 +1934,37 @@
       "pool": "practice",
       "weight": 1,
       "timer": 30
+    },
+    {
+      "id": "q-recall-02",
+      "type": "single",
+      "prompt": "Before the bilingual search goes live, the team tests it with 50 labelled queries, each with exactly 4 relevant descriptions. It returns 5 results per query. Over all queries, 60 relevant descriptions appear among the first five results. A colleague's report says: precision at 5 is 0.24, and recall at 5 is 0.30. Is the report right?",
+      "options": [
+        "No: recall at 5 is 0.24 and precision at 5 is 0.30; the two numbers were swapped",
+        "Yes: 60 of the 250 results are relevant, and 60 of the 200 relevant descriptions were found",
+        "No: recall at 5 is 1.20, because 60 relevant descriptions were found for 50 queries",
+        "It cannot be checked without the rank at which each of the relevant descriptions was found in the list"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Precision at 5 divides the relevant results by all results: 60 ÷ (50 × 5) = 0.24. Recall at 5 divides them by all relevant descriptions: 60 ÷ (50 × 4) = 0.30. With the same number relevant per query, the mean over queries gives the same numbers.",
+      "misconceptions": [
+        "Recall divides by the 200 relevant descriptions, precision by the 250 results",
+        "",
+        "Recall divides by what should come back, not by the number of queries",
+        "Both measures at 5 only ask whether a description is in the first five"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": 3,
+      "session": 3,
+      "slide": "recall-at-k",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 75
     },
     {
       "id": "q-search-01",
@@ -1743,6 +2055,37 @@
       "pool": "practice",
       "weight": 1,
       "timer": 30
+    },
+    {
+      "id": "q-search-04",
+      "type": "single",
+      "prompt": "The cooperative's search team reports recall at 5 on 60 labelled queries, by group:\nEnglish queries (20): 0.46;\nArabic in the catalogue's spelling (20): 0.41;\nArabic in a Gulf dialect or in Arabizi (20): 0.09;\nAll 60 queries: 0.32.\nLast week a normaliser for alef forms, ta marbuta and short vowels was added; no group moved by more than 0.02. The failures in the third group use words such as the dialect word for rug, which the catalogue never uses. Each group holds 20 queries written by the shop's staff from requests customers really send, with four relevant descriptions each. The shop manager funds one action this month, about 40 hours of one team member's time. Which action fits the evidence best?",
+      "options": [
+        "Map dialect and Arabizi terms to catalogue words, expand the queries with them, and re-measure that group",
+        "Extend the normaliser with more spelling rules for hamza and ya, since spelling explains the gap between the groups",
+        "Report 0.32 to the manager as the quality of the search, since the average covers all three groups fairly",
+        "Replace the embedding model with a larger multilingual one, since all three groups are low"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The gap sits in one group, and the evidence names its cause: words the catalogue never uses. Spelling rules already failed to move it. A term list that maps dialect and Arabizi words to catalogue words targets that cause, fits the budget, and is checked on the group it is meant to help.",
+      "misconceptions": [
+        "",
+        "The normaliser moved no group; the failing queries use other words, not other spellings",
+        "The average hides a group served at 0.09",
+        "Nothing shows a larger model knows the dialect words; the gap is concentrated in one group"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": 3,
+      "session": 4,
+      "slide": "how-queries-fail",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
     },
     {
       "id": "q-nexttoken-01",
@@ -1854,6 +2197,69 @@
       "timer": 60
     },
     {
+      "id": "q-decode-01",
+      "type": "multi",
+      "prompt": "A small language model must name the pattern a customer wants with one word from a list of eight. Results on 80 labelled queries:\nFree generation: 51 replies are one of the eight words, and 38 are right;\nWith a mask allowing only the eight words: 80 replies valid, and 44 right;\nProbability the free model gave the eight words at the first step: median 0.71 where the masked answer was right, 0.08 where it was wrong.\nWhat should the team conclude? (Choose TWO.)",
+      "options": [
+        "The mask fixed the format: every reply now parses, yet 36 of the 80 answers are still wrong",
+        "The mask raised accuracy from 0.48 to 1.00, since every reply is now one of the eight words",
+        "A low first-step probability on the eight words marks answers the mask forced; send those to a person",
+        "The 29 invalid free replies were all wrong guesses, so the mask cannot have made any of them right"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "A mask sets every other token's score to minus infinity, so every reply is valid; it adds no knowledge, and 36 answers stay wrong. Where the model put little probability on any allowed word, the mask chose for it, so that probability is a useful flag for review here, where the two medians are far apart; in Lab 4.1 they were 0.45 and 0.37, too close to use.",
+      "misconceptions": [
+        "",
+        "Valid is not right: 44 of 80 masked answers are right, 0.55",
+        "",
+        "Masked right answers rose from 38 to 44, so some invalid replies became right"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": 4,
+      "session": 1,
+      "slide": "constrained-decoding",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 75
+    },
+    {
+      "id": "q-seed-01",
+      "type": "single",
+      "prompt": "A product-line drafter runs greedy decoding (temperature 0) in batches of 32 on a server. Run again on a laptop one product at a time, 3 of 2,000 lines come out different. Which explanation is right?",
+      "options": [
+        "Greedy decoding still draws at random, so the seed must be fixed as well for equal lines",
+        "The laptop must have used another tokeniser, since only a change of tokeniser can alter a greedy output",
+        "The weights must have changed between the runs, since greedy decoding is exact on every machine",
+        "Batching and different hardware change the order of floating-point sums, and a near-tie flips a token"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Greedy decoding takes the highest score at each step. The scores themselves can differ in the last decimals when the same sums run in another order, as in a padded batch or on other hardware. When two tokens are nearly tied, that is enough to flip one, and the line then diverges.",
+      "misconceptions": [
+        "At temperature 0 there is no draw; the seed plays no part",
+        "Scores can shift in the last decimals with the same tokeniser and weights",
+        "Floating-point results depend on the order of operations, which differs across setups",
+        ""
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": 4,
+      "session": 1,
+      "slide": "greedy-decoding",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 75
+    },
+    {
       "id": "q-template-01",
       "type": "single",
       "prompt": "A base model and an instruction-tuned model have the same architecture and the same number of weights. Given a question, the first continues with more questions and the second answers. What is different between them?",
@@ -1944,94 +2350,191 @@
       "timer": 30
     },
     {
-      "id": "q-window-01",
+      "id": "q-tuning-01",
       "type": "single",
-      "prompt": "A prompt holds a shop policy, then 4,300 tokens of catalogue, then a question about the policy. The local runtime has a window of 4,096 tokens and keeps the end of a prompt that does not fit. The policy says 10 days; the model answers \"30 days\" without any warning. What happened?",
+      "prompt": "What changes in a base language model when it is instruction-tuned?",
       "options": [
-        "The model read the policy, and its training text said 30 days",
-        "The model read the policy and miscounted",
-        "The start of the prompt, with the policy, was dropped",
-        "The temperature made the model pick an unlikely number"
+        "A new answer layer is added on top of it, while the pretrained weights stay frozen",
+        "Its vocabulary grows with the new words of the instructions and answers it is tuned on",
+        "The values of its weights, through more next-token training on instructions with good answers",
+        "Nothing in the weights; the chat template alone makes the model answer requests"
       ],
       "correct": [
         2
       ],
-      "explanation": "The model can use only what is inside its window. The runtime cut the start, the policy went with it, and the model produced a likely number.",
+      "explanation": "Instruction tuning is further next-token training on conversations wrapped in the chat template. The architecture and the number of weights stay the same; their values change, so the model learns to answer and to end its turn.",
       "misconceptions": [
-        "Thinks the model prefers training text over the prompt",
-        "Looks for a reasoning fault where the input is missing",
+        "Instruction tuning keeps the architecture and changes the values of the existing weights",
+        "The tokeniser stays the same; the special turn tokens already exist",
         "",
-        "Blames sampling for a missing document"
+        "A base model given the template still continues text; the tuned weights are what answer"
       ],
       "lo": [
         "LO1"
       ],
       "day": 4,
+      "session": 2,
+      "slide": "instruction-tuning",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 75
+    },
+    {
+      "id": "q-head-01",
+      "type": "single",
+      "prompt": "The last convolution of a network gives 128 maps of 4 by 4 for each image. The junior engineer compares two heads for ten product categories: an average over all positions and then a linear layer, or flattening the maps and then a linear layer. How many weights, biases included, does the linear layer have in each head?",
+      "options": [
+        "20,490 after averaging; 1,290 after flattening",
+        "1,280 after averaging; 20,480 after flattening",
+        "1,290 after averaging; 1,290 after flattening",
+        "1,290 after averaging; 20,490 after flattening"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Averaging leaves 128 numbers: 128 × 10 + 10 = 1,290. Flattening passes 128 × 4 × 4 = 2,048 numbers: 2,048 × 10 + 10 = 20,490.",
+      "misconceptions": [
+        "Swaps the two heads",
+        "Leaves out the ten biases",
+        "Thinks flattening keeps one number per map",
+        ""
+      ],
+      "lo": [
+        "LO8"
+      ],
+      "day": 4,
       "session": 3,
+      "slide": "head-average-or-flatten",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-labels-01",
+      "type": "single",
+      "prompt": "The shop's baskets are to be tagged with every material they use: palm leaf, wool, cotton and leather. One basket can use two or three. The junior engineer puts a linear layer with four outputs on frozen features. Which output and loss fit this task?",
+      "options": [
+        "A sigmoid on each output, binary cross-entropy, one threshold per material",
+        "A softmax over the four outputs, cross-entropy, and the largest one kept",
+        "A softmax over the four outputs, cross-entropy, and every output above 0.5 kept",
+        "A sigmoid on each output, and cross-entropy on the number of the material"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Each material is its own yes or no question, so each output gets its own sigmoid and the loss compares it with a 0 or 1 for that material. A softmax makes the materials compete for one unit of probability.",
+      "misconceptions": [
+        "",
+        "Gives each basket one material",
+        "Softmax outputs add up to 1, so two materials can never both pass 0.5",
+        "The labels must be a 0 or 1 for each material, not one class number"
+      ],
+      "lo": [
+        "LO8"
+      ],
+      "day": 4,
+      "session": 3,
+      "slide": "several-labels",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 75
+    },
+    {
+      "id": "q-params-01",
+      "type": "single",
+      "prompt": "The junior engineer prints a model summary for a new image classifier and must choose between two heads before training:\nInput: 3 × 96 × 96;\nOutput of the last convolution block: 256 × 6 × 6;\nHead 1: flatten, then a linear layer to 12 classes;\nHead 2: global average pooling, then a linear layer to 12 classes.\nHow many weights, biases included, does each head have?",
+      "options": [
+        "Head 1 has 110,592 weights and head 2 has 3,072, since biases are not counted as weights",
+        "Head 1 has 110,604 weights and head 2 has 3,084, since pooling leaves one input per channel",
+        "Head 1 has 3,084 weights and head 2 has 110,604, since pooling keeps all the positions",
+        "Both heads have 110,604 weights, since average pooling does not change how many inputs reach the linear layer"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Flattened, the map gives 256 × 6 × 6 = 9,216 inputs, so head 1 has 9,216 × 12 + 12 = 110,604 weights. Global average pooling leaves one number per channel, so head 2 has 256 × 12 + 12 = 3,084, and it accepts any image size.",
+      "misconceptions": [
+        "The question counts the 12 biases of each layer",
+        "",
+        "Pooling averages each channel to one number: 256 inputs, not 9,216",
+        "Average pooling cuts the inputs from 256 × 6 × 6 to 256"
+      ],
+      "lo": [
+        "LO8"
+      ],
+      "day": 4,
+      "session": 3,
+      "slide": "head-average-or-flatten",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 75
+    },
+    {
+      "id": "q-threshold-01",
+      "type": "single",
+      "prompt": "A multi-label head is trained with binary cross-entropy on logits. Validation chose a probability threshold of 0.5 for every label, with recall 0.68. The deployed service tags a label when the head's raw output is above 0.5. On 1,000 test pieces the service's recall is 0.61, and its precision is higher than in the validation report. What is the most likely cause?",
+      "options": [
+        "The cut is applied to logits: a logit above 0.5 is a probability above 0.62, a stricter rule",
+        "Test pieces always differ from validation pieces, so a fall in recall of 0.07 is to be expected",
+        "The sigmoid was applied twice during training, so every probability was squeezed toward 0.5",
+        "Binary cross-entropy needs a softmax at test time, so the labels compete for one unit"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The sigmoid of 0.5 is 0.62, so comparing raw outputs with 0.5 tags fewer labels than the chosen probability threshold: recall falls and precision rises. Apply the sigmoid first, or compare logits with ln(0.5 / 0.5) = 0.",
+      "misconceptions": [
+        "",
+        "Precision rising while recall falls points to a stricter cut, not to new data",
+        "The loss on logits applies the sigmoid once; the fault is at threshold time",
+        "Each label has its own sigmoid; a softmax would stop two labels from passing"
+      ],
+      "lo": [
+        "LO8"
+      ],
+      "day": 4,
+      "session": 3,
+      "slide": "logits-or-probabilities",
       "level": "analyze",
       "pool": "practice",
       "weight": 1,
       "timer": 75
     },
     {
-      "id": "q-limits-01",
-      "type": "single",
-      "prompt": "At temperature 0, a model gets 12 questions about a company that does not exist. It says nine times that it does not know. Three times it gives a fluent answer with a founding year. What may the limits note say?",
+      "id": "q-head-02",
+      "type": "multi",
+      "prompt": "The cooperative wants each basket photograph tagged with every material the basket uses (palm leaf, wool, cotton, leather, dye), and its weight in grams predicted from the same photograph. A frozen backbone gives 512 features. The junior engineer's draft:\nMaterials head: linear 512 to 5, softmax, cross-entropy, keep the largest;\nWeight head: linear 512 to 1, sigmoid, binary cross-entropy against the weight divided by 2,000 g;\nThresholds: none.\nOn the validation photographs, 41% of baskets use two or more materials, and weights range from 150 to 1,900 g. The team will train both heads on 1,600 labelled photographs and check them on 400. The shop wants a material listed whenever it is present, and weights within about 100 g. Which two changes best meet the shop's needs? (Choose TWO.)",
       "options": [
-        "The model refuses 75% of the questions that it cannot answer",
-        "The model fabricates sometimes; 12 questions give no rate",
-        "The model has some knowledge of the company",
-        "The model fabricates only when sampling is switched on"
+        "Materials: keep the softmax and cross-entropy, and train for longer until two materials of one basket can both reach 0.9",
+        "Materials: a sigmoid per material with binary cross-entropy, and a threshold per material from validation data",
+        "Both heads: join them into one linear layer of 512 to 6 outputs, read with a single softmax across all six",
+        "Weight: a plain linear output in grams, trained with squared or absolute error and reported in grams"
       ],
       "correct": [
-        1
-      ],
-      "explanation": "The probe shows that fabrication happens, with nothing in the text to mark it. How often it happens needs many more questions and wordings.",
-      "misconceptions": [
-        "Turns 12 questions into a rate",
-        "",
-        "Takes fluent text for knowledge",
-        "Ignores that the runs were at temperature 0"
-      ],
-      "lo": [
-        "LO6"
-      ],
-      "day": 4,
-      "session": 3,
-      "level": "evaluate",
-      "pool": "practice",
-      "weight": 1,
-      "timer": 60
-    },
-    {
-      "id": "q-limits-02",
-      "type": "single",
-      "prompt": "Asked about its knowledge, a model writes: \"My last update was in 2023.\" Its model card says the weights were published in September 2024 and gives no cut-off date. How should the team treat the model's sentence?",
-      "options": [
-        "As the cut-off, since a model knows its own training",
-        "As proof that the model card is wrong",
-        "As a date to put into every prompt",
-        "As generated text, to check with dated questions"
-      ],
-      "correct": [
+        1,
         3
       ],
-      "explanation": "The sentence is produced like any other: token by token, from what was likely in the training text. The team tests with questions whose answers have dates.",
+      "explanation": "Materials are not exclusive, so each needs its own yes or no: a sigmoid per material, binary cross-entropy on a 0/1 table, and a threshold per material. The weight is a number: a linear output with a squared or absolute error, read in grams against the 100 g tolerance.",
       "misconceptions": [
-        "Thinks a model can inspect itself",
-        "Ranks generated text above the publisher's record",
-        "Builds on an unverified value",
+        "Softmax outputs add up to 1, so two can never both reach 0.9",
+        "",
+        "A weight is a number, not a class, and materials are not exclusive",
         ""
       ],
       "lo": [
-        "LO6"
+        "LO8"
       ],
       "day": 4,
       "session": 3,
-      "level": "apply",
+      "slide": "every-network-ends-in-a-head",
+      "level": "evaluate",
       "pool": "practice",
       "weight": 1,
-      "timer": 30
+      "timer": 90
     },
     {
       "id": "q-choice-01",
@@ -2171,6 +2674,37 @@
       "pool": "practice",
       "weight": 1,
       "timer": 30
+    },
+    {
+      "id": "q-choice-06",
+      "type": "single",
+      "prompt": "The cooperative drafts product lines overnight, inside 8 hours, for 2,000 products. Product descriptions hold no personal data, and a team member reads every line each morning before it goes on the shop page. The team's comparison:\nOpen-weight 0.5B model on the shop's server: 0.95 of lines clean, 6.5 s a line, no cost per line, Apache 2.0;\nHosted large model: 0.99 clean, 1.2 s a line, SAR 0.004 a line, commercial use allowed, data leaves the server;\nSentence template: 1.00 clean, every line reads alike.\nThe shop manager asks whether the open-weight model fits the night and what the hosted model would cost a month of 30 nights. Which answer is right?",
+      "options": [
+        "It cannot fit: 2,000 lines at 6.5 s each take about 13,000 hours, so the hosted model is needed",
+        "It fits within the night, and the hosted model would cost about SAR 8,000 a month",
+        "The hosted model is excluded before any cost is computed, because product descriptions are personal data",
+        "It fits: 2,000 lines take about 3.6 hours, and the hosted model costs about SAR 240 a month"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "2,000 × 6.5 s = 13,000 s, about 3.6 hours, inside the 8-hour night. The hosted model costs 2,000 × SAR 0.004 = SAR 8 a night, SAR 240 for 30 nights. With no personal data in the descriptions, the choice rests on quality, cost and the data leaving the server.",
+      "misconceptions": [
+        "13,000 is seconds, about 3.6 hours",
+        "2,000 × SAR 0.004 is SAR 8 a night, SAR 240 for 30 nights",
+        "The case states that product descriptions hold no personal data",
+        ""
+      ],
+      "lo": [
+        "LO7"
+      ],
+      "day": 4,
+      "session": 4,
+      "slide": "what-decides",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
     }
   ]
 }

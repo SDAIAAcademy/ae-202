@@ -1,4 +1,4 @@
-# (The task): a small model for Al-Nawl Crafts Cooperative
+# (The task): a small model for the cooperative of weavers and basket makers
 
 Your name · AE-202 capstone · the date
 

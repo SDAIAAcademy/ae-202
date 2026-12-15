@@ -3,8 +3,8 @@
  "constraints": {
   "server": "the shop's own server: a processor, 8 GB of memory, no graphics processor",
   "max_model_file_mb": 2000,
-  "latency_budget_ms": {"naqsh": 200, "khayt": 300, "wasf": 15000},
-  "latency_note": "Naqsh and Khayt answer a person who is waiting; Wasf drafts the 2,000 product lines in one batch overnight, so its budget is per draft",
+  "latency_budget_ms": {"classifier": 200, "search": 300, "drafter": 15000},
+  "latency_note": "The pattern classifier and the catalogue search answer a person who is waiting; the description drafter writes the 2,000 product lines in one batch overnight, so its budget is per draft",
   "licence": "commercial use must be allowed; an entry marked sign-off goes to the licensing officer, and the recommendation says so",
   "data": "an option that sends text or images outside the shop's server needs the data protection officer's sign-off, and the recommendation says so"
  },
