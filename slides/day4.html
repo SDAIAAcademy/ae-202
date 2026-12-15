@@ -207,7 +207,7 @@ masked[allowed] = scores[allowed]</code></pre>
   <h2>A <dfn>base model</dfn> has learnt one thing: to continue text</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li><dfn>Pretraining</dfn>: predict the next token over vast amounts of text</li>
+      <li><b>Pretraining</b>: predict the next token over vast amounts of text</li>
       <li class="frag" data-frag="k">It knows much about language and the world</li>
       <li class="frag" data-frag="k">It has no notion that a question is addressed <b>to it</b></li>
     </ul>
@@ -217,7 +217,7 @@ masked[allowed] = scores[allowed]</code></pre>
       <div class="msg ai good frag"><span class="who">Instruct version</span>WOOL RUG</div>
     </div>
   </div>
-  <aside class="notes"><p>Press 1: what it knows and what it lacks. Before press 2, ask what the base model replies. Press 2: its reply. Press 3: the Instruct version of the same model; session 2 explains the difference. Lab 4.2, task 2, task T07 of the ten. Both models are Qwen2.5-0.5B: the same architecture, the same 494 million weights, published as a base model and as an instruction-tuned model. The junior engineer's story in the lab: he downloaded the base variant and concluded that the model was broken. It was doing what it was trained for.</p></aside>
+  <aside class="notes"><p>Press 1: what it knows and what it lacks. Before press 2, ask what the base model replies. Press 2: its reply. Press 3: the Instruct version of the same model; the next slides explain the difference. Pretraining was defined on Day 2 (a pretrained backbone); for a language model it means next-token prediction. Lab 4.2, task 2, task T07 of the ten. Both models are Qwen2.5-0.5B: the same architecture, the same 494 million weights, published as a base model and as an instruction-tuned model. The junior engineer's story in the lab: he downloaded the base variant and concluded that the model was broken. It was doing what it was trained for.</p></aside>
 </section>
 
 <section class="slide" id="chat-template" data-lo="LO1 LO6">

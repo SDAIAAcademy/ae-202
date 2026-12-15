@@ -644,7 +644,7 @@
         "",
         "Weight sharing: one filter is reused at every position",
         "A filter spans all 16 input channels: 3 × 3 × 16 weights",
-        "A convolution connects each output only to a 3 by 3 patch, with shared weights"
+        "A convolution connects each output only to a 3 by 3 window, with shared weights"
       ],
       "lo": [
         "LO4"

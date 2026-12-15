@@ -94,8 +94,8 @@ W1.requires_grad   # True</code></pre>
 </section>
 
 <section class="slide" id="broadcasting-rule" data-lo="LO2">
-  <div class="kicker">Broadcasting</div>
-  <h2>Shapes align from the right; a size of 1 stretches</h2>
+  <div class="kicker">When shapes differ</div>
+  <h2><dfn data-term="broadcasting|broadcast|broadcasts">Broadcasting</dfn>: shapes align from the right; a size of 1 stretches</h2>
   <div class="cols cols-2">
     <div class="card c-teal frag"><h4>Works</h4><p class="small mb0"><code>(4, 576)</code> with <code>(576,)</code>: the last axes match, the vector is repeated over the 4 rows.<br><code>(4, 576)</code> with <code>(4, 1)</code>: the 1 stretches over the 576 columns.</p></div>
     <div class="card c-coral frag"><h4>Fails, or worse</h4><p class="small mb0"><code>(4, 576)</code> with <code>(4,)</code>: 576 against 4, an error.<br><code>(4,)</code> with <code>(4, 1)</code>: no error, a <code>(4, 4)</code> table nobody asked for.</p></div>

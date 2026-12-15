@@ -3,7 +3,7 @@
 #
 # Run every cell once before Day 1. Seven check marks mean that the labs will run here. On a
 # laptop the course needs no key and no graphics processor. One model file is downloaded,
-# in Lab 2.2: the pretrained image model, about 45 MB. Everything else that a lab needs is
+# in Lab 2.2: the weights of an image model, about 45 MB. Everything else that a lab needs is
 # in the repository or is drawn on this computer.
 
 # %%

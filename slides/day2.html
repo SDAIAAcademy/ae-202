@@ -174,7 +174,7 @@ out[i, j] = (img[i:i+3, j:j+3] * edge).sum()
   <h2>Someone has already trained the filters on a million photographs</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>A <dfn>backbone</dfn> is a network trained on a large, general image set, published as a file of weights</li>
+      <li>A <dfn>backbone</dfn> is a <dfn data-term="pretrained|pretraining">pretrained</dfn> network: trained beforehand on a large, general image set, published as a file of weights</li>
       <li class="frag">Early layers: edges, colours. Middle: textures, repeated shapes. Last layer: that set's own classes</li>
       <li class="frag">Reusing the early and middle layers for a new task is <dfn data-term="transfer learning|transfer">transfer learning</dfn>: every image task needs them</li>
     </ul>
@@ -478,7 +478,7 @@ for p in m.fc.parameters():
       <div class="opt" data-why="The model was right; training it towards a wrong label would make it worse">Add the photograph to the training set with its label and fine-tune again</div>
       <div class="opt" data-ok>Send it to the owner of the labels and count such cases</div>
       <div class="opt" data-why="Silently dropping test items you disagree with makes the test set a matter of opinion; the label owner decides, and the change is recorded">Delete the photograph from the test set and report the new accuracy</div>
-      <div class="opt" data-why="A threshold on confidence would hide exactly the cases that reveal label faults">Add a confidence cut-off so that the model abstains here</div>
+      <div class="opt" data-why="A cut-off on confidence would hide exactly the cases that reveal label faults">Add a confidence cut-off so that the model abstains here</div>
     </div>
     <div class="callout tip why"><b>Why.</b> A confident "error" against a wrong label is a finding about the data. The person who owns the labels corrects it, and the correction is recorded.</div>
   </div>
