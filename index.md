@@ -35,22 +35,22 @@ Slides: https://sdaiaacademy.github.io/ae-202/slides/day1.md
   - Predict the shape of a result before running the code
   - Compute the gradients of a two-layer network with the chain rule
   - Check a hand-computed gradient against automatic differentiation
-  - [Lab 1.1: A gradient by hand and by autograd (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D1_1_gradient_by_hand.ipynb)
+  - [Lab 1.1: A gradient by hand and by autograd](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D1_1_gradient_by_hand.ipynb)
 - **Session 2: Writing the training loop**
   - Write a training step: forward, loss, backward, update
   - Draw mini-batches from a shuffled training set
   - Measure validation loss and accuracy without gradients
-  - [Lab 1.2: The training loop (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D1_2_training_loop.ipynb)
+  - [Lab 1.2: The training loop](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D1_2_training_loop.ipynb)
 - **Session 3: Learning rates, batches and regularisation**
   - Recognise a learning rate that is too low or too high from its curve
   - Explain what dropout and weight decay change
   - Choose a stopping epoch from the validation curve
-  - [Lab 1.3: Three learning rates and dropout (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D1_3_learning_rates_dropout.ipynb)
+  - [Lab 1.3: Three learning rates and dropout](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D1_3_learning_rates_dropout.ipynb)
 - **Session 4: When training goes wrong**
   - Run an overfit-one-batch test and say what its result rules out
   - Find a fault in the loss input, the learning rate and the data order
   - Keep a debugging log that another engineer can follow
-  - [Lab 1.4: Three faults in a training script (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D1_4_three_faults.ipynb)
+  - [Lab 1.4: Three faults in a training script](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D1_4_three_faults.ipynb)
 
 ### Day 2: Vision and transfer
 
@@ -60,22 +60,22 @@ Slides: https://sdaiaacademy.github.io/ae-202/slides/day2.md
   - Compute a convolution on a small image by hand
   - Count the weights of a convolutional and a fully connected layer
   - Read first-layer filters and feature maps
-  - [Lab 2.1: A small convolutional network (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D2_1_small_cnn.ipynb)
+  - [Lab 2.1: A small convolutional network](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D2_1_small_cnn.ipynb)
 - **Session 2: Pretrained backbones**
   - Remove the head of a pretrained network and extract features
   - Prepare images the way the backbone was trained
   - Train a linear classifier on frozen features
-  - [Lab 2.2: Frozen features (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D2_2_frozen_features.ipynb)
+  - [Lab 2.2: Frozen features](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D2_2_frozen_features.ipynb)
 - **Session 3: Fine-tuning with little data**
   - Freeze and unfreeze chosen blocks of a network
   - Apply augmentation that keeps the label true
   - Compare frozen features, partial fine-tuning and training from scratch on one test set
-  - [Lab 2.3: Fine-tune the last block (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D2_3_fine_tune.ipynb)
+  - [Lab 2.3: Fine-tune the last block](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D2_3_fine_tune.ipynb)
 - **Session 4: Evaluating a deep model**
   - Read a confusion matrix by class
   - Inspect the most confident errors and sort them by cause
   - Find near-duplicates between training and test images and report accuracy without them
-  - [Lab 2.4: Errors and near-duplicates (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D2_4_errors_duplicates.ipynb)
+  - [Lab 2.4: Errors and near-duplicates](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D2_4_errors_duplicates.ipynb)
 
 ### Day 3: Transformers and embeddings
 
@@ -86,22 +86,22 @@ Slides: https://sdaiaacademy.github.io/ae-202/slides/day3.md
   - Compare token counts of Arabic and English text across tokenisers
   - Normalise Arabic spelling variants and say what a rule merges
   - Price what the token count changes: the window, the time and the cost
-  - [Lab 3.1: Three tokenisers (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D3_1_three_tokenisers.ipynb)
+  - [Lab 3.1: Three tokenisers](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D3_1_three_tokenisers.ipynb)
 - **Session 2: Attention step by step**
   - Compute attention scores, weights and outputs for a toy sequence
   - Apply a causal mask and say what it prevents
   - Check an implementation against the library function
-  - [Lab 3.2: Attention by hand (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D3_2_attention.ipynb)
+  - [Lab 3.2: Attention by hand](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D3_2_attention.ipynb)
 - **Session 3: Sentence embeddings**
   - Embed texts and compare them with cosine similarity
   - Build a brute-force search over 4,000 vectors
   - Measure recall at 5 on labelled queries against a keyword baseline
-  - [Lab 3.3: Catalogue search (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D3_3_catalogue_search.ipynb)
+  - [Lab 3.3: Catalogue search](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D3_3_catalogue_search.ipynb)
 - **Session 4: Multilingual search and its failures**
   - Compare recall by query language
   - Separate a failure of language from a failure of wording
   - Write up three failure cases with a likely cause and a fix to try
-  - [Lab 3.4: Failures by language (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D3_4_failures_by_language.ipynb)
+  - [Lab 3.4: Failures by language](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D3_4_failures_by_language.ipynb)
 
 ### Day 4: Generation and model choice
 
@@ -111,22 +111,22 @@ Slides: https://sdaiaacademy.github.io/ae-202/slides/day4.md
   - Turn logits into probabilities at a given temperature and cut them with top-p or top-k
   - Explain what a seed, greedy decoding and batching do to repeatability
   - Apply a constrained-decoding mask and separate a valid answer from a right one
-  - [Lab 4.1: Sampling mechanics (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D4_1_four_temperatures.ipynb)
+  - [Lab 4.1: Sampling mechanics](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D4_1_four_temperatures.ipynb)
 - **Session 2: From base models to assistants**
   - Show what a chat template adds to a prompt
   - Compare a base and an instruction-tuned model on the same tasks
   - Make a base model do a task with a few-shot prompt
-  - [Lab 4.2: Base against instruction-tuned (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D4_2_base_and_instruct.ipynb)
+  - [Lab 4.2: Base against instruction-tuned](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D4_2_base_and_instruct.ipynb)
 - **Session 3: Output heads, losses and thresholds**
   - Match the output and the loss to single-label, multi-label and numeric targets
   - Count the weights of an averaged and a flattened head
   - Apply a threshold on the right scale and choose one per label from validation data
-  - [Lab 4.3: Heads, losses and thresholds (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D4_3_heads_and_thresholds.ipynb)
+  - [Lab 4.3: Heads, losses and thresholds](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D4_3_heads_and_thresholds.ipynb)
 - **Session 4: Choosing a model family**
   - Match a model family to a task
   - Apply licence and data constraints before comparing quality
   - Justify a model choice with measured quality, size, latency and cost
-  - [Lab 4.4: The model-choice table (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D4_4_model_choice.ipynb)
+  - [Lab 4.4: The model-choice table](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D4_4_model_choice.ipynb)
 
 ### Capstone: Capstone: a small model for the cooperative, defended live
 
@@ -226,4 +226,4 @@ A small model for one cooperative use case (image classifier, bilingual search o
 
 SDAIA Academy · AI Engineering Track · Deep Learning and Generative AI Fundamentals
 
-Course version 2027.3.0 · engine 1.0.4 · built 2026-12-15 · commit c9cef4e
+Course version 2027.3.0 · engine 1.0.5 · built 2026-12-15 · commit c9cef4e

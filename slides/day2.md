@@ -148,7 +148,7 @@ Lab 2.1 · 25 min
 
 Train a small convolutional network on the catalogue photographs from a supplied checkpoint and visualise its first-layer filters.
 
-[D2_1_small_cnn.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D2_1_small_cnn.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D2_1_small_cnn.ipynb)
 
 - [ ] A convolution by hand (5 min)
 - [ ] Build the network and count its weights (6 min)
@@ -253,7 +253,7 @@ Lab 2.2 · 25 min
 
 Extract features from the 800 labelled images with a pretrained image model and train a linear classifier on them.
 
-[D2_2_frozen_features.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D2_2_frozen_features.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D2_2_frozen_features.ipynb)
 
 - [ ] Load the backbone and remove its head (4 min)
 - [ ] Resize and normalise as the backbone expects (4 min)
@@ -367,7 +367,7 @@ Lab 2.3 · 25 min
 
 Fine-tune the last block with augmentation on 800 images and compare with the supplied frozen-feature and from-scratch results.
 
-[D2_3_fine_tune.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D2_3_fine_tune.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D2_3_fine_tune.ipynb)
 
 - [ ] Freeze all but the last block and the head (5 min)
 - [ ] Augmentation that keeps the label true (5 min)
@@ -466,7 +466,7 @@ Lab 2.4 · 25 min
 
 Build a confusion matrix for the fine-tuned model, inspect its ten most confident errors and check the splits for near-duplicates.
 
-[D2_4_errors_duplicates.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D2_4_errors_duplicates.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D2_4_errors_duplicates.ipynb)
 
 - [ ] The confusion matrix (6 min)
 - [ ] The ten most confident errors (7 min)

@@ -190,7 +190,7 @@ Lab 4.1 · 25 min
 
 Apply temperature, top-p and top-k to a real next-token distribution, test what a seed and a batch change, mask the scores to allowed answers, then measure rule violations of a small model across eight settings.
 
-[D4_1_four_temperatures.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D4_1_four_temperatures.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D4_1_four_temperatures.ipynb)
 
 - [ ] Temperature on a real distribution (5 min)
 - [ ] Top-p and top-k by hand (4 min)
@@ -327,7 +327,7 @@ Lab 4.2 · 25 min
 
 Compare a base model and an instruction-tuned model of the same size on ten tasks, then rescue the base model with a few-shot prompt.
 
-[D4_2_base_and_instruct.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D4_2_base_and_instruct.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D4_2_base_and_instruct.ipynb)
 
 - [ ] What each model receives (5 min)
 - [ ] Ten tasks, scored by code (8 min)
@@ -458,7 +458,7 @@ Lab 4.3 · 25 min
 
 Put a softmax head and a sigmoid head on the same frozen image features of two-motif pieces, count their weights, correct a threshold applied to logits, and choose one threshold per motif for a recall floor.
 
-[D4_3_heads_and_thresholds.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D4_3_heads_and_thresholds.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D4_3_heads_and_thresholds.ipynb)
 
 - [ ] Count two heads before you train (4 min)
 - [ ] Softmax or one sigmoid per motif (7 min)
@@ -564,7 +564,7 @@ Lab 4.4 · 25 min
 
 Fill a model-choice table for three cooperative use cases from supplied lab measurements of latency, size and quality and each model's licence, then choose the capstone task.
 
-[D4_4_model_choice.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D4_4_model_choice.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D4_4_model_choice.ipynb)
 
 - [ ] Read the shortlist and the measurements (4 min)
 - [ ] Licence and data constraints first (5 min)

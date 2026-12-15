@@ -172,7 +172,7 @@ Lab 1.1 · 25 min
 
 Compute the gradients of a two-layer network by hand in NumPy and with automatic differentiation, and compare the numbers.
 
-[D1_1_gradient_by_hand.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D1_1_gradient_by_hand.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D1_1_gradient_by_hand.ipynb)
 
 - [ ] Shapes and broadcasting on a batch of swatches (5 min)
 - [ ] The forward pass by hand (5 min)
@@ -288,7 +288,7 @@ Lab 1.2 · 25 min
 
 Write a training loop with batching, a loss and an optimiser for the textile swatches and plot the loss curves against the reference.
 
-[D1_2_training_loop.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D1_2_training_loop.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D1_2_training_loop.ipynb)
 
 - [ ] Mini-batches from a shuffled order (4 min)
 - [ ] Model, loss and optimiser (4 min)
@@ -399,7 +399,7 @@ Lab 1.3 · 25 min
 
 Run the same model at three learning rates, then with and without dropout on a small training set, and read the curves.
 
-[D1_3_learning_rates_dropout.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D1_3_learning_rates_dropout.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D1_3_learning_rates_dropout.ipynb)
 
 - [ ] Three learning rates, one model (8 min)
 - [ ] Read the three curves (4 min)
@@ -524,7 +524,7 @@ Lab 1.4 · 25 min
 
 Find three seeded faults in a broken training script, starting with an overfit-one-batch test, and log each fix.
 
-[D1_4_three_faults.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D1_4_three_faults.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D1_4_three_faults.ipynb)
 
 - [ ] Run the broken script and read its log (3 min)
 - [ ] The overfit-one-batch test (6 min)

@@ -190,7 +190,7 @@ Lab 1.1 · 25 min
 
 Compute the gradients of a two-layer network by hand in NumPy and with automatic differentiation, and compare the numbers.
 
-[D1_1_gradient_by_hand.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D1_1_gradient_by_hand.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D1_1_gradient_by_hand.ipynb)
 
 - [ ] Shapes and broadcasting on a batch of swatches (5 min)
 - [ ] The forward pass by hand (5 min)
@@ -306,7 +306,7 @@ Lab 1.2 · 25 min
 
 Write a training loop with batching, a loss and an optimiser for the textile swatches and plot the loss curves against the reference.
 
-[D1_2_training_loop.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D1_2_training_loop.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D1_2_training_loop.ipynb)
 
 - [ ] Mini-batches from a shuffled order (4 min)
 - [ ] Model, loss and optimiser (4 min)
@@ -417,7 +417,7 @@ Lab 1.3 · 25 min
 
 Run the same model at three learning rates, then with and without dropout on a small training set, and read the curves.
 
-[D1_3_learning_rates_dropout.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D1_3_learning_rates_dropout.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D1_3_learning_rates_dropout.ipynb)
 
 - [ ] Three learning rates, one model (8 min)
 - [ ] Read the three curves (4 min)
@@ -542,7 +542,7 @@ Lab 1.4 · 25 min
 
 Find three seeded faults in a broken training script, starting with an overfit-one-batch test, and log each fix.
 
-[D1_4_three_faults.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D1_4_three_faults.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D1_4_three_faults.ipynb)
 
 - [ ] Run the broken script and read its log (3 min)
 - [ ] The overfit-one-batch test (6 min)
@@ -702,7 +702,7 @@ Lab 2.1 · 25 min
 
 Train a small convolutional network on the catalogue photographs from a supplied checkpoint and visualise its first-layer filters.
 
-[D2_1_small_cnn.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D2_1_small_cnn.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D2_1_small_cnn.ipynb)
 
 - [ ] A convolution by hand (5 min)
 - [ ] Build the network and count its weights (6 min)
@@ -807,7 +807,7 @@ Lab 2.2 · 25 min
 
 Extract features from the 800 labelled images with a pretrained image model and train a linear classifier on them.
 
-[D2_2_frozen_features.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D2_2_frozen_features.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D2_2_frozen_features.ipynb)
 
 - [ ] Load the backbone and remove its head (4 min)
 - [ ] Resize and normalise as the backbone expects (4 min)
@@ -921,7 +921,7 @@ Lab 2.3 · 25 min
 
 Fine-tune the last block with augmentation on 800 images and compare with the supplied frozen-feature and from-scratch results.
 
-[D2_3_fine_tune.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D2_3_fine_tune.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D2_3_fine_tune.ipynb)
 
 - [ ] Freeze all but the last block and the head (5 min)
 - [ ] Augmentation that keeps the label true (5 min)
@@ -1020,7 +1020,7 @@ Lab 2.4 · 25 min
 
 Build a confusion matrix for the fine-tuned model, inspect its ten most confident errors and check the splits for near-duplicates.
 
-[D2_4_errors_duplicates.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D2_4_errors_duplicates.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D2_4_errors_duplicates.ipynb)
 
 - [ ] The confusion matrix (6 min)
 - [ ] The ten most confident errors (7 min)
@@ -1204,7 +1204,7 @@ Lab 3.1 · 25 min
 
 Tokenise the same Arabic and English product sentences with three tokenisers, compare the token counts, write an Arabic normaliser and price the difference.
 
-[D3_1_three_tokenisers.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D3_1_three_tokenisers.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D3_1_three_tokenisers.ipynb)
 
 - [ ] One sentence pair, three tokenisers (4 min)
 - [ ] Token counts for twelve pairs (5 min)
@@ -1309,7 +1309,7 @@ Lab 3.2 · 25 min
 
 Implement scaled dot-product attention for a toy sequence and check it against the library function.
 
-[D3_2_attention.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D3_2_attention.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D3_2_attention.ipynb)
 
 - [ ] Scores: queries against keys (6 min)
 - [ ] Weights: a softmax per row (4 min)
@@ -1419,7 +1419,7 @@ Lab 3.3 · 25 min
 
 Embed the product descriptions, build a brute-force search and measure recall at 5 on the 50 labelled queries.
 
-[D3_3_catalogue_search.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D3_3_catalogue_search.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D3_3_catalogue_search.ipynb)
 
 - [ ] Embed and compare six sentences (5 min)
 - [ ] Brute-force search over the catalogue (7 min)
@@ -1521,7 +1521,7 @@ Lab 3.4 · 25 min
 
 Compare Arabic, English and mixed queries, find where the relevant descriptions rank and collect three failure cases with a likely cause.
 
-[D3_4_failures_by_language.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D3_4_failures_by_language.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D3_4_failures_by_language.ipynb)
 
 - [ ] Recall at 5 by query language (5 min)
 - [ ] Same-language and cross-language hits (6 min)
@@ -1722,7 +1722,7 @@ Lab 4.1 · 25 min
 
 Apply temperature, top-p and top-k to a real next-token distribution, test what a seed and a batch change, mask the scores to allowed answers, then measure rule violations of a small model across eight settings.
 
-[D4_1_four_temperatures.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D4_1_four_temperatures.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D4_1_four_temperatures.ipynb)
 
 - [ ] Temperature on a real distribution (5 min)
 - [ ] Top-p and top-k by hand (4 min)
@@ -1859,7 +1859,7 @@ Lab 4.2 · 25 min
 
 Compare a base model and an instruction-tuned model of the same size on ten tasks, then rescue the base model with a few-shot prompt.
 
-[D4_2_base_and_instruct.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D4_2_base_and_instruct.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D4_2_base_and_instruct.ipynb)
 
 - [ ] What each model receives (5 min)
 - [ ] Ten tasks, scored by code (8 min)
@@ -1990,7 +1990,7 @@ Lab 4.3 · 25 min
 
 Put a softmax head and a sigmoid head on the same frozen image features of two-motif pieces, count their weights, correct a threshold applied to logits, and choose one threshold per motif for a recall floor.
 
-[D4_3_heads_and_thresholds.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D4_3_heads_and_thresholds.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D4_3_heads_and_thresholds.ipynb)
 
 - [ ] Count two heads before you train (4 min)
 - [ ] Softmax or one sigmoid per motif (7 min)
@@ -2096,7 +2096,7 @@ Lab 4.4 · 25 min
 
 Fill a model-choice table for three cooperative use cases from supplied lab measurements of latency, size and quality and each model's licence, then choose the capstone task.
 
-[D4_4_model_choice.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D4_4_model_choice.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-202/blob/main/labs/D4_4_model_choice.ipynb)
 
 - [ ] Read the shortlist and the measurements (4 min)
 - [ ] Licence and data constraints first (5 min)
