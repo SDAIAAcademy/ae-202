@@ -644,7 +644,7 @@
         "",
         "Weight sharing: one filter is reused at every position",
         "A filter spans all 16 input channels: 3 × 3 × 16 weights",
-        "A convolution connects each output only to a 3 by 3 window, with shared weights"
+        "A convolution connects each output only to a 3 by 3 patch, with shared weights"
       ],
       "lo": [
         "LO4"
@@ -1083,7 +1083,7 @@
     {
       "id": "q-normalise-01",
       "type": "single",
-      "prompt": "The search normalises every Arabic description before indexing: alef forms to bare alef, ta marbuta to ha, alef maqsura to ya, tatweel and short vowels removed. Queries are sent to the search as typed. On 40 queries typed with full short vowels, recall at 5 is 0.20; on the same 40 queries typed without vowels it is 0.45. What is the most likely cause, and the fix?",
+      "prompt": "The search normalises every Arabic description before indexing: alef forms to bare alef, ta marbuta to ha, alef maqsura to ya, tatweel and short vowels removed. Queries are sent to the search as typed. On 40 queries typed with full short vowels, the first five results hold 20% of the relevant descriptions; on the same 40 queries typed without vowels, 45%. What is the most likely cause, and the fix?",
       "options": [
         "The queries skip the normaliser; apply the same function to every query as to the catalogue",
         "The vowel marks carry meaning the catalogue lacks; add short vowels to all 4,000 descriptions",
@@ -1097,7 +1097,7 @@
       "misconceptions": [
         "",
         "Both sides must be folded the same way; adding vowels to the catalogue creates new mismatches",
-        "The same queries without vowels reach 0.45, so Arabic itself is not the problem",
+        "The same queries without vowels reach 45%, so Arabic itself is not the problem",
         "The failing queries are the vowelled ones, which the index never sees in that form"
       ],
       "lo": [

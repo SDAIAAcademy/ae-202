@@ -396,8 +396,9 @@ for p in m.fc.parameters():
 <section class="slide" id="confusion-matrix" data-lo="LO4">
   <div class="kicker">Reading the matrix</div>
   <h2>Two pairs of classes hold most of the errors</h2>
-  <table class="t small">
-    <tr><th>Labelled as</th><th class="num">Photographs</th><th class="num">Right</th><th>Most often mistaken for</th></tr>
+  <div class="callout recap"><b>Recap.</b> <dfn>Recall</dfn>: the share of the relevant items found. <dfn>Precision</dfn>: the share of found items that are relevant.</div>
+  <table class="t small mt">
+    <tr><th>Labelled as</th><th class="num">Photographs</th><th class="num">Recall</th><th>Most often mistaken for</th></tr>
     <tr class="hl"><td>chevron</td><td class="num">127</td><td class="num">0.50</td><td>wave (62 times)</td></tr>
     <tr class="hl"><td>dot</td><td class="num">143</td><td class="num">0.69</td><td>diamond (30 times)</td></tr>
     <tr><td>diamond</td><td class="num">138</td><td class="num">0.78</td><td>dot (18 times)</td></tr>
@@ -405,7 +406,7 @@ for p in m.fc.parameters():
     <tr><td>check</td><td class="num">118</td><td class="num">0.97</td><td>star (2 times)</td></tr>
   </table>
   <div class="callout tip mt frag"><b>Read the direction.</b> Chevrons are called waves four times as often as waves are called chevrons: at 48 pixels a zigzag's corners blur into curves, and the model's default between the two is "wave".</div>
-  <aside class="notes"><p>Before press 1, ask the room to read from the table which way the chevron and wave confusion runs, and why. Press 1: the direction. Five of the eight rows of the lab's matrix, for the fine-tuned model on the 1,000 test photographs. A model that is 0.79 overall is 0.50 on chevrons and 0.97 on checks. What would you tell the shop? One honest answer: the upload page may suggest a pattern, and must ask the maker to confirm when the suggestion is chevron or wave.</p></aside>
+  <aside class="notes"><p>The recap line is all the room needs (depth in AE-201): the recall column is the share of each class's photographs the model named correctly. Before press 1, ask the room to read from the table which way the chevron and wave confusion runs, and why. Press 1: the direction. Five of the eight rows of the lab's matrix, for the fine-tuned model on the 1,000 test photographs. A model that is 0.79 overall is 0.50 on chevrons and 0.97 on checks. What would you tell the shop? One honest answer: the upload page may suggest a pattern, and must ask the maker to confirm when the suggestion is chevron or wave.</p></aside>
 </section>
 
 <section class="slide" id="confident-errors" data-lo="LO4">

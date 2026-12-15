@@ -22,20 +22,20 @@
 
 <section class="slide" id="transformer-map" data-lo="LO1">
   <div class="kicker">The map for two days</div>
-  <h2>From text in to one token out: five stations</h2>
+  <h2>Text in, one piece of text out: five stations</h2>
   <div class="flow">
-    <div class="step c-teal"><b>1 · Tokens</b>text cut into numbered pieces</div>
+    <div class="step c-teal"><b>1 · Cut</b>text cut into numbered pieces</div>
     <div class="arrow">→</div>
-    <div class="step c-cyan"><b>2 · Embeddings</b>a vector per token, plus its position</div>
+    <div class="step c-cyan"><b>2 · Vectors</b>a vector per piece, plus its position</div>
     <div class="arrow">→</div>
-    <div class="step c-purple"><b>3 · Attention</b>tokens gather from each other</div>
+    <div class="step c-purple"><b>3 · Mixing</b>pieces gather from each other</div>
     <div class="arrow">→</div>
-    <div class="step c-amber"><b>4 · Scores</b>one per vocabulary token</div>
+    <div class="step c-amber"><b>4 · Scores</b>one per piece of the vocabulary</div>
     <div class="arrow">→</div>
-    <div class="step c-coral"><b>5 · Sampling</b>one token is chosen</div>
+    <div class="step c-coral"><b>5 · Choice</b>one piece is chosen</div>
   </div>
-  <p class="small muted mt">All of it must fit in the <b>context window</b>. Today: stations 1 to 3. Tomorrow: 4 and 5.</p>
-  <aside class="notes"><p>This is the diagram of the supervised exit check: participants get it with five blanks and two generated outputs and explain the role of embeddings, attention, the context window and sampling. Come back to this slide at the start of every session today and tomorrow and say which station you are at.</p></aside>
+  <p class="small muted mt">All of it must fit in a fixed number of pieces. Today: stations 1 to 3. Tomorrow: 4 and 5.</p>
+  <aside class="notes"><p>The stations are in plain words on purpose: each station slide gives its name (tokens, embeddings, attention, the scores, sampling), and the fixed number of pieces is the context window of session 1. This is the diagram of the supervised exit check: participants get it with five blanks and two generated outputs and explain the role of embeddings, attention, the context window and sampling. Come back to this slide at the start of every session today and tomorrow and say which station you are at.</p></aside>
 </section>
 
 <!-- Session 1 -->
@@ -44,17 +44,17 @@
 
 <section class="slide" id="model-reads-tokens" data-lo="LO1">
   <div class="kicker">Station 1</div>
-  <h2>A model never sees text; it sees token numbers</h2>
+  <h2>A model never sees text, only numbered pieces of it</h2>
   <div class="stack">
-    <div><p class="small mb0">"A red striped rug" for Qwen2.5: 4 tokens</p><div class="tokens"><span>A</span><span> red</span><span> striped</span><span> rug</span></div></div>
-    <div><p class="small mb0">The same in Arabic, <span class="ar">سجادة مخططة حمراء</span>: 9 tokens</p><div class="tokens"><span class="ar">س</span><span class="ar">ج</span><span class="ar">ادة</span><span class="ar"> م</span><span class="ar">خط</span><span class="ar">طة</span><span class="ar"> ح</span><span class="ar">مر</span><span class="ar">اء</span></div></div>
+    <div><p class="small mb0">"A red striped rug" for Qwen2.5: 4 pieces</p><div class="tokens"><span>A</span><span> red</span><span> striped</span><span> rug</span></div></div>
+    <div class="frag"><p class="small mb0">The same in Arabic, <span class="ar">سجادة مخططة حمراء</span>: 9 pieces</p><div class="tokens"><span class="ar">س</span><span class="ar">ج</span><span class="ar">ادة</span><span class="ar"> م</span><span class="ar">خط</span><span class="ar">طة</span><span class="ar"> ح</span><span class="ar">مر</span><span class="ar">اء</span></div></div>
   </div>
   <ul class="bullets mt">
-    <li>A <b>tokeniser</b> cuts text into pieces of a fixed vocabulary</li>
-    <li>Frequent words are one token; rare words are several</li>
-    <li>The tokeniser <b>belongs to the model</b></li>
+    <li>A <dfn data-term="tokeniser|tokenizer">tokeniser</dfn> cuts text into <dfn data-term="token">tokens</dfn>: pieces from a fixed vocabulary</li>
+    <li class="frag">Frequent words are one token; rare words are several</li>
+    <li class="frag">The tokeniser <b>belongs to the model</b></li>
   </ul>
-  <aside class="notes"><p>Both lines are output of Lab 3.1, task 1. The Arabic pieces are shown in reading order, right to left. FN-105 introduced tokens at awareness level; here participants count them across tokenisers and languages.</p></aside>
+  <aside class="notes"><p>The English line and the names are visible. Before press 1, ask how many pieces the same rug needs in Arabic. Press 1: 9. Press 2: why. Press 3: each model has its own tokeniser. Both lines are output of Lab 3.1, task 1. The Arabic pieces are shown in reading order, right to left. Participants count tokens across tokenisers and languages; this slide's definition is all they need.</p></aside>
 </section>
 
 <section class="slide" id="subword-vocabulary" data-lo="LO1">
@@ -63,8 +63,8 @@
   <div class="cols cols-2">
     <ul class="bullets">
       <li>Start from single bytes; merge the most frequent pair; repeat</li>
-      <li>What was frequent in the <b>training text</b> becomes one token</li>
-      <li>Anything can still be written, byte by byte</li>
+      <li class="frag">What was frequent in the <b>training text</b> becomes one token</li>
+      <li class="frag">Anything can still be written, byte by byte</li>
     </ul>
     <table class="t small">
       <tr><th>Tokeniser in the lab</th><th class="num">Vocabulary</th><th>Built from</th></tr>
@@ -73,20 +73,20 @@
       <tr><td>multilingual-e5</td><td class="num">250,002</td><td>About 100 languages</td></tr>
     </table>
   </div>
-  <aside class="notes"><p>Byte-pair encoding for GPT-2 and Qwen, SentencePiece for the e5 model (the vocabulary of XLM-RoBERTa). The vocabulary sizes are printed by the lab. Do not teach the merge algorithm step by step: the point is that the vocabulary mirrors its training text.</p></aside>
+  <aside class="notes"><p>Press 1: what the vocabulary mirrors. Press 2: why nothing is unknown. Byte-pair encoding for GPT-2 and Qwen, SentencePiece for the e5 model (the vocabulary of XLM-RoBERTa). The vocabulary sizes are printed by the lab. Do not teach the merge algorithm step by step: the point is that the vocabulary mirrors its training text.</p></aside>
 </section>
 
 <section class="slide" id="arabic-costs-more" data-lo="LO1">
-  <div class="kicker">What the lab measured</div>
-  <h2>The same product costs more tokens in Arabic, by a factor that depends on the tokeniser</h2>
+  <div class="kicker">Arabic, counted</div>
+  <h2>Arabic costs more tokens, by a factor that depends on the tokeniser</h2>
   <table class="t">
     <tr><th>Twelve products, each described in both languages</th><th class="num">Tokens per English word</th><th class="num">Tokens per Arabic word</th><th class="num">Arabic tokens ÷ English tokens</th></tr>
     <tr><td>GPT-2 (built from English)</td><td class="num">1.54</td><td class="num">4.71</td><td class="num">3.14</td></tr>
-    <tr><td>Qwen2.5 (multilingual)</td><td class="num">1.86</td><td class="num">2.51</td><td class="num">1.39</td></tr>
-    <tr class="hl"><td>multilingual-e5</td><td class="num">1.68</td><td class="num">1.94</td><td class="num">1.18</td></tr>
+    <tr class="frag"><td>Qwen2.5 (multilingual)</td><td class="num">1.86</td><td class="num">2.51</td><td class="num">1.39</td></tr>
+    <tr class="hl frag"><td>multilingual-e5</td><td class="num">1.68</td><td class="num">1.94</td><td class="num">1.18</td></tr>
   </table>
-  <div class="callout tip mt"><b>Two causes.</b> Few Arabic pieces: bytes, two per letter. And an Arabic word carries more: <span class="ar">باللون</span> is "in the colour".</div>
-  <aside class="notes"><p>Lab 3.1, tasks 2 and 3. The descriptions of one product say the same thing in both languages, so the last column compares like with like. GPT-2 is in the lab as the extreme case, not as a model anyone would use for Arabic.</p></aside>
+  <div class="callout tip mt frag"><b>Two causes.</b> Few Arabic pieces: bytes, two per letter. And an Arabic word carries more: <span class="ar">باللون</span> is "in the colour".</div>
+  <aside class="notes"><p>GPT-2's row is visible. Before presses 1 and 2, ask whether a multilingual tokeniser closes the gap. Press 3: the two causes. Lab 3.1, tasks 2 and 3. The descriptions of one product say the same thing in both languages, so the last column compares like with like. GPT-2 is in the lab as the extreme case, not as a model anyone would use for Arabic.</p></aside>
 </section>
 
 <section class="slide" id="how-customers-write" data-lo="LO1">
@@ -97,15 +97,15 @@
     <tr><td>Catalogue Arabic</td><td class="ar">سجادة مخططة حمراء</td><td class="num">20</td><td class="num">7</td><td class="num">9</td></tr>
     <tr class="hl"><td>With short vowels</td><td class="ar">سَجَّادَة مُخَطَّطَة حَمْرَاء</td><td class="num">35</td><td class="num">23</td><td class="num">25</td></tr>
     <tr><td>Gulf dialect</td><td class="ar">زولية حمرا مقلمة</td><td class="num">17</td><td class="num">7</td><td class="num">8</td></tr>
-    <tr><td>Arabizi</td><td>sajjada mukhattata 7amra</td><td class="num">11</td><td class="num">8</td><td class="num">12</td></tr>
+    <tr><td>Arabizi (Latin letters)</td><td>sajjada mukhattata 7amra</td><td class="num">11</td><td class="num">8</td><td class="num">12</td></tr>
     <tr><td>English</td><td>red striped rug</td><td class="num">3</td><td class="num">4</td><td class="num">3</td></tr>
   </table>
-  <div class="callout warn mt"><b>What goes wrong.</b> Each short-vowel mark is a character: vowelled text costs three times the tokens. The dialect row uses other words, not other spellings.</div>
-  <aside class="notes"><p>Lab 3.1, task 4. The Gulf row says "rug, red, striped" with the dialect word for rug and a dialect form of red: no spelling rule maps it to the catalogue. Arabizi writes Arabic in Latin letters, with digits for letters Latin lacks (7 for the letter ha). Both return in Lab 3.4 as search failures.</p></aside>
+  <div class="callout warn mt frag"><b>What goes wrong.</b> Each short-vowel mark is a character: vowelled text costs three times the tokens. The dialect row uses other words, not other spellings.</div>
+  <aside class="notes"><p>Ask the room which row surprises it before you press. Press 1: why. Lab 3.1, task 4. The Gulf row says "rug, red, striped" with the dialect word for rug and a dialect form of red: no spelling rule maps it to the catalogue. Arabizi writes Arabic in Latin letters, with digits for letters Latin lacks (7 for the letter ha). Both return in Lab 3.4 as search failures.</p></aside>
 </section>
 
 <section class="slide" id="normalise-arabic" data-lo="LO1 LO5">
-  <div class="kicker">Normalisation</div>
+  <div class="kicker">Folding spellings</div>
   <h2>Fold the spellings that vary, the same way for the catalogue and the query</h2>
   <div class="cols cols-2">
     <table class="t small">
@@ -116,24 +116,24 @@
       <tr><td>Arabic-Indic digits to 0 to 9</td><td class="ar">١٢٠ → 120</td></tr>
     </table>
     <ul class="bullets">
-      <li>Qwen tokens: vowelled rug 25 → 9; size 15 → 9</li>
-      <li>Three spellings become <b>one string</b>, so search matches them</li>
-      <li>Dialect and Arabizi do not move: folding is not translating</li>
+      <li>This is <dfn data-term="normalisation|normalise|normalised|normaliser">normalisation</dfn>: three spellings become <b>one string</b>, so search matches them</li>
+      <li class="frag">Qwen tokens: vowelled rug 25 → 9; size 15 → 9</li>
+      <li class="frag">Dialect and Arabizi do not move: folding is not translating</li>
     </ul>
   </div>
-  <div class="callout warn mt"><b>Every rule loses something.</b> <span class="ar">مدرسة</span> (a school) and <span class="ar">مدرسه</span> (his teacher) become one word.</div>
-  <aside class="notes"><p>Lab 3.1, task 4: participants write this normaliser and count tokens before and after. Apply it at both ends: a normalised index searched with a raw query misses as often as before. Normalise for matching and counting, not for display: the shop page keeps the original spelling. Speech recognisers raise the same question for error rates, at AE-408 depth.</p></aside>
+  <div class="callout warn mt frag"><b>Every rule loses something.</b> <span class="ar">مدرسة</span> (a school) and <span class="ar">مدرسه</span> (his teacher) become one word.</div>
+  <aside class="notes"><p>Before press 1, ask what folding does to the token count. Press 1: the counts. Press 2: what folding cannot do. Press 3: the price. Lab 3.1, task 4: participants write this normaliser and count tokens before and after. Apply it at both ends: a normalised index searched with a raw query misses as often as before. Normalise for matching and counting, not for display: the shop page keeps the original spelling. Speech recognisers raise the same question for error rates, at AE-408 depth.</p></aside>
 </section>
 
 <section class="slide" id="three-bills" data-lo="LO1">
   <div class="kicker">Why you count</div>
   <h2>Three bills are paid in tokens</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>The window</h4><p class="small mb0">2,048 tokens hold about 86 English descriptions or 62 Arabic ones (Lab 3.1).</p></div>
-    <div class="card c-cyan"><h4>The time</h4><p class="small mb0">A generating model writes one token per step: more tokens, more waiting.</p></div>
-    <div class="card c-coral"><h4>The price</h4><p class="small mb0">The whole catalogue: about 47,000 tokens in English, 65,000 in Arabic. 39% more on any per-token price.</p></div>
+    <div class="card c-teal"><h4>The window</h4><p class="small mb0">The <dfn data-term="context window|window">context window</dfn> is the most tokens a model reads at once: 2,048 hold about 86 English descriptions, 62 Arabic.</p></div>
+    <div class="card c-cyan frag"><h4>The time</h4><p class="small mb0">A generating model writes one token per step: more tokens, more waiting.</p></div>
+    <div class="card c-coral frag"><h4>The price</h4><p class="small mb0">The whole catalogue: about 47,000 tokens in English, 65,000 in Arabic. 39% more on any per-token price.</p></div>
   </div>
-  <aside class="notes"><p>The window of 2,048 tokens is the one tomorrow's small model is run with; a runtime given a longer prompt may drop its start without an error, so a script counts tokens before sending. No prices on this slide on purpose: they change monthly. The ratio does not: at an exercise price of SAR 2 per million input tokens the lab prints SAR 0.094 against 0.131 for sending all 2,000 products once. The catalogue totals are estimates: 2,000 times the mean Qwen count of the lab's twelve pairs (47,167 and 65,333).</p></aside>
+  <aside class="notes"><p>The window card is visible: the fixed number of pieces of the map. Press 1: time. Press 2: price; ask for the Arabic total before you press. The window of 2,048 tokens is the one tomorrow's small model is run with (counts from Lab 3.1); a runtime given a longer prompt may drop its start without an error, so a script counts tokens before sending. No prices on this slide on purpose: they change monthly. The ratio does not: at an exercise price of SAR 2 per million input tokens the lab prints SAR 0.094 against 0.131 for sending all 2,000 products once. The catalogue totals are estimates: 2,000 times the mean Qwen count of the lab's twelve pairs (47,167 and 65,333).</p></aside>
 </section>
 
 <section class="slide" id="embedding-and-position" data-lo="LO1">
@@ -141,12 +141,12 @@
   <h2>Each token number becomes a vector, and gets its position added</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>The <b>embedding table</b> has one learnt row per token: a vector of hundreds of numbers</li>
-      <li>A <b>position</b> signal is added: attention alone treats text as a bag of tokens</li>
+      <li>The vector is the token's <dfn data-term="embedding">embedding</dfn>: one learnt row of a table, hundreds of numbers long</li>
+      <li class="frag">A <b>position</b> signal is added: without it, the next station treats text as a bag of tokens</li>
     </ul>
-    <div class="card c-teal"><h4>In numbers</h4><p class="small mb0">Qwen2.5-0.5B: 151,936 rows of 896 numbers, 136 million of its 494 million weights.</p></div>
+    <div class="card c-teal frag"><h4>In numbers</h4><p class="small mb0">Qwen2.5-0.5B: 151,936 rows of 896 numbers, 136 million of its 494 million weights.</p></div>
   </div>
-  <aside class="notes"><p>The numbers are from the model's published configuration: a vocabulary of 151,665 or so entries and a hidden size of 896 (151,936 by 896 is 136 million; the table is slightly larger than the tokeniser's vocabulary). Why position is needed at all is shown in Lab 3.2, task 5: attention by itself treats its input as a bag of tokens. Sources: the Qwen2.5-0.5B model card.</p></aside>
+  <aside class="notes"><p>Press 1: position. Before press 2, ask how many of the model's weights this table holds. Press 2: the numbers, from the model's published configuration: a vocabulary of 151,665 or so entries and a hidden size of 896 (151,936 by 896 is 136 million; the table is slightly larger than the tokeniser's vocabulary). Why position is needed at all is shown in Lab 3.2, task 5: attention by itself treats its input as a bag of tokens. Sources: the Qwen2.5-0.5B model card.</p></aside>
 </section>
 
 <section class="slide" id="check-tokens" data-lo="LO1">
@@ -179,11 +179,11 @@
   <div class="cols cols-2">
     <ul class="bullets">
       <li>"red striped wool <b>rug</b>": the vector of "rug" should learn its colour, pattern and material</li>
-      <li>A convolution looks at fixed neighbours; text needs <b>any</b> position</li>
+      <li class="frag">A convolution looks at fixed neighbours; text needs <b>any</b> position</li>
     </ul>
-    <div class="card c-purple"><h4>One sentence</h4><p class="small mb0">Attention replaces each token's vector by a weighted mean of all tokens' vectors, with weights computed from the tokens.</p></div>
+    <div class="card c-purple frag"><h4>One sentence</h4><p class="small mb0"><dfn>Attention</dfn> replaces each token's vector by a weighted mean of all tokens' vectors, with weights computed from the tokens.</p></div>
   </div>
-  <aside class="notes"><p>Link to Day 2: a convolution also mixes neighbours, with fixed weights per offset. Attention's weights depend on content. Sources: Vaswani et al., Attention Is All You Need (2017).</p></aside>
+  <aside class="notes"><p>Press 1: why Day 2's tool does not do it. Press 2: the name of station 3, in one sentence. Link to Day 2: a convolution also mixes neighbours, with fixed weights per offset. Attention's weights depend on content. Sources: Vaswani et al., Attention Is All You Need (2017).</p></aside>
 </section>
 
 <section class="slide" id="query-key-value" data-lo="LO1">
@@ -191,14 +191,14 @@
   <h2>Every token asks a question, offers a label and carries a content</h2>
   <div class="cols cols-3">
     <div class="card c-teal"><h4>Query</h4><p class="small mb0">What this token is looking for. <code>Q = X @ Wq</code></p></div>
-    <div class="card c-cyan"><h4>Key</h4><p class="small mb0">What this token can be found by. <code>K = X @ Wk</code></p></div>
-    <div class="card c-coral"><h4>Value</h4><p class="small mb0">What this token hands over when it is found. <code>V = X @ Wv</code></p></div>
+    <div class="card c-cyan frag"><h4>Key</h4><p class="small mb0">What this token can be found by. <code>K = X @ Wk</code></p></div>
+    <div class="card c-coral frag"><h4>Value</h4><p class="small mb0">What this token hands over when it is found. <code>V = X @ Wv</code></p></div>
   </div>
   <ul class="bullets mt">
-    <li>Three learnt matrices; the rest of attention has <b>no weights</b></li>
-    <li>Score of token i for token j: query i · key j</li>
+    <li class="frag" data-frag="q">Three learnt matrices; the rest of attention has <b>no weights</b></li>
+    <li class="frag" data-frag="q">Score of token i for token j: query i · key j</li>
   </ul>
-  <aside class="notes"><p>The lab uses five tokens with vectors of 8 numbers and random matrices: the mechanics are the same as in a trained model, the pattern is not meaningful. Say so before someone reads meaning into it.</p></aside>
+  <aside class="notes"><p>Press 1: the key. Press 2: the value. Press 3: where the weights are, and how a score is made. Query, key and value are names for the three views, not new ideas; the search query of this afternoon is another use of the word. The lab uses five tokens with vectors of 8 numbers and random matrices: the mechanics are the same as in a trained model, the pattern is not meaningful. Say so before someone reads meaning into it.</p></aside>
 </section>
 
 <section class="slide" id="four-lines" data-lo="LO1">
@@ -208,13 +208,13 @@
 S = S.masked_fill(future, -inf)     # 2 the causal mask (decoders only)
 A = torch.softmax(S, dim=-1)        # 3 weights: each row adds up to 1
 out = A @ V                         # 4 a weighted mean of the values</code></pre>
-  <div class="callout tip mt"><b>Shapes.</b> Five tokens of 8 numbers: Q, K, V are (5, 8); scores (5, 5); output (5, 8) again.</div>
-  <aside class="notes"><p>These are the four exercises of Lab 3.2, AI-off for the first attempt. Dividing by the square root of d keeps the scores at a steady scale as vectors get longer; without it the softmax saturates and gradients vanish. The lab's function matches the library's to about 1e-7.</p></aside>
+  <div class="callout tip mt frag"><b>Shapes.</b> Five tokens of 8 numbers: Q, K, V are (5, 8); scores (5, 5); output (5, 8) again.</div>
+  <aside class="notes"><p>Before press 1, ask for the shape of the scores and of the output, as on Day 1. Press 1: the shapes. Line 2 is the subject of the next slide. These are the four exercises of Lab 3.2, AI-off for the first attempt. Dividing by the square root of d keeps the scores at a steady scale as vectors get longer; without it the softmax saturates and gradients vanish. The lab's function matches the library's to about 1e-7.</p></aside>
 </section>
 
 <section class="slide" id="causal-mask" data-lo="LO1">
   <div class="kicker">The mask</div>
-  <h2>A decoder may look back, never ahead</h2>
+  <h2>A <dfn>decoder</dfn> may look back, never ahead</h2>
   <div class="cols cols-2">
     <table class="t small">
       <tr><th></th><th class="num">red</th><th class="num">striped</th><th class="num">wool</th><th class="num">rug</th><th class="num">.</th></tr>
@@ -226,41 +226,41 @@ out = A @ V                         # 4 a weighted mean of the values</code></pr
     </table>
     <ul class="bullets">
       <li>Rows look; columns are looked at</li>
-      <li>Scores above the diagonal are set to minus infinity: weight exactly 0</li>
-      <li>In training, the next token is the <b>answer</b>: it must not be visible</li>
+      <li class="frag">The <dfn>causal mask</dfn> sets scores above the diagonal to minus infinity: weight exactly 0</li>
+      <li class="frag">In training, the next token is the <b>answer</b>: it must not be visible</li>
     </ul>
   </div>
-  <aside class="notes"><p>The table is the lab's output with the causal mask (random embeddings: read the zeros, not the values). Without the mask a model trained to predict the next token would learn to copy it and could generate nothing. An encoder has no mask: every token sees the whole text, which is right for understanding and wrong for generating.</p></aside>
+  <aside class="notes"><p>Ask why the upper right half is zero before you press. Press 1: the mask. Press 2: why a model that writes needs it. The table is the lab's output with the causal mask (random embeddings: read the zeros, not the values). Without the mask a model trained to predict the next token would learn to copy it and could generate nothing. An encoder has no mask: every token sees the whole text, which is right for understanding and wrong for generating.</p></aside>
 </section>
 
 
 <section class="slide" id="block-and-stack" data-lo="LO1">
   <div class="kicker">From one layer to a model</div>
-  <h2>A transformer repeats one block many times</h2>
+  <h2>A <dfn>transformer</dfn> repeats one block many times</h2>
   <div class="flow">
     <div class="step c-purple"><b>Attention</b>several heads side by side: tokens exchange information</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>Feed-forward</b>a small two-layer network on each token by itself</div>
-    <div class="arrow">→</div>
-    <div class="step c-teal"><b>Repeat</b>24 blocks in Qwen2.5-0.5B</div>
+    <div class="arrow frag" data-frag="f">→</div>
+    <div class="step c-cyan frag" data-frag="f"><b>Feed-forward</b>a small two-layer network on each token by itself</div>
+    <div class="arrow frag" data-frag="r">→</div>
+    <div class="step c-teal frag" data-frag="r"><b>Repeat</b>24 blocks in Qwen2.5-0.5B</div>
   </div>
   <ul class="bullets mt">
     <li><b>Heads</b>: parts of the vector attend separately, so a token can look for several things</li>
-    <li>Skip connections and normalisation, as in ResNet: depth that still trains</li>
-    <li>Attention's cost grows with the <b>square</b> of the number of tokens</li>
+    <li class="frag" data-frag="r">Skip connections and rescaling layers, as in ResNet: depth that still trains</li>
+    <li class="frag">Attention's cost grows with the <b>square</b> of the number of tokens</li>
   </ul>
-  <aside class="notes"><p>24 blocks and 14 heads are in the published configuration of Qwen2.5-0.5B. The feed-forward part is the two-layer network of Day 1, applied to each token. Nobody implements a full block in this course: the lab stops at the four lines, which are the part that is new.</p></aside>
+  <aside class="notes"><p>Attention and its heads are visible. Say that these heads are not Day 2's head, a model's last layer: the word has two uses. Press 1: the feed-forward part. Press 2: the repeat, and what keeps a deep stack trainable. Before press 3, ask what doubling the tokens does to attention's cost. Press 3: four times. 24 blocks and 14 heads are in the published configuration of Qwen2.5-0.5B. The feed-forward part is the two-layer network of Day 1, applied to each token. Nobody implements a full block in this course: the lab stops at the four lines, which are the part that is new.</p></aside>
 </section>
 
 <section class="slide" id="three-architectures" data-lo="LO1 LO7">
-  <div class="kicker">Three shapes of transformer</div>
-  <h2>Encoder, decoder, or both: the mask decides what the model is for</h2>
+  <div class="kicker">Three shapes</div>
+  <h2>The mask decides what a transformer is for</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Encoder</h4><p class="small mb0">No mask: every token sees the whole text. For classifying and <b>embedding</b>. This afternoon.</p></div>
-    <div class="card c-coral"><h4>Decoder</h4><p class="small mb0">Causal mask: each token sees the past. For <b>generating</b>. Tomorrow, and every chat assistant.</p></div>
-    <div class="card c-purple"><h4>Encoder-decoder</h4><p class="small mb0">An encoder reads; a decoder writes while attending to it. For translation.</p></div>
+    <div class="card c-teal"><h4>Encoder</h4><p class="small mb0">An <dfn>encoder</dfn> has no mask: every token sees the whole text. For classifying and <b>embedding</b>. This afternoon.</p></div>
+    <div class="card c-coral frag"><h4>Decoder</h4><p class="small mb0">Causal mask: each token sees the past. For <b>generating</b>. Tomorrow, and every chat assistant.</p></div>
+    <div class="card c-purple frag"><h4>Encoder-decoder</h4><p class="small mb0">An encoder reads; a decoder writes while attending to it. For translation.</p></div>
   </div>
-  <aside class="notes"><p>This slide is the first row of Day 4's model-choice table: the family follows from the task. The e5 model of Labs 3.3 and 3.4 is an encoder of 118 million weights; the Qwen model of Day 4 is a decoder of 494 million.</p></aside>
+  <aside class="notes"><p>Press 1: the decoder of the last slides. Press 2: both together. This slide is the first row of Day 4's model-choice table: the family follows from the task. The e5 model of Labs 3.3 and 3.4 is an encoder of 118 million weights; the Qwen model of Day 4 is a decoder of 494 million.</p></aside>
 </section>
 
 <section class="slide" id="check-attention" data-lo="LO1">
@@ -276,7 +276,7 @@ out = A @ V                         # 4 a weighted mean of the values</code></pr
     </div>
     <div class="callout tip why"><b>Why.</b> Without the mask the answer is in the input: the model learns to copy the next token, which does not exist when it generates.</div>
   </div>
-  <aside class="notes"><p>Answer: the last option. Connect to Day 1: a loss that is too good too fast is a fault to investigate, like a loss that does not fall. AE-201 called the same thing a leak.</p></aside>
+  <aside class="notes"><p>Answer: the last option. Connect to Day 1: a loss that is too good too fast is a fault to investigate, like a loss that does not fall. It is a leak: the answer is in the input (depth on leaks in AE-201).</p></aside>
 </section>
 
 <section class="slide lab" id="lab-3-2" data-auto="lab" data-lab="3.2">
@@ -288,52 +288,52 @@ out = A @ V                         # 4 a weighted mean of the values</code></pr
 <section class="slide section" id="s3" data-auto="section" data-session="3"></section>
 
 <section class="slide" id="one-vector-per-text" data-lo="LO5">
-  <div class="kicker">Sentence embeddings</div>
-  <h2>An embedding model turns a whole text into one vector</h2>
+  <div class="kicker">One vector per text</div>
+  <h2>An embedding model turns a whole text into one vector, its <dfn>sentence embedding</dfn></h2>
   <div class="flow">
     <div class="step c-teal"><b>Text</b>a description or a query</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>Encoder</b>one vector per token</div>
-    <div class="arrow">→</div>
-    <div class="step c-purple"><b>Pool</b>the mean over the tokens</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>One vector</b>384 numbers, scaled to length 1</div>
+    <div class="arrow frag" data-frag="e">→</div>
+    <div class="step c-cyan frag" data-frag="e"><b>Encoder</b>one vector per token</div>
+    <div class="arrow frag" data-frag="p">→</div>
+    <div class="step c-purple frag" data-frag="p"><b>Pool</b>the mean over the tokens</div>
+    <div class="arrow frag" data-frag="o">→</div>
+    <div class="step c-coral frag" data-frag="o"><b>One vector</b>384 numbers, scaled to length 1</div>
   </div>
   <ul class="bullets mt">
-    <li>Trained on pairs that belong together (a question and its answer): <b>pulled together, others pushed apart</b></li>
-    <li>Similar meanings lie close; you search by distance</li>
+    <li class="frag" data-frag="t">Trained on pairs that belong together (a question and its answer): <b>pulled together, others pushed apart</b></li>
+    <li class="frag" data-frag="t">Similar meanings lie close; you search by distance</li>
   </ul>
-  <aside class="notes"><p>The lab's model is multilingual-e5-small: an encoder of 118 million weights, 384 numbers per text, MIT licence, trained on text pairs in about 100 languages. It expects the word "query: " before a query and "passage: " before a document; the helper adds them. Sources: Wang et al., Multilingual E5 Text Embeddings (2024); the model card.</p></aside>
+  <aside class="notes"><p>Presses 1 to 3: the encoder of this morning, the mean, the one vector. Press 4: how it was trained, and what that buys. The lab's model is multilingual-e5-small: an encoder of 118 million weights, 384 numbers per text, MIT licence, trained on text pairs in about 100 languages. It expects the word "query: " before a query and "passage: " before a document; the helper adds them. Sources: Wang et al., Multilingual E5 Text Embeddings (2024); the model card.</p></aside>
 </section>
 
 <section class="slide" id="cosine-similarity" data-lo="LO5">
   <div class="kicker">Similarity</div>
-  <h2>Cosine similarity compares directions, not lengths</h2>
+  <h2><dfn>Cosine similarity</dfn> compares directions, not lengths</h2>
   <div class="cols cols-2">
     <ul class="bullets">
       <li><code>cos(a, b) = a · b / (|a| |b|)</code>: 1 for the same direction, 0 for a right angle</li>
-      <li>For vectors of length 1 it is the <b>dot product</b>: one matrix product scores every description</li>
+      <li class="frag">For vectors of length 1 it is the <b>dot product</b>: one matrix product scores every description</li>
     </ul>
     <pre class="code"><code class="language-python">D = U.embed(texts, "passage: ")  # (4000, 384)
 q = U.embed([query])[0]          # (384,)
 sims = D @ q                     # (4000,)
 top = np.argsort(-sims)[:5]</code></pre>
   </div>
-  <aside class="notes"><p>The four lines are the whole brute-force search of Lab 3.3. The chain rule and the dot product come from FN-103; nothing here is new mathematics.</p></aside>
+  <aside class="notes"><p>Press 1: why the vectors were scaled to length 1. The four lines are the whole brute-force search of Lab 3.3. Nothing here is new mathematics: a dot product and two lengths (depth in FN-103).</p></aside>
 </section>
 
 <section class="slide" id="similarities-are-a-ranking" data-lo="LO5">
-  <div class="kicker">What the lab measured</div>
+  <div class="kicker">Similarity, measured</div>
   <h2>Read similarities as a ranking, not as a scale</h2>
   <table class="t">
     <tr><th>Compared with "a red striped rug"</th><th class="num">Cosine similarity</th></tr>
     <tr><td>Its Arabic translation, <span class="ar">سجادة مخططة باللون الأحمر</span></td><td class="num">0.87</td></tr>
-    <tr><td>An English paraphrase, "a crimson carpet with lines"</td><td class="num">0.83</td></tr>
-    <tr><td>Another product, "a blue dotted shawl"</td><td class="num">0.79</td></tr>
-    <tr class="hl"><td>An unrelated question, "how do I return an order?"</td><td class="num">0.78</td></tr>
+    <tr class="frag" data-frag="r"><td>An English paraphrase, "a crimson carpet with lines"</td><td class="num">0.83</td></tr>
+    <tr class="frag" data-frag="r"><td>Another product, "a blue dotted shawl"</td><td class="num">0.79</td></tr>
+    <tr class="hl frag"><td>An unrelated question, "how do I return an order?"</td><td class="num">0.78</td></tr>
   </table>
-  <div class="callout warn mt"><b>What goes wrong.</b> A threshold such as "similar above 0.7" copied from another model. Here everything is above 0.7; the whole ranking happens between 0.76 and 0.90.</div>
-  <aside class="notes"><p>Lab 3.3, task 1. The order is right: translation, paraphrase, other product, unrelated. The scale is compressed, which is a known property of this model family. A threshold must be chosen from your own data, for your own model.</p></aside>
+  <div class="callout warn mt frag"><b>What goes wrong.</b> A cut-off such as "similar above 0.7" copied from another model. Here everything is above 0.7; the whole ranking happens between 0.76 and 0.90.</div>
+  <aside class="notes"><p>Press 1: the paraphrase and another product. Before press 2, ask for the similarity of an unrelated question. Press 2: 0.78. Press 3: the consequence. Lab 3.3, task 1. The order is right: translation, paraphrase, other product, unrelated. The scale is compressed, which is a known property of this model family. A cut-off must be chosen from your own data, for your own model.</p></aside>
 </section>
 
 <section class="slide" id="brute-force-and-indexes" data-lo="LO5">
@@ -341,22 +341,22 @@ top = np.argsort(-sims)[:5]</code></pre>
   <h2>Brute force is exact and enough for thousands; an index trades exactness for speed</h2>
   <div class="cols cols-2">
     <div class="card c-teal"><h4>Brute force</h4><p class="small mb0">Compare the query with every vector. Exact; 4,000 take under a millisecond.</p></div>
-    <div class="card c-cyan"><h4>An approximate index</h4><p class="small mb0">A query visits only some vectors (FAISS is one example). Needed from millions; it may miss a neighbour.</p></div>
+    <div class="card c-cyan frag"><h4>An approximate index</h4><p class="small mb0">A query visits only some vectors (FAISS is one example). Needed from millions; it may miss a neighbour.</p></div>
   </div>
-  <div class="callout tip mt"><b>Start exact.</b> Measure quality with brute force first. Then an index has something to be compared with.</div>
-  <aside class="notes"><p>The lab's stretch item times the search and extrapolates to a million descriptions. Vector databases, chunking and grounded answers built on retrieval belong to AE-203 and AE-302; this course stops at the search itself and its measurement.</p></aside>
+  <div class="callout tip mt frag"><b>Start exact.</b> Measure quality with brute force first. Then an index has something to be compared with.</div>
+  <aside class="notes"><p>Press 1: the index, for when exact is too slow. Press 2: the order of work. The lab's stretch item times the search and extrapolates to a million descriptions. Vector databases, chunking and grounded answers built on retrieval belong to AE-203 and AE-302; this course stops at the search itself and its measurement.</p></aside>
 </section>
 
 <section class="slide" id="recall-at-k" data-lo="LO5">
   <div class="kicker">The measure</div>
-  <h2>Recall at 5: of what should come back, how much is in the first five?</h2>
+  <h2>Of what should come back, how much is in the first five?</h2>
   <div class="cols cols-2">
     <ul class="bullets">
       <li>The shop's team wrote 50 queries and marked the <b>relevant</b> descriptions</li>
-      <li>Two products match each query, each in two languages: <b>four</b> relevant descriptions</li>
-      <li>Recall at 5 = relevant in the first five ÷ 4, averaged over queries</li>
+      <li class="frag" data-frag="k">Two products per query, each in two languages: <b>four</b> relevant descriptions</li>
+      <li class="frag" data-frag="k"><dfn data-term="recall at 5|recall at k">Recall at 5</dfn> = relevant in the first five ÷ 4, averaged over queries</li>
     </ul>
-    <div class="trace s">
+    <div class="trace s frag">
       <div class="ev user"><b>query</b>red wavy table runner</div>
       <div class="ev final"><b>1 ✓</b>This table runner is wavy and red. Material: camel hair.</div>
       <div class="ev final"><b>2 ✓</b>Wavy table runner made of linen. Colour: red.</div>
@@ -364,23 +364,23 @@ top = np.argsort(-sims)[:5]</code></pre>
       <div class="ev result"><b>4</b>Wool table runner with a wavy design in white.</div>
     </div>
   </div>
-  <aside class="notes"><p>The trace is the first query of the lab: two of four relevant descriptions found, recall 0.5. Ask what is missing: the two Arabic descriptions of the same two products. Hold that; it is the subject of session 4. Why five: it is what fits on the first screen of a phone.</p></aside>
+  <aside class="notes"><p>Recall and precision were recapped on Day 2, with the confusion matrix; for search, the relevant items are descriptions. Press 1: how recall is counted for search. Press 2: the first query of the lab; ask for its recall at 5 before you say it: two of four relevant descriptions found, 0.5. Ask what is missing: the two Arabic descriptions of the same two products. Hold that; it is the subject of session 4. Why five: it is what fits on the first screen of a phone.</p></aside>
 </section>
 
 <section class="slide" id="recall-result" data-lo="LO5">
-  <div class="kicker">What the lab measured</div>
-  <h2>Recall at 5 is 0.23: better than keywords, and not good</h2>
+  <div class="kicker">Search, measured</div>
+  <h2>Embeddings against keywords, on 50 labelled queries</h2>
   <table class="t">
     <tr><th>Recall at 5</th><th class="num">All 50</th><th class="num">English (20)</th><th class="num">Arabic (20)</th><th class="num">Mixed (10)</th></tr>
     <tr><td>Keywords (the simpler alternative)</td><td class="num">0.175</td><td class="num">0.263</td><td class="num">0.113</td><td class="num">0.125</td></tr>
-    <tr class="hl"><td>Embeddings</td><td class="num">0.225</td><td class="num">0.300</td><td class="num">0.188</td><td class="num">0.150</td></tr>
+    <tr class="hl frag"><td>Embeddings</td><td class="num">0.225</td><td class="num">0.300</td><td class="num">0.188</td><td class="num">0.150</td></tr>
   </table>
   <ul class="bullets mt">
-    <li>Embeddings better on 15 queries, keywords on 4, equal on 31</li>
-    <li>21 of 50 queries find nothing relevant in the first five</li>
+    <li class="frag">Embeddings better on 15 queries, keywords on 4, equal on 31</li>
+    <li class="frag">21 of 50 queries find nothing relevant in the first five: better than keywords, and not good</li>
   </ul>
 
-  <aside class="notes"><p>Lab 3.3, tasks 3 and 4. Do not soften it: a small multilingual model on a catalogue of near-identical descriptions is a hard case, and the low number is what makes the next session worth having. Keywords do well where the query uses the catalogue's own English words.</p></aside>
+  <aside class="notes"><p>The keyword row is visible. Before press 1, ask what the embeddings will reach. Press 1: 0.225. Press 2: query by query. Press 3: the verdict. Lab 3.3, tasks 3 and 4. Do not soften it: a small multilingual model on a catalogue of near-identical descriptions is a hard case, and the low number is what makes the next session worth having. Keywords do well where the query uses the catalogue's own English words.</p></aside>
 </section>
 
 <section class="slide" id="check-recall" data-lo="LO5">
@@ -396,7 +396,7 @@ top = np.argsort(-sims)[:5]</code></pre>
     </div>
     <div class="callout tip why"><b>Why.</b> Recall divides by what should come back. Dividing by what did come back is precision.</div>
   </div>
-  <aside class="notes"><p>Answer: 0.5. AE-201 taught precision and recall for classifiers; for search the same two words apply to the first k results. The third option describes another common measure, the hit rate; say its name so nobody confuses the two in a README.</p></aside>
+  <aside class="notes"><p>Answer: 0.5. For search, the two words of the recap apply to the first k results. The third option describes another common measure, the hit rate; say its name so nobody confuses the two in a README.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-3-3" data-auto="lab" data-lab="3.3">
@@ -412,56 +412,56 @@ top = np.argsort(-sims)[:5]</code></pre>
   <h2>A low number is a question: split it until it answers</h2>
   <div class="flow">
     <div class="step c-teal"><b>1 · Split</b>by query language, by how the query is worded</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>2 · Look</b>at what came back for the failed queries</div>
-    <div class="arrow">→</div>
-    <div class="step c-purple"><b>3 · Name</b>a likely cause for each kind of failure</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>4 · Try</b>one small fix per cause, and measure it</div>
+    <div class="arrow frag" data-frag="l">→</div>
+    <div class="step c-cyan frag" data-frag="l"><b>2 · Look</b>at what came back for the failed queries</div>
+    <div class="arrow frag" data-frag="n">→</div>
+    <div class="step c-purple frag" data-frag="n"><b>3 · Name</b>a likely cause for each kind of failure</div>
+    <div class="arrow frag" data-frag="t">→</div>
+    <div class="step c-coral frag" data-frag="t"><b>4 · Try</b>one small fix per cause, and measure it</div>
   </div>
-  <div class="callout note mt"><b>Mind the group sizes.</b> 20, 20 and 10 queries: one query is 5 or 10 points of its group.</div>
-  <aside class="notes"><p>The same method as yesterday's confident errors, for search. The evidence of this outcome is recall at 5 for Arabic, English and mixed queries with three failure cases and a likely cause for each.</p></aside>
+  <div class="callout note mt frag"><b>Mind the group sizes.</b> 20, 20 and 10 queries: one query is 5 or 10 points of its group.</div>
+  <aside class="notes"><p>Ask the room for each next step before you press. Presses 1 to 3: look, name, try. Press 4: the group sizes. The same method as yesterday's confident errors, for search. The evidence of this outcome is recall at 5 for Arabic, English and mixed queries with three failure cases and a likely cause for each.</p></aside>
 </section>
 
 <section class="slide" id="language-wall" data-lo="LO5">
-  <div class="kicker">What the lab measured</div>
-  <h2>The search never crossed from one language to the other</h2>
+  <div class="kicker">Split by language</div>
+  <h2>Does the search cross from one language to the other?</h2>
   <div class="cols cols-3">
-    <div class="stat center"><div class="big">100%</div><div class="lbl">of the top-5 results are in the query's own language</div></div>
-    <div class="stat center"><div class="big">0.47</div><div class="lbl">of the same-language relevant descriptions were found</div></div>
-    <div class="stat center"><div class="big">0.00</div><div class="lbl">of the other-language relevant descriptions were found</div></div>
+    <div class="stat center frag"><div class="big">100%</div><div class="lbl">of the top-5 results are in the query's own language</div></div>
+    <div class="stat center frag" data-frag="f"><div class="big">0.47</div><div class="lbl">of the same-language relevant descriptions were found</div></div>
+    <div class="stat center frag" data-frag="f"><div class="big">0.00</div><div class="lbl">of the other-language relevant descriptions were found</div></div>
   </div>
   <ul class="bullets mt">
-    <li>The best other-language match sits at a median rank of <b>1,988 of 4,000</b></li>
-    <li>Half the relevant descriptions are behind a wall: recall at 5 cannot pass 0.5</li>
+    <li class="frag" data-frag="w">The best other-language match sits at a median rank of <b>1,988 of 4,000</b></li>
+    <li class="frag" data-frag="w">Half the relevant descriptions are behind a wall: recall at 5 cannot pass 0.5</li>
   </ul>
-  <aside class="notes"><p>Lab 3.4, task 2, on the 40 English and Arabic queries. The model is multilingual: a sentence and its translation were the closest pair on the six-sentence slide. But in a catalogue where thousands of descriptions differ by one or two words, the language of a text outweighs the attributes it mentions. A model card's "supports 100 languages" did not tell you this; 50 labelled queries did.</p></aside>
+  <aside class="notes"><p>Ask the room for a guess before each press. Press 1: never. Press 2: what was found on each side. Press 3: the wall. Lab 3.4, task 2, on the 40 English and Arabic queries. The model is multilingual: a sentence and its translation were the closest pair on the six-sentence slide. But in a catalogue where thousands of descriptions differ by one or two words, the language of a text outweighs the attributes it mentions. A model card's "supports 100 languages" did not tell you this; 50 labelled queries did.</p></aside>
 </section>
 
 <section class="slide" id="two-fixes" data-lo="LO5">
   <div class="kicker">Two fixes, both measured</div>
-  <h2>The fix that worked used a fact the catalogue already had</h2>
+  <h2>Which fix gets past the wall?</h2>
   <table class="t">
     <tr><th>Recall at 5</th><th class="num">All 50</th><th class="num">English</th><th class="num">Arabic</th><th class="num">Mixed</th></tr>
     <tr><td>Plain search</td><td class="num">0.225</td><td class="num">0.300</td><td class="num">0.188</td><td class="num">0.150</td></tr>
-    <tr><td>A: three results from the query's language, two from the other</td><td class="num">0.210</td><td class="num">0.300</td><td class="num">0.150</td><td class="num">0.150</td></tr>
-    <tr class="hl"><td>B: after each result, add the same product's other description</td><td class="num">0.335</td><td class="num">0.475</td><td class="num">0.250</td><td class="num">0.225</td></tr>
+    <tr><td>A: three results from the query's language, two from the other</td><td class="num frag" data-frag="a">0.210</td><td class="num frag" data-frag="a">0.300</td><td class="num frag" data-frag="a">0.150</td><td class="num frag" data-frag="a">0.150</td></tr>
+    <tr class="hl"><td>B: after each result, add the same product's other description</td><td class="num frag" data-frag="b">0.335</td><td class="num frag" data-frag="b">0.475</td><td class="num frag" data-frag="b">0.250</td><td class="num frag" data-frag="b">0.225</td></tr>
   </table>
-  <div class="callout tip mt"><b>Fix A asked the model to cross the wall and it could not.</b> Fix B did not ask: the catalogue knows which two descriptions are one product.</div>
-  <aside class="notes"><p>Lab 3.4, task 3. Fix A fails because the right description is not among the other language's best two either: cross-language matching finds the right kind of product, not the right pattern and colour. Fix B raises recall by half and still leaves 25 of 50 queries with nothing relevant: those are the failure cases of task 4. The general lesson: before reaching for a larger model, use the structure you already own.</p></aside>
+  <div class="callout tip mt frag"><b>Fix A asked the model to cross the wall and it could not.</b> Fix B used a fact the catalogue already had: which two descriptions are one product.</div>
+  <aside class="notes"><p>The two fixes are visible, their numbers are not. Ask which one works. Press 1: fix A. Press 2: fix B. Press 3: why. Lab 3.4, task 3. Fix A fails because the right description is not among the other language's best two either: cross-language matching finds the right kind of product, not the right pattern and colour. Fix B raises recall by half and still leaves 25 of 50 queries with nothing relevant: those are the failure cases of task 4. The general lesson: before reaching for a larger model, use the structure you already own.</p></aside>
 </section>
 
 <section class="slide" id="how-queries-fail" data-lo="LO5">
   <div class="kicker">Reading the failures</div>
-  <h2>The remaining failures are gaps between how customers write and how the catalogue is written</h2>
+  <h2>The remaining failures: customers write unlike the catalogue</h2>
   <table class="t small">
     <tr><th>Query</th><th>What came back</th><th>Likely cause</th></tr>
-    <tr><td>I am looking for a indigo pillow cover with a zigzag design</td><td>Cushion covers with dots and triangles, other colours</td><td>Synonyms: the catalogue says "chevron" and "blue"</td></tr>
-    <tr><td class="ar">ودي بجزدان بنقاط أخضر زينة</td><td>Green wall hangings, belts and blankets</td><td>A dialect word for the product; only the colour matched</td></tr>
-    <tr><td>abgha salla mu3ayyanat aswad</td><td>Shawls in other patterns and colours</td><td>Arabizi: Arabic in Latin letters and digits</td></tr>
-    <tr><td class="ar">أبحث عن فاصل كتاب بنقشة النجوم لونها أحمر</td><td>Star-patterned bookmarks in orange and black</td><td>Wrong attribute: right product and pattern, another colour</td></tr>
+    <tr><td>I am looking for a indigo pillow cover with a zigzag design</td><td>Cushion covers with dots and triangles, other colours</td><td class="frag">Synonyms: the catalogue says "chevron" and "blue"</td></tr>
+    <tr><td class="ar">ودي بجزدان بنقاط أخضر زينة</td><td>Green wall hangings, belts and blankets</td><td class="frag">A dialect word for the product; only the colour matched</td></tr>
+    <tr><td>abgha salla mu3ayyanat aswad</td><td>Shawls in other patterns and colours</td><td class="frag">Arabizi: Arabic in Latin letters and digits</td></tr>
+    <tr><td class="ar">أبحث عن فاصل كتاب بنقشة النجوم لونها أحمر</td><td>Star-patterned bookmarks in orange and black</td><td class="frag">Wrong attribute: right product and pattern, another colour</td></tr>
   </table>
-  <aside class="notes"><p>Four of the 25 queries that still fail after fix B, from the lab's listing. The second query is Gulf dialect for "I would like a nice green dotted pouch". Each cause suggests a different small fix: expand queries with the catalogue's own words; a table from dialect words to catalogue words built from the shop's search log; transliterate Latin-script Arabic before embedding; filter on structured attributes (colour is a column, it need not be guessed from a vector).</p></aside>
+  <aside class="notes"><p>The cause column starts empty: ask for each row before you press. Presses 1 to 4: one cause each. Four of the 25 queries that still fail after fix B, from the lab's listing. The second query is Gulf dialect for "I would like a nice green dotted pouch". Each cause suggests a different small fix: expand queries with the catalogue's own words; a table from dialect words to catalogue words built from the shop's search log; transliterate Latin-script Arabic before embedding; filter on structured attributes (colour is a column, it need not be guessed from a vector).</p></aside>
 </section>
 
 <section class="slide" id="multilingual-is-uneven" data-lo="LO5">
@@ -469,12 +469,12 @@ top = np.argsort(-sims)[:5]</code></pre>
   <h2>"Multilingual" is a claim to test on your own languages and your own text</h2>
   <ul class="bullets">
     <li>Quality follows how much text of a language was in training</li>
-    <li>Standard Arabic is covered far better than <b>dialects</b>; <b>Arabizi</b> and <b>code-switching</b> are rarer still</li>
-    <li>Spellings vary: normalise the catalogue and the query alike, then measure</li>
-    <li>Report results <b>per language</b>; an average hides the group served worst</li>
+    <li class="frag">Standard Arabic is covered far better than <b>dialects</b>; <b>Arabizi</b> and <b>mixed-language queries</b> are rarer still</li>
+    <li class="frag" data-frag="m">Spellings vary: normalise the catalogue and the query alike, then measure</li>
+    <li class="frag" data-frag="m">Report results <b>per language</b>; an average hides the group served worst</li>
   </ul>
-  <div class="callout note mt"><b>Responsible use.</b> A service that works worse in one language treats its users unequally. Measure it per language, in the README.</div>
-  <aside class="notes"><p>The entry's responsible-use line asks participants to probe for different quality in Arabic and in English; tomorrow's Lab 4.1 table is English only, and says so among its limits. The SDAIA Principles of AI Ethics are the national reference to cite for fairness; do not paraphrase their text on a slide, point to the document.</p></aside>
+  <div class="callout note mt frag"><b>Responsible use.</b> A service that works worse in one language treats its users unequally.</div>
+  <aside class="notes"><p>Press 1: what is rare in training. Press 2: the two habits. Press 3: why it matters beyond the numbers; it goes in the README, per language. The entry's responsible-use line asks participants to probe for different quality in Arabic and in English; tomorrow's Lab 4.1 table is English only, and says so among its limits. The SDAIA Principles of AI Ethics are the national reference to cite for fairness; do not paraphrase their text on a slide, point to the document.</p></aside>
 </section>
 
 <section class="slide" id="what-to-write-down" data-lo="LO5">
@@ -483,13 +483,13 @@ top = np.argsort(-sims)[:5]</code></pre>
   <div class="cols cols-2">
     <ol class="bullets">
       <li><b>The query</b>, as the customer wrote it</li>
-      <li><b>What came back</b>, in your words</li>
-      <li><b>A likely cause</b>: say "likely", you have not proven it</li>
-      <li><b>One fix to try</b>, small enough to measure</li>
+      <li class="frag"><b>What came back</b>, in your words</li>
+      <li class="frag" data-frag="c"><b>A likely cause</b>: say "likely", you have not proven it</li>
+      <li class="frag"><b>One fix to try</b>, small enough to measure</li>
     </ol>
-    <div class="card c-teal"><h4>Why "likely"</h4><p class="small mb0">One query proves no cause. The fix is the experiment: if recall rises on that kind of query, the cause was right.</p></div>
+    <div class="card c-teal frag" data-frag="c"><h4>Why "likely"</h4><p class="small mb0">One query proves no cause. The fix is the experiment: if recall rises on that kind of query, the cause was right.</p></div>
   </div>
-  <aside class="notes"><p>This is the format of Lab 3.4, task 4, and of the capstone README for the search option. Three cases with three different causes: the check in the notebook enforces that.</p></aside>
+  <aside class="notes"><p>Ask the room for the next part before each press. Press 2 shows the cause with the reason for the word "likely". This is the format of Lab 3.4, task 4, and of the capstone README for the search option. Three cases with three different causes: the check in the notebook enforces that.</p></aside>
 </section>
 
 <section class="slide" id="check-wall" data-lo="LO5">
@@ -516,16 +516,16 @@ top = np.argsort(-sims)[:5]</code></pre>
   <div class="kicker">Day 3 · wrap-up</div>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Count and normalise</h4><p class="small mb0">Window, time and price are paid in tokens; Arabic costs 1.2 to 3 times more. Fold spellings at both ends.</p></div>
-    <div class="card c-coral"><h4>Attention is four lines</h4><p class="small mb0">Scores, mask, softmax, weighted mean. The mask makes a decoder; the position signal gives it order.</p></div>
-    <div class="card c-purple"><h4>Measure search per language</h4><p class="small mb0">0.23 overall hid a wall between two languages. A baseline, a split and three failure cases found it.</p></div>
+    <div class="card c-teal frag"><h4>Count and normalise</h4><p class="small mb0">Window, time and price are paid in tokens; Arabic costs 1.2 to 3 times more. Fold spellings at both ends.</p></div>
+    <div class="card c-coral frag"><h4>Attention is four lines</h4><p class="small mb0">Scores, mask, softmax, weighted mean. The mask makes a decoder; the position signal gives it order.</p></div>
+    <div class="card c-purple frag"><h4>Measure search per language</h4><p class="small mb0">0.23 overall hid a wall between two languages. A baseline, a split and three failure cases found it.</p></div>
   </div>
-  <aside class="notes"><p>Return to the five-station map: stations 1 to 3 are done. Ask one participant to explain station 3 to the room in two sentences.</p></aside>
+  <aside class="notes"><p>Presses 1 to 3: one card per part of the day. Return to the five-station map: stations 1 to 3 are done, and each now has its name. Ask one participant to explain station 3 to the room in two sentences.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Next</div>
-  <h2>Day 4: Generation and model choice</h2>
-  <p class="lead">Stations 4 and 5: scores over the vocabulary, and how one token is chosen. Then what tuning adds, output heads and thresholds, and a model choice made from this week's measurements.</p>
+  <h2>Day 4: <span data-noterm>Generation and model choice</span></h2>
+  <p class="lead">Stations 4 and 5: scores over the vocabulary, and how one token is chosen. Then further training, other heads, and a model choice from this week's measurements.</p>
   <aside class="notes"><p>For tomorrow: the labs read supplied logged runs of a small open-weight model. Whoever wants live generations opens the notebooks in Colab, where the model (about 1 GB) loads in the notebook's runtime, or sets a key for a free hosted endpoint. Nothing needs to be downloaded to a laptop.</p></aside>
 </section>
