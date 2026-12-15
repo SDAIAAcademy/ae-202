@@ -1,5 +1,5 @@
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>The last teaching day. Yesterday stopped at station 3 of the five-station map; today is stations 4 and 5, then what tuning adds, where a small language model fails, and a model choice made from the week's own measurements. Every lab reads supplied logged runs of two small open-weight models, so nobody downloads a model to a laptop. Ask the room: who has changed a temperature setting before, and what did they expect it to do? Keep the answers for session 1.</p></aside>
+  <aside class="notes"><p>The last teaching day. Yesterday stopped at station 3 of the five-station map; today is stations 4 and 5, then what tuning adds, the output heads and thresholds that end every network of the week, and a model choice made from the week's own measurements. Labs 4.1 and 4.2 read supplied logged runs of two small open-weight models, so nobody downloads a language model to a laptop; Lab 4.3 reuses the ResNet-18 weights fetched in Lab 2.2. Ask the room: who has changed a temperature setting before, and what did they expect it to do? Keep the answers for session 1.</p></aside>
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda"></section>
@@ -68,15 +68,15 @@
         <div class="row"><span>"</span><div class="bar c-cyan" style="--w:43%"></div><span class="val">0.128</span></div>
         <div class="row"><span>Explore</span><div class="bar c-purple" style="--w:33%"></div><span class="val">0.098</span></div>
       </div>
-      <p class="small muted mt">At temperature 1, for "coasters, check, blue, cotton".</p>
+      <p class="small muted mt">Temperature 1, shared among the 200 kept.</p>
     </div>
     <ul class="bullets">
       <li>The <b>softmax</b> turns scores into probabilities</li>
-      <li>The 200 most likely hold 0.92; the other 151,736 share the rest</li>
+      <li>The lab keeps the 200 most likely: 0.92 of the whole</li>
       <li>That long, thin <b>tail</b> is what the settings act on</li>
     </ul>
   </div>
-  <aside class="notes"><p>Lab 4.1, the setup cell and task 1: a real next-token distribution saved from the model, the 200 highest scores of 151,936. "Co" is the start of "Coasters". The quotation mark and "Explore" are other ways a product line can open. Nothing in this distribution is wrong; a choice has to be made.</p></aside>
+  <aside class="notes"><p>Lab 4.1, the setup cell and task 1: a real next-token distribution saved from the model for "coasters, check, blue, cotton", the 200 highest scores of 151,936. "Co" is the start of "Coasters". The quotation mark and "Explore" are other ways a product line can open. Nothing in this distribution is wrong; a choice has to be made. Every probability on this slide and the next two is computed over these 200 scores, shared again to sum to 1: on the full vocabulary "Co" has 0.27 at temperature 1, not 0.296. The orders and the shapes hold; the exact values are those of the 200.</p></aside>
 </section>
 
 
@@ -93,14 +93,14 @@ p = np.exp(z) / np.exp(z).sum()</code></pre>
       </ul>
     </div>
     <table class="t small">
-      <tr><th class="num">Temperature</th><th class="num">First token</th><th class="num">Tokens holding 90%</th></tr>
+      <tr><th class="num">Temperature</th><th class="num">First token</th><th class="num">Of the 200: tokens for 90%</th></tr>
       <tr><td class="num">0.2</td><td class="num">0.981</td><td class="num">1</td></tr>
       <tr><td class="num">0.7</td><td class="num">0.529</td><td class="num">8</td></tr>
       <tr><td class="num">1.0</td><td class="num">0.296</td><td class="num">53</td></tr>
       <tr class="hl"><td class="num">1.5</td><td class="num">0.119</td><td class="num">126</td></tr>
     </table>
   </div>
-  <aside class="notes"><p>Lab 4.1, task 1: the participant writes these two lines and gets this table. Read the last column aloud: at 0.2 one token holds 90% of the probability, at 1.5 it takes 126. Subtracting the maximum changes nothing in the result and keeps the exponential from overflowing; FN-103 covered the softmax.</p></aside>
+  <aside class="notes"><p>Lab 4.1, task 1: the participant writes these two lines and gets this table. Read the last column aloud: at 0.2 one token holds 90% of the probability, at 1.5 it takes 126 of the 200. On the full vocabulary the tail at 1.5 is wider still: the 151,736 tokens outside the 200 then hold somewhere between a quarter and three quarters of the probability (a bound from the saved scores), so the real count for 90% is above 200. Subtracting the maximum changes nothing in the result and keeps the exponential from overflowing; FN-103 covered the softmax.</p></aside>
 </section>
 
 <section class="slide" id="nucleus-sampling" data-lo="LO6">
@@ -113,14 +113,14 @@ p = np.exp(z) / np.exp(z).sum()</code></pre>
       <li>Then share the probability again among those kept, and draw</li>
     </ul>
     <table class="t small">
-      <tr><th class="num">Temperature</th><th class="num">top_p 0.9 keeps</th><th class="num">top_k 40 keeps</th></tr>
+      <tr><th class="num">Temperature</th><th class="num">top_p 0.9 keeps, of 200</th><th class="num">top_k 40 keeps</th></tr>
       <tr><td class="num">0.7</td><td class="num">8</td><td class="num">40</td></tr>
       <tr><td class="num">1.0</td><td class="num">53</td><td class="num">40</td></tr>
       <tr class="hl"><td class="num">1.5</td><td class="num">126</td><td class="num">40</td></tr>
     </table>
   </div>
   <div class="callout tip mt"><b>Top-p adapts:</b> few tokens where the model is sure, many where it is not.</div>
-  <aside class="notes"><p>Lab 4.1, task 2. The lab works on the 200 highest scores. At temperature 1.5, top_p 0.5 keeps 19 tokens and gives the first one 0.233: only a small nucleus cuts the tail that a high temperature opened. The settings pull in opposite directions and every request carries a value for each, if only the default; libraries apply them in a fixed order (temperature, then the cuts), so read the documentation of the one you call. Sources: Holtzman et al., The Curious Case of Neural Text Degeneration (2019); Fan, Lewis and Dauphin, Hierarchical Neural Story Generation (2018), for top-k.</p></aside>
+  <aside class="notes"><p>Lab 4.1, task 2. The lab works on the 200 highest scores; on the full vocabulary the nucleus at 1.5 is larger than 200, which only strengthens the point. At temperature 1.5, top_p 0.5 keeps 19 of the 200 tokens and gives the first one 0.233: only a small nucleus cuts the tail that a high temperature opened. The settings pull in opposite directions and every request carries a value for each, if only the default; libraries apply them in a fixed order (temperature, then the cuts), so read the documentation of the one you call. Sources: Holtzman et al., The Curious Case of Neural Text Degeneration (2019); Fan, Lewis and Dauphin, Hierarchical Neural Story Generation (2018), for top-k.</p></aside>
 </section>
 <section class="slide" id="greedy-decoding" data-lo="LO6">
   <div class="kicker">Repeatable, on one setup</div>
@@ -129,7 +129,7 @@ p = np.exp(z) / np.exp(z).sum()</code></pre>
     <ul class="bullets">
       <li><b>Greedy</b> (temperature 0): the most likely token, no draw</li>
       <li>A <b>seed</b> fixes the draws: seed 7 twice gave one draft, seed 8 another</li>
-      <li>In a padded batch of 8, scores moved by up to 0.00007; no draft changed</li>
+      <li>In a padded batch of 8, scores moved up to 0.00007; no draft changed</li>
     </ul>
     <div class="card c-coral"><h4>Repeatable is not right</h4><p class="small mb0">At temperature 0, 25 of 100 drafts still broke a rule.</p></div>
   </div>
@@ -207,8 +207,8 @@ masked[allowed] = scores[allowed]</code></pre>
   <h2>A base model has learnt one thing: to continue text</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li><b>Pretraining</b>: predict the next token over a very large amount of text</li>
-      <li>It knows much about language and the world as written</li>
+      <li><b>Pretraining</b>: predict the next token over vast amounts of text</li>
+      <li>It knows much about language and the world</li>
       <li>It has no notion that a question is addressed <b>to it</b></li>
     </ul>
     <div class="chat">
@@ -298,7 +298,7 @@ Capital:</code></pre>
     </div>
     <ul class="bullets">
       <li>Generation ends at an <b>end token</b> or the token limit</li>
-      <li>After two examples, the likeliest next text is a third</li>
+      <li>After two examples, the likeliest continuation is a third</li>
       <li>The caller sets a <b>stop sequence</b></li>
     </ul>
   </div>
@@ -310,7 +310,7 @@ Capital:</code></pre>
   <h2>Preference tuning shapes how an assistant behaves, not what it knows</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>People, or a model trained on their ratings, compare answers; the model is pushed toward the preferred ones</li>
+      <li>People, or a model trained on their ratings, compare answers; the model moves toward the preferred</li>
       <li>Tone, refusals and "I don't have that information" come from here</li>
     </ul>
     <div class="card c-purple"><h4>It adds no facts</h4><p class="small mb0">A learnt habit of declining is not knowledge of what the model knows: fabricated answers (FN-105) survive it.</p></div>
@@ -323,7 +323,7 @@ Capital:</code></pre>
   <h2>Reasoning effort buys quality on hard tasks with tokens you pay for and wait for</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>Some models write <b>reasoning tokens</b> before the answer; a setting says how many</li>
+      <li>Some models write <b>reasoning tokens</b> first; a setting says how many</li>
       <li>Each is one run of the model, like any token</li>
       <li>They help multi-step problems; a one-word extraction gains nothing</li>
     </ul>
@@ -434,7 +434,7 @@ tags = torch.sigmoid(head(f)) &gt; 0.5</code></pre>
     <ul class="bullets">
       <li>p = σ(z), so p &gt; t exactly when z &gt; ln(t / (1 − t))</li>
       <li><code>logits &gt; 0.5</code> is p &gt; 0.62: <b>136 of 4,800</b> decisions change</li>
-      <li>Recall 0.678 → 0.628, with no error</li>
+      <li>Recall 0.678 → 0.628, and no error message</li>
     </ul>
   </div>
   <div class="callout tip mt"><b>Same order, new cut.</b> Calibration or a temperature keeps the ranking and moves every probability.</div>
@@ -442,7 +442,7 @@ tags = torch.sigmoid(head(f)) &gt; 0.5</code></pre>
 </section>
 
 <section class="slide" id="threshold-per-label" data-lo="LO8">
-  <div class="kicker">One threshold per motif</div>
+  <div class="kicker">Recall · AE-201: thresholds</div>
   <h2>Choose each threshold on validation data; check once on test</h2>
   <table class="t small">
     <tr><th>Motif</th><th class="num">Threshold for recall ≥ 0.90</th><th class="num">Test recall</th><th class="num">Test precision</th><th class="num">At 0.5: recall, precision</th></tr>
@@ -452,7 +452,7 @@ tags = torch.sigmoid(head(f)) &gt; 0.5</code></pre>
     <tr><td>all eight</td><td class="num">0.05 to 0.95</td><td class="num">0.88</td><td class="num">0.46</td><td class="num">0.68, 0.71</td></tr>
   </table>
   <div class="callout note mt"><b>A threshold is fitted:</b> wave aimed at 0.90 and reached 0.80.</div>
-  <aside class="notes"><p>Lab 4.3, task 4. The director's rule: list at least 90% of the pieces carrying each motif, and accept wrong listings. A motif the head knows well keeps a high threshold; a confused one needs a low threshold and pays in precision. Fitting the thresholds on the test pieces would flatter the result: the test set is opened once. Report the measured test recall, not the floor aimed for.</p></aside>
+  <aside class="notes"><p>AE-201 owns thresholds from costs, recall floors and the untouched test set; recall them in one sentence and do not teach them again. What is new here is a head with eight thresholds, one per label, each on the probability scale. Lab 4.3, task 4. The director's rule: list at least 90% of the pieces carrying each motif, and accept wrong listings. A motif the head knows well keeps a high threshold; a confused one needs a low threshold and pays in precision. Fitting the thresholds on the test pieces would flatter the result: the test set is opened once. Report the measured test recall, not the floor aimed for.</p></aside>
 </section>
 
 <section class="slide" id="read-the-loss-log" data-lo="LO2 LO8">
@@ -510,8 +510,8 @@ tags = torch.sigmoid(head(f)) &gt; 0.5</code></pre>
   <div class="kicker">Two more families</div>
   <h2>One makes images by removing noise; one reads images as tokens</h2>
   <div class="cols cols-2">
-    <div class="card c-cyan"><h4>Diffusion model</h4><p class="small mb0">From noise, a network predicts the noise and removes some, tens of times, guided by text. Illustrations, never a real product.</p></div>
-    <div class="card c-purple"><h4>Vision-language model</h4><p class="small mb0">An image encoder gives a vector per patch, read beside the text tokens. For the pattern classifier: not measured, and photographs would leave the server.</p></div>
+    <div class="card c-cyan"><h4>Diffusion model</h4><p class="small mb0">From noise, a network predicts and removes noise, tens of times, guided by text. Illustrations, never a real product.</p></div>
+    <div class="card c-purple"><h4>Vision-language model</h4><p class="small mb0">An image encoder gives a vector per patch, read beside the text tokens. For the pattern classifier: not measured; photographs would leave the server.</p></div>
   </div>
   <aside class="notes"><p>Diffusion: trained on images with added noise, the network predicts the noise (a regression loss); generation starts from noise and removes it step by step, each step guided by the text. Vision-language: the image encoder is trained on pictures with their captions, matching pairs pulled together as for Day 3's sentence embeddings; its patch vectors are projected to the decoder's width. The responsible-use point: a generated picture of a hand-made rug shows a rug nobody wove. The honest position on the vision-language shortlist is "not measured": it may well beat 0.774, a test for later with the data protection officer's sign-off. Building and evaluating such systems, speech included, is AE-408. Sources: Ho, Jain and Abbeel, Denoising Diffusion Probabilistic Models (2020); Radford et al., Learning Transferable Visual Models From Natural Language Supervision (2021).</p></aside>
 </section>
@@ -561,7 +561,7 @@ tags = torch.sigmoid(head(f)) &gt; 0.5</code></pre>
     <div class="step c-teal"><b>3 · Justify</b>"because" with numbers; "but" with the risk</div>
   </div>
   <ul class="bullets mt">
-    <li>A model you may not use cannot be chosen: quality comes <b>after</b> the screen</li>
+    <li>Quality comes <b>after</b> the screen</li>
     <li>Open weights keep data and version; hosted is larger, paid per token, and data leaves</li>
   </ul>
   <aside class="notes"><p>The three steps are tasks 2, 3 and 4 of Lab 4.4. Why the order matters: looking at quality first makes the best-scoring model the favourite, and then its licence becomes an obstacle to argue away. In the lab the hosted options would cost under one riyal at the stated volumes on an exercise price list, which is not any provider's: cost does not decide this case, and participants should notice that by themselves. Open-weight or hosted: product descriptions are not personal data; customer queries and messages can be. The Personal Data Protection Law and its implementing regulation are the national references, listed in the course sources: point to them, and do not give legal advice from a slide. Serving an open-weight model as a monitored service is AE-205. "Not measured" removes an option from this week's table; it is no verdict on the model.</p></aside>

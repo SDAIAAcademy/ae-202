@@ -94,7 +94,7 @@ def needed_for(p, share=0.9):
     return int(np.searchsorted(np.cumsum(np.sort(p)[::-1]), share) + 1)
 
 
-print(f"{'temperature':>11s}  {'first':>7s} {'second':>7s} {'third':>7s}   tokens holding 90%")
+print(f"{'temperature':>11s}  {'first':>7s} {'second':>7s} {'third':>7s}   of the 200: tokens for 90%")
 for t in (0.2, 0.7, 1.0, 1.5):
     p = probabilities(logits, t)
     print(f"{t:11.1f}  {p[0]:7.3f} {p[1]:7.3f} {p[2]:7.3f}   {needed_for(p):4d}")
@@ -104,7 +104,8 @@ print("the three most likely tokens:", [tokens[i] for i in range(3)])
 # **Look at** the last column. The order of the tokens never changes: temperature changes
 # how much of the probability the first ones hold. Close to 0 the first token takes
 # everything, which is why "temperature 0" means "always take the most likely token". Above
-# 1 the tail gains: tokens the model scored as unlikely are drawn.
+# 1 the tail gains: tokens the model scored as unlikely are drawn. Every number here is over the
+# 200 saved scores, shared again to sum to 1; on the full vocabulary the tail at 1.5 is wider still.
 
 # %% [markdown]
 # ## 2 · Top-p and top-k by hand
