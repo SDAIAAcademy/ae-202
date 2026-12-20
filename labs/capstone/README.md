@@ -42,8 +42,8 @@ A link to a **public repository**, your own work, with:
 | Licence and limits | 15 | The licence and the provenance of every model and dataset used, with the address of the source; what the output may be used for; the limits you measured, written for the person who will read the output |
 | Reproducibility | 20 | One command per number; seeds fixed; the lock file committed; the reviewer's numbers match yours within the tolerance you state |
 
-The capstone repository is 60% of the grade, the live defence 20%, and the supervised check 20%. To pass:
-70% overall, with at least 60% on this rubric and at least 60% on the supervised check.
+The capstone repository is 75% of the grade and the live defence 25%. To pass: 70% overall, with at least
+60% on this rubric.
 
 ## AI policy
 

@@ -18,7 +18,7 @@ Participants go from tensors to a working generative model and learn what each l
 
 | | Outcomes | Level | Evidence |
 |---|---|---|---|
-| LO1 | Explain how a transformer turns input tokens into next-token probabilities, naming the role of embeddings, attention, the context window and sampling, given an annotated architecture diagram with five blanks and two generated outputs | Awareness | a completed diagram and a short written explanation scored against a rubric in the supervised check |
+| LO1 | Explain how a transformer turns input tokens into next-token probabilities, naming the role of embeddings, attention, the context window and sampling, given an annotated architecture diagram with five blanks and two generated outputs | Awareness | the completed labs on tokens and the context window (3.1), attention (3.2) and sampling (4.1), with their closing questions answered, and the two checkpoints of Day 3 on tokens and attention |
 | LO2 | Implement a training loop with a loss, an optimiser, mini-batches and validation checks, and use it to train a small network, given a tensor library, synthetic image tensors and a starter script with no training code | Applied | a script whose loss and validation curves match the reference behaviour within a stated tolerance |
 | LO3 | Apply a debugging checklist to a network whose loss does not fall and correct each fault found, given a training script with three seeded faults in the loss input, the learning rate and data shuffling | Applied | a log showing the overfit-one-batch test, each fault and the corrected learning curve |
 | LO4 | Use transfer learning to adapt a pretrained image model to a new label set with little data, and measure the improvement over training from scratch, given 800 labelled textile images in eight classes and a laptop CPU time budget | Applied | a results table comparing frozen features, partial fine-tuning and training from scratch on the same test set |
@@ -75,15 +75,15 @@ A small model for one cooperative use case (image classifier, bilingual search o
 
 **Submission:** A public GitHub repository link, individual work: the code, the training logs and the commit history, and a README that reports the training curves, the test results, the comparison with a simpler alternative, the latency on a laptop and the licence of every model and dataset used. Then a live defence: an eight-minute talk and four minutes of questions, in which the participant changes one hyperparameter live and explains the new curve.
 
-The brief, the README template and the rubric are in [`labs/capstone/`](labs/capstone/). Pre-work, a two-hour array-programming refresher checked by an entry quiz, is [`labs/00_prework_arrays.ipynb`](labs/00_prework_arrays.ipynb). The tracked follow-up task, a second dataset to adapt the capstone model to within two weeks, is in [`labs/followup/`](labs/followup/).
+The brief, the README template and the rubric are in [`labs/capstone/`](labs/capstone/). Pre-work, a two-hour array-programming refresher that checks itself and carries no marks, is [`labs/00_prework_arrays.ipynb`](labs/00_prework_arrays.ipynb). The tracked follow-up task, a second dataset to adapt the capstone model to within two weeks, is in [`labs/followup/`](labs/followup/).
 
 ## How the course is organised
 
 Four teaching days of four sessions, then a capstone day. A session is about 25 minutes of concepts, one checkpoint and a 25-minute lab on the case study. Every lab starts from supplied files, has a worked solution, and runs on a laptop processor or in Google Colab; Day 3 reads supplied vectors of the embedding model and Day 4 reads supplied logged runs of two small open-weight language models, so no language model is downloaded to a laptop. Practice questions for every outcome are in `assessments/bank.json`.
 
-**Assessment.** A supervised entry quiz and exit check without AI assistance (shapes and gradients by hand, reading a learning curve, the transformer diagram, the effect of sampling settings): 20%. The capstone repository, scored on the five-criterion rubric: 60%. The live defence, in which the participant explains one curve or failure the assessor selects: 20%. Passing takes 70% overall, with at least 60% on the capstone rubric and at least 60% on the supervised check.
+**Assessment.** The capstone repository, scored on the five-criterion rubric: 75%. The live defence, in which the participant explains one curve or failure the assessor selects: 25%. Passing takes 70% overall, with at least 60% on the capstone rubric.
 
-**AI policy.** No AI assistance in the supervised checks and in the first attempt at the training-loop lab (1.2) and the attention lab (3.2). In the other labs an assistant may explain and hint, one step at a time. In the capstone any assistant may be used, and the participant defends the work live.
+**AI policy.** No AI assistance in the first attempt at the training-loop lab (1.2) and the attention lab (3.2). In the other labs an assistant may explain and hint, one step at a time. In the capstone any assistant may be used, and the participant defends the work live.
 
 **Responsible use.** Every model and dataset goes through a licence and provenance check that is recorded in the capstone README. Lab 3.4 measures the search separately for Arabic and English queries, and Lab 4.1 states what its checks of generated text cannot see, which participants write down before a generated output may be shown to a customer. The national references are listed under Sources.
 

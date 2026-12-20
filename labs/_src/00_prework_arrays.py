@@ -3,8 +3,8 @@
 #
 # About two hours, before Day 1. The course starts from here: every lab of Day 1 assumes
 # that you read the shape of an array without stopping, that broadcasting does not surprise
-# you, and that you can take a derivative with the chain rule. The entry quiz on Day 1 asks
-# the same kinds of question, on paper, without an assistant.
+# you, and that you can take a derivative with the chain rule. The exercises are a
+# self-check: the notebook tells you what is right, and nothing here carries marks.
 #
 # **Parts**
 # - [ ] Shapes and indexing · 25 min
@@ -14,7 +14,6 @@
 # - [ ] A derivative with the chain rule · 20 min
 #
 # AI policy: use an assistant to explain, then close it and do the exercise again alone.
-# The entry quiz is without one.
 
 # %%
 import os, sys, subprocess

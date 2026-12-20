@@ -91,7 +91,7 @@ Planted problems, for the trainer:
 
 | What | Where | When |
 |---|---|---|
-| Pre-work: a two-hour array-programming refresher, checked by the entry quiz | `00_prework_arrays.ipynb` | before Day 1 |
+| Pre-work: a two-hour array-programming refresher, a self-check without marks | `00_prework_arrays.ipynb` | before Day 1 |
 | Capstone: the brief, the rubric, the README template and a starter | `capstone/` (`uv run python capstone/starter.py classifier`, `search` or `drafter`) | the capstone day |
 | Follow-up: the capstone model re-run on a second dataset | `followup/` (`uv run python capstone/starter.py classifier --second`) | within two weeks |
 

@@ -1,5 +1,16 @@
 # Changes
 
+## 2027.7.0 (2026-12-20)
+
+The course promises only what it holds. No data, lab exercise, lab result or answer key changed.
+
+- Assessment: the supervised entry quiz and exit check are no longer promised, because the course holds no paper for them. Their 20% is shared among the other parts: the capstone repository is now 75% of the grade (it was 60%) and the live defence 25% (it was 20%). Passing is 70% overall, with at least 60% on the capstone rubric.
+- Removed: the capstone slide `exit-check`, which only announced the check. Its hour goes to the defences and their questions; the agenda of the day, its heading and the `rubric` slide follow.
+- Outcome 1: its evidence is now Labs 3.1, 3.2 and 4.1 with their closing questions, and the checkpoints `check-tokens` and `check-attention` of Day 3, in place of a diagram completed in the check.
+- AI policy: the first attempts at Labs 1.2 and 3.2 stay without AI assistance; only the check leaves the sentence.
+- Pre-work: `00_prework_arrays.ipynb` stays, as a self-check without marks.
+- Notes on Days 1, 3 and 4 no longer refer to the check.
+
 ## 2027.6.0 (2026-12-20)
 
 Corrections from a check of every figure against the lab results, and wording that left a second answer open. No key, outcome tag or lab result changed.
