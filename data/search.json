@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.1.1",
+  "engine": "1.1.2",
   "build": {
-    "at": "2026-12-15T23:55:31Z",
-    "version": "2027.4.0",
-    "commit": "d998377"
+    "at": "2026-12-20T09:44:20Z",
+    "version": "2027.6.0",
+    "commit": "b727338"
   },
   "lang": "en",
   "dir": "ltr",
@@ -897,7 +897,7 @@
       "n": 9,
       "session": 1,
       "title": "Customers do not write like the catalogue",
-      "text": "Beyond the catalogue Customers do not write like the catalogue The same rug Text GPT-2 e5 Qwen2.5 Catalogue Arabic سجادة مخططة حمراء 20 7 9 With short vowels سَجَّادَة مُخَطَّطَة حَمْرَاء 35 23 25 Gulf dialect زولية حمرا مقلمة 17 7 8 Arabizi (Latin letters) sajjada mukhattata 7amra 11 8 12 English red striped rug 3 4 3 What goes wrong. Each short-vowel mark is a character: vowelled text costs three times the tokens. The dialect row uses other words, not other spellings.",
+      "text": "Beyond the catalogue Customers do not write like the catalogue The same rug Text GPT-2 e5 Qwen2.5 Catalogue Arabic سجادة مخططة حمراء 20 7 9 With short vowels سَجَّادَة مُخَطَّطَة حَمْرَاء 35 23 25 Gulf dialect زولية حمرا مقلمة 17 7 8 Arabizi (Latin letters) sajjada mukhattata 7amra 11 8 12 English red striped rug 3 4 3 What goes wrong. Each short-vowel mark is a character: vowelled text costs two to three times the tokens. The dialect row uses other words, not other spellings.",
       "href": "../slides/day3.html#how-customers-write"
     },
     {
@@ -1077,7 +1077,7 @@
       "n": 29,
       "session": 3,
       "title": "Of what should come back, how much is in the first five?",
-      "text": "The measure Of what should come back, how much is in the first five? The shop's team wrote 50 queries and marked the relevant descriptions Two products per query, each in two languages: four relevant descriptions Recall at 5 = relevant in the first five ÷ 4, averaged over queries query red wavy table runner 1 ✓ This table runner is wavy and red. Material: camel hair. 2 ✓ Wavy table runner made of linen. Colour: red. 3 Wavy table runner made of palm fibre. Colour: orange. 4 Wool table runner with a wavy design in white.",
+      "text": "The measure Of what should come back, how much is in the first five? The shop's team wrote 50 queries and marked the relevant descriptions Usually two products per query, each in two languages: four relevant descriptions Recall at 5 = relevant in the first five ÷ all relevant, averaged over queries query red wavy table runner 1 ✓ This table runner is wavy and red. Material: camel hair. 2 ✓ Wavy table runner made of linen. Colour: red. 3 Wavy table runner made of palm fibre. Colour: orange. 4 Wool table runner with a wavy design in white.",
       "href": "../slides/day3.html#recall-at-k"
     },
     {
@@ -1176,7 +1176,7 @@
       "n": 40,
       "session": 4,
       "title": "What do you tell the shop manager?",
-      "text": "Checkpoint What do you tell the shop manager? The shop manager reads \"recall at 5: English 0.48, Arabic 0.25\" after fix B and proposes to translate every Arabic query to English first. Which reply uses what the lab measured? \"No need: the two numbers are within noise of each other\" \"Better to replace the model by a larger one before anything else\" \"Worth a test: the Arabic failures were dialect, Arabizi and spelling, which translation may or may not fix\" \"It will work: the wall between the languages was the whole problem\"",
+      "text": "Checkpoint What do you tell the shop manager? The shop manager reads \"recall at 5: English 0.48, Arabic 0.25\" after fix B and proposes to translate every Arabic query to English first. Which reply uses what the lab measured? \"No need: the gap may be chance, so Arabic search is fine as it is\" \"Better to replace the model by a larger one before anything else\" \"Worth a test: the Arabic failures were mostly dialect and synonyms, which translation may not fix\" \"It will work: the wall between the languages was the whole problem\"",
       "href": "../slides/day3.html#check-wall"
     },
     {
@@ -1194,7 +1194,7 @@
       "n": 42,
       "session": 4,
       "title": "Three things to keep",
-      "text": "Day 3 · wrap-up Three things to keep Count and normalise Window, time and price are paid in tokens; Arabic costs 1.2 to 3 times more. Fold spellings at both ends. Attention is four lines Scores, mask, softmax, weighted mean. The mask makes a decoder; the position signal gives it order. Measure search per language 0.23 overall hid a wall between two languages. A baseline, a split and three failure cases found it.",
+      "text": "Day 3 · wrap-up Three things to keep Count and normalise Window, time and price are paid in tokens; Arabic costs 1.2 to 3 times as much. Fold spellings at both ends. Attention is four lines Scores, mask, softmax, weighted mean. The mask makes a decoder; the position signal gives it order. Measure search per language 0.23 overall hid a wall between two languages. A baseline, a split and three failure cases found it.",
       "href": "../slides/day3.html#wrap-up"
     },
     {
@@ -1581,7 +1581,7 @@
       "n": 42,
       "session": 4,
       "title": "In each use case something other than the top score decides",
-      "text": "The table you fill In each use case something other than the top score decides Use case Eligible options and their quality What decides Pattern classifier · test accuracy From scratch 0.476 · frozen features 0.774 · fine-tuned 0.788 14 of 1,000 photographs separate the top two Catalogue search · recall at 5 Keywords 0.175 · embeddings 0.225 · paired by product 0.335 The best misses two searches in three Description drafter · drafts breaking no rule Template 1.00 · small model 0.56 · strict instruction 0.95 Template lines all read alike Keep the row without a model: the simpler alternative.",
+      "text": "The table you fill In each use case something other than the top score decides Use case Eligible options and their quality What decides Pattern classifier · test accuracy From scratch 0.476 · frozen features 0.774 · fine-tuned 0.788 14 of 1,000 photographs separate the top two Catalogue search · recall at 5 Keywords 0.175 · embeddings 0.225 · paired by product 0.335 The best misses two relevant descriptions in three Description drafter · drafts breaking no rule Template 1.00 · small model 0.56 · strict instruction 0.95 Template lines all read alike Keep the row without a model: the simpler alternative.",
       "href": "../slides/day4.html#what-decides"
     },
     {

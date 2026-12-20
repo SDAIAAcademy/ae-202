@@ -1,7 +1,7 @@
 ---
 course: "Deep Learning and Generative AI Fundamentals"
 code: "AE-202"
-version: "2027.4.0"
+version: "2027.6.0"
 deck: "day4"
 day: 4
 language: "en"
@@ -550,7 +550,7 @@ Course map: Day 4 of 4, session 4 of 4
 | Use case | Eligible options and their quality | What decides |
 | --- | --- | --- |
 | **Pattern classifier** · test accuracy | From scratch 0.476 · frozen features 0.774 · fine-tuned 0.788 | 14 of 1,000 photographs separate the top two |
-| **Catalogue search** · recall at 5 | Keywords 0.175 · embeddings 0.225 · paired by product 0.335 | The best misses two searches in three |
+| **Catalogue search** · recall at 5 | Keywords 0.175 · embeddings 0.225 · paired by product 0.335 | The best misses two relevant descriptions in three |
 | **Description drafter** · drafts breaking no rule | Template 1.00 · small model 0.56 · strict instruction 0.95 | Template lines all read alike |
 
 > **Keep the row without a model:** the simpler alternative.

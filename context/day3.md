@@ -1,7 +1,7 @@
 ---
 course: "Deep Learning and Generative AI Fundamentals"
 code: "AE-202"
-version: "2027.4.0"
+version: "2027.6.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -122,7 +122,7 @@ The same in Arabic, سجادة مخططة حمراء: 9 pieces
 | Arabizi (Latin letters) | sajjada mukhattata 7amra | 11 | 8 | 12 |
 | English | red striped rug | 3 | 4 | 3 |
 
-> **What goes wrong.** Each short-vowel mark is a character: vowelled text costs three times the tokens. The dialect row uses other words, not other spellings.
+> **What goes wrong.** Each short-vowel mark is a character: vowelled text costs two to three times the tokens. The dialect row uses other words, not other spellings.
 
 #### [day3#normalise-arabic] Fold the spellings that vary, the same way for the catalogue and the query
 
@@ -356,8 +356,8 @@ top = np.argsort(-sims)[:5]
 *The measure*
 
 - The shop's team wrote 50 queries and marked the **relevant** descriptions
-- Two products per query, each in two languages: **four** relevant descriptions
-- Recall at 5 = relevant in the first five ÷ 4, averaged over queries
+- Usually two products per query, each in two languages: **four** relevant descriptions
+- Recall at 5 = relevant in the first five ÷ all relevant, averaged over queries
 
 - query: red wavy table runner
 - 1 ✓: This table runner is wavy and red. Material: camel hair.
@@ -487,9 +487,9 @@ Course map: Day 3 of 4, session 4 of 4
 
 **Question:** The shop manager reads "recall at 5: English 0.48, Arabic 0.25" after fix B and proposes to translate every Arabic query to English first. Which reply uses what the lab measured?
 
-- A. "No need: the two numbers are within noise of each other"
+- A. "No need: the gap may be chance, so Arabic search is fine as it is"
 - B. "Better to replace the model by a larger one before anything else"
-- C. "Worth a test: the Arabic failures were dialect, Arabizi and spelling, which translation may or may not fix"
+- C. "Worth a test: the Arabic failures were mostly dialect and synonyms, which translation may not fix"
 - D. "It will work: the wall between the languages was the whole problem"
 
 #### [day3#lab-3-4] Failures by language
@@ -510,7 +510,7 @@ Compare Arabic, English and mixed queries, find where the relevant descriptions 
 
 *Day 3 · wrap-up*
 
-- **Count and normalise.** Window, time and price are paid in tokens; Arabic costs 1.2 to 3 times more. Fold spellings at both ends.
+- **Count and normalise.** Window, time and price are paid in tokens; Arabic costs 1.2 to 3 times as much. Fold spellings at both ends.
 - **Attention is four lines.** Scores, mask, softmax, weighted mean. The mask makes a decoder; the position signal gives it order.
 - **Measure search per language.** 0.23 overall hid a wall between two languages. A baseline, a split and three failure cases found it.
 

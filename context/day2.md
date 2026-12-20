@@ -1,7 +1,7 @@
 ---
 course: "Deep Learning and Generative AI Fundamentals"
 code: "AE-202"
-version: "2027.4.0"
+version: "2027.6.0"
 deck: "day2"
 day: 2
 language: "en"

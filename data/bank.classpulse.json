@@ -71,8 +71,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000,
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000,
       "slide": 15
     },
     {
@@ -107,8 +107,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000,
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000,
       "slide": 25
     },
     {
@@ -143,8 +143,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000,
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000,
       "slide": 35
     },
     {
@@ -179,8 +179,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000,
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000,
       "slide": 45
     },
     {
@@ -215,8 +215,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000,
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000,
       "slide": 3
     },
     {
@@ -241,18 +241,18 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The same kernel is applied everywhere, so a shifted input gives a shifted map. Pooling and the final average then make the result insensitive to where.",
+      "explanation": "The same kernel is applied everywhere, so a shifted input gives a shifted map. Pooling and the final average then remove the \"where\".",
       "misconceptions": [
         "The fully connected layer has a separate weight for every pixel position, so a shift changes its input to every unit",
         "Convolution is not blind to position: its feature map moves with the rug",
-        "Weight sharing concerns positions within one image; it does not reduce how many photographs are needed in general",
+        "The same kernel is used at every position, so it needs no second photograph to respond there",
         ""
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000,
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000,
       "slide": 12
     },
     {
@@ -287,8 +287,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000,
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000,
       "slide": 21
     },
     {
@@ -313,9 +313,9 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Pretrained weights are a good starting point that a large learning rate destroys. Use a small rate for the block and a larger one for the head.",
+      "explanation": "A large learning rate destroys pretrained weights. Use a small rate for the block, a larger one for the head.",
       "misconceptions": [
-        "Augmentation makes training harder and validation better; it does not push a fine-tuned model below its frozen baseline in one epoch",
+        "Augmentation makes training harder; it does not push a model below its frozen baseline in one epoch",
         "Freezing fewer layers gives more capacity; by itself it cannot make the starting point worse than frozen features",
         "",
         "The head is new in both setups and trains in seconds; it is not what differs from the frozen baseline"
@@ -323,8 +323,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000,
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000,
       "slide": 30
     },
     {
@@ -359,8 +359,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000,
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000,
       "slide": 39
     },
     {
@@ -395,8 +395,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000,
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000,
       "slide": 3
     },
     {
@@ -431,8 +431,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000,
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000,
       "slide": 13
     },
     {
@@ -457,9 +457,9 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Without the mask the answer is in the input: the model learns to copy the next token, which does not exist when it generates.",
+      "explanation": "Without the mask the model learns to copy the next token, which does not exist when it generates.",
       "misconceptions": [
-        "Overfitting needs many passes over little data; a loss near zero in one epoch points at a shortcut, not at memorising",
+        "Memorising takes many passes over little data; one epoch points at a shortcut",
         "A missing position signal would make learning harder, not make the training loss collapse",
         "A rate that is too high makes the loss jump or grow; here it fell smoothly to zero",
         ""
@@ -467,8 +467,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000,
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000,
       "slide": 22
     },
     {
@@ -503,8 +503,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000,
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000,
       "slide": 31
     },
     {
@@ -512,9 +512,9 @@
       "type": "single",
       "prompt": "The shop manager reads \"recall at 5: English 0.48, Arabic 0.25\" after fix B and proposes to translate every Arabic query to English first. Which reply uses what the lab measured?",
       "options": [
-        "\"No need: the two numbers are within noise of each other\"",
+        "\"No need: the gap may be chance, so Arabic search is fine as it is\"",
         "\"Better to replace the model by a larger one before anything else\"",
-        "\"Worth a test: the Arabic failures were dialect, Arabizi and spelling, which translation may or may not fix\"",
+        "\"Worth a test: the Arabic failures were mostly dialect and synonyms, which translation may not fix\"",
         "\"It will work: the wall between the languages was the whole problem\""
       ],
       "key": {
@@ -529,9 +529,9 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "A fix is a hypothesis about a cause. The failure cases name the causes; the test on the labelled queries decides.",
+      "explanation": "A fix is a hypothesis about a cause. The test on the labelled queries decides.",
       "misconceptions": [
-        "The difference is real, yet 20 queries per group and team-written queries are a reason to test the idea, not to reject it",
+        "Even if the gap is chance, 0.25 is low: a reason to test, not to stop",
         "A larger model may help, yet nothing measured so far says that size is the cause",
         "",
         "The wall was handled by pairing products; the remaining Arabic failures have other causes"
@@ -539,8 +539,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000,
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000,
       "slide": 40
     },
     {
@@ -575,8 +575,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000,
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000,
       "slide": 3
     },
     {
@@ -611,8 +611,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000,
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000,
       "slide": 13
     },
     {
@@ -647,8 +647,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000,
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000,
       "slide": 24
     },
     {
@@ -683,8 +683,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000,
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000,
       "slide": 34
     },
     {
@@ -719,8 +719,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000,
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000,
       "slide": 43
     },
     {
@@ -755,8 +755,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000
     },
     {
       "id": "q-gradient-01",
@@ -779,8 +779,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000
     },
     {
       "id": "q-gradient-02",
@@ -814,8 +814,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000
     },
     {
       "id": "q-shapes-01",
@@ -849,8 +849,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000,
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000,
       "slide": 13
     },
     {
@@ -877,8 +877,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000
     },
     {
       "id": "q-loop-02",
@@ -912,8 +912,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000
     },
     {
       "id": "q-loop-03",
@@ -947,8 +947,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000
     },
     {
       "id": "q-loop-04",
@@ -982,8 +982,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000,
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000,
       "slide": 21
     },
     {
@@ -1018,8 +1018,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000
     },
     {
       "id": "q-batch-01",
@@ -1053,8 +1053,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000
     },
     {
       "id": "q-dropout-01",
@@ -1088,8 +1088,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000
     },
     {
       "id": "q-rate-02",
@@ -1123,8 +1123,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000,
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000,
       "slide": 29
     },
     {
@@ -1159,8 +1159,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000
     },
     {
       "id": "q-debug-02",
@@ -1194,8 +1194,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000
     },
     {
       "id": "q-debug-03",
@@ -1229,8 +1229,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000
     },
     {
       "id": "q-debug-04",
@@ -1264,8 +1264,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000
     },
     {
       "id": "q-debug-05",
@@ -1299,8 +1299,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000
     },
     {
       "id": "q-order-01",
@@ -1334,8 +1334,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000
     },
     {
       "id": "q-debug-06",
@@ -1369,8 +1369,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000,
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000,
       "slide": 43
     },
     {
@@ -1394,8 +1394,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000,
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000,
       "unit": "weights"
     },
     {
@@ -1430,8 +1430,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000
     },
     {
       "id": "q-conv-03",
@@ -1465,8 +1465,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000
     },
     {
       "id": "q-conv-04",
@@ -1500,8 +1500,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000,
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000,
       "slide": 8
     },
     {
@@ -1525,8 +1525,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000,
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000,
       "unit": "weights"
     },
     {
@@ -1561,8 +1561,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000
     },
     {
       "id": "q-frozen-03",
@@ -1596,8 +1596,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000
     },
     {
       "id": "q-frozen-04",
@@ -1631,8 +1631,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000,
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000,
       "slide": 19
     },
     {
@@ -1667,8 +1667,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000
     },
     {
       "id": "q-finetune-02",
@@ -1702,8 +1702,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000
     },
     {
       "id": "q-finetune-03",
@@ -1737,8 +1737,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000
     },
     {
       "id": "q-finetune-04",
@@ -1772,8 +1772,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000,
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000,
       "slide": 28
     },
     {
@@ -1797,8 +1797,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000
     },
     {
       "id": "q-eval-02",
@@ -1832,8 +1832,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000
     },
     {
       "id": "q-eval-03",
@@ -1867,8 +1867,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000
     },
     {
       "id": "q-eval-04",
@@ -1902,8 +1902,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000,
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000,
       "slide": 34
     },
     {
@@ -1938,8 +1938,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000
     },
     {
       "id": "q-token-02",
@@ -1947,7 +1947,7 @@
       "prompt": "The same Arabic sentence is 9 tokens for one tokeniser and 27 tokens for another. What explains the difference?",
       "options": [
         "The second model has more layers",
-        "The second tokeniser counts letters and their marks one by one",
+        "A token is always one letter, and the second tokeniser counts them correctly",
         "One vocabulary was built from text with little Arabic",
         "Arabic sentences get longer inside a model"
       ],
@@ -1973,8 +1973,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000
     },
     {
       "id": "q-token-03",
@@ -2008,8 +2008,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000
     },
     {
       "id": "q-normalise-01",
@@ -2043,8 +2043,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000,
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000,
       "slide": 10
     },
     {
@@ -2079,8 +2079,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000,
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000,
       "slide": 11
     },
     {
@@ -2115,8 +2115,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000
     },
     {
       "id": "q-attention-02",
@@ -2150,8 +2150,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000
     },
     {
       "id": "q-attention-03",
@@ -2185,8 +2185,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000
     },
     {
       "id": "q-attention-04",
@@ -2220,8 +2220,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000,
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000,
       "slide": 18
     },
     {
@@ -2245,8 +2245,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000
     },
     {
       "id": "q-embed-01",
@@ -2280,8 +2280,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000
     },
     {
       "id": "q-embed-02",
@@ -2315,8 +2315,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000
     },
     {
       "id": "q-recall-02",
@@ -2350,8 +2350,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000,
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000,
       "slide": 29
     },
     {
@@ -2386,8 +2386,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000
     },
     {
       "id": "q-search-02",
@@ -2421,8 +2421,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000
     },
     {
       "id": "q-search-03",
@@ -2456,8 +2456,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000
     },
     {
       "id": "q-search-04",
@@ -2491,8 +2491,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000,
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000,
       "slide": 37
     },
     {
@@ -2527,8 +2527,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000
     },
     {
       "id": "q-temp-01",
@@ -2562,8 +2562,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000
     },
     {
       "id": "q-nucleus-01",
@@ -2586,8 +2586,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000,
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000,
       "unit": "tokens"
     },
     {
@@ -2622,8 +2622,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000
     },
     {
       "id": "q-decode-01",
@@ -2658,8 +2658,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000,
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000,
       "slide": 11
     },
     {
@@ -2694,8 +2694,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000,
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000,
       "slide": 10
     },
     {
@@ -2730,8 +2730,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000
     },
     {
       "id": "q-fewshot-01",
@@ -2765,8 +2765,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000
     },
     {
       "id": "q-fewshot-02",
@@ -2800,8 +2800,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000
     },
     {
       "id": "q-tuning-01",
@@ -2835,8 +2835,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000,
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000,
       "slide": 18
     },
     {
@@ -2871,8 +2871,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000,
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000,
       "slide": 28
     },
     {
@@ -2907,8 +2907,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000,
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000,
       "slide": 29
     },
     {
@@ -2943,8 +2943,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000,
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000,
       "slide": 28
     },
     {
@@ -2979,8 +2979,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000,
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000,
       "slide": 31
     },
     {
@@ -3016,8 +3016,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000,
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000,
       "slide": 27
     },
     {
@@ -3052,8 +3052,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000
     },
     {
       "id": "q-choice-02",
@@ -3087,8 +3087,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000
     },
     {
       "id": "q-choice-03",
@@ -3111,8 +3111,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000,
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000,
       "unit": "riyals"
     },
     {
@@ -3147,8 +3147,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000
     },
     {
       "id": "q-choice-05",
@@ -3182,8 +3182,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000
     },
     {
       "id": "q-choice-06",
@@ -3217,8 +3217,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797378931000,
-      "updatedAt": 1797378931000,
+      "createdAt": 1797759860000,
+      "updatedAt": 1797759860000,
       "slide": 42
     }
   ]

@@ -6,7 +6,7 @@
     "code": "AE-202",
     "title": "Deep Learning and Generative AI Fundamentals",
     "lang": "en",
-    "version": "2027.4.0"
+    "version": "2027.6.0"
   },
   "questions": [
     {
@@ -171,11 +171,11 @@
       "correct": [
         3
       ],
-      "explanation": "The same kernel is applied everywhere, so a shifted input gives a shifted map. Pooling and the final average then make the result insensitive to where.",
+      "explanation": "The same kernel is applied everywhere, so a shifted input gives a shifted map. Pooling and the final average then remove the \"where\".",
       "misconceptions": [
         "The fully connected layer has a separate weight for every pixel position, so a shift changes its input to every unit",
         "Convolution is not blind to position: its feature map moves with the rug",
-        "Weight sharing concerns positions within one image; it does not reduce how many photographs are needed in general",
+        "The same kernel is used at every position, so it needs no second photograph to respond there",
         ""
       ],
       "lo": [
@@ -231,9 +231,9 @@
       "correct": [
         2
       ],
-      "explanation": "Pretrained weights are a good starting point that a large learning rate destroys. Use a small rate for the block and a larger one for the head.",
+      "explanation": "A large learning rate destroys pretrained weights. Use a small rate for the block, a larger one for the head.",
       "misconceptions": [
-        "Augmentation makes training harder and validation better; it does not push a fine-tuned model below its frozen baseline in one epoch",
+        "Augmentation makes training harder; it does not push a model below its frozen baseline in one epoch",
         "Freezing fewer layers gives more capacity; by itself it cannot make the starting point worse than frozen features",
         "",
         "The head is new in both setups and trains in seconds; it is not what differs from the frozen baseline"
@@ -350,9 +350,9 @@
       "correct": [
         3
       ],
-      "explanation": "Without the mask the answer is in the input: the model learns to copy the next token, which does not exist when it generates.",
+      "explanation": "Without the mask the model learns to copy the next token, which does not exist when it generates.",
       "misconceptions": [
-        "Overfitting needs many passes over little data; a loss near zero in one epoch points at a shortcut, not at memorising",
+        "Memorising takes many passes over little data; one epoch points at a shortcut",
         "A missing position signal would make learning harder, not make the training loss collapse",
         "A rate that is too high makes the loss jump or grow; here it fell smoothly to zero",
         ""
@@ -402,17 +402,17 @@
       "type": "single",
       "prompt": "The shop manager reads \"recall at 5: English 0.48, Arabic 0.25\" after fix B and proposes to translate every Arabic query to English first. Which reply uses what the lab measured?",
       "options": [
-        "\"No need: the two numbers are within noise of each other\"",
+        "\"No need: the gap may be chance, so Arabic search is fine as it is\"",
         "\"Better to replace the model by a larger one before anything else\"",
-        "\"Worth a test: the Arabic failures were dialect, Arabizi and spelling, which translation may or may not fix\"",
+        "\"Worth a test: the Arabic failures were mostly dialect and synonyms, which translation may not fix\"",
         "\"It will work: the wall between the languages was the whole problem\""
       ],
       "correct": [
         2
       ],
-      "explanation": "A fix is a hypothesis about a cause. The failure cases name the causes; the test on the labelled queries decides.",
+      "explanation": "A fix is a hypothesis about a cause. The test on the labelled queries decides.",
       "misconceptions": [
-        "The difference is real, yet 20 queries per group and team-written queries are a reason to test the idea, not to reject it",
+        "Even if the gap is chance, 0.25 is low: a reason to test, not to stop",
         "A larger model may help, yet nothing measured so far says that size is the cause",
         "",
         "The wall was handled by pairing products; the remaining Arabic failures have other causes"
@@ -1619,7 +1619,7 @@
       "prompt": "The same Arabic sentence is 9 tokens for one tokeniser and 27 tokens for another. What explains the difference?",
       "options": [
         "The second model has more layers",
-        "The second tokeniser counts letters and their marks one by one",
+        "A token is always one letter, and the second tokeniser counts them correctly",
         "One vocabulary was built from text with little Arabic",
         "Arabic sentences get longer inside a model"
       ],
