@@ -100,7 +100,7 @@
     <tr><td>Arabizi (Latin letters)</td><td>sajjada mukhattata 7amra</td><td class="num">11</td><td class="num">8</td><td class="num">12</td></tr>
     <tr><td>English</td><td>red striped rug</td><td class="num">3</td><td class="num">4</td><td class="num">3</td></tr>
   </table>
-  <div class="callout warn mt frag"><b>What goes wrong.</b> Each short-vowel mark is a character: vowelled text costs three times the tokens. The dialect row uses other words, not other spellings.</div>
+  <div class="callout warn mt frag"><b>What goes wrong.</b> Each short-vowel mark is a character: vowelled text costs two to three times the tokens. The dialect row uses other words, not other spellings.</div>
   <aside class="notes"><p>Ask the room which row surprises it before you press. Press 1: why. Lab 3.1, task 4. The Gulf row says "rug, red, striped" with the dialect word for rug and a dialect form of red: no spelling rule maps it to the catalogue. Arabizi writes Arabic in Latin letters, with digits for letters Latin lacks (7 for the letter ha). Both return in Lab 3.4 as search failures.</p></aside>
 </section>
 
@@ -269,12 +269,12 @@ out = A @ V                         # 4 a weighted mean of the values</code></pr
   <div class="quiz" data-type="single" data-lo="LO1">
     <p class="lead">The junior engineer trains a small decoder to predict the next token of product descriptions and forgets the causal mask. The training loss falls to almost zero within one epoch. When he asks the model to write a description, it produces nonsense. Why?</p>
     <div class="opts">
-      <div class="opt" data-why="Overfitting needs many passes over little data; a loss near zero in one epoch points at a shortcut, not at memorising">It memorised the training descriptions and cannot generalise</div>
+      <div class="opt" data-why="Memorising takes many passes over little data; one epoch points at a shortcut">It memorised the training descriptions and cannot generalise</div>
       <div class="opt" data-why="A missing position signal would make learning harder, not make the training loss collapse">It never learnt the order of the tokens in a sentence</div>
       <div class="opt" data-why="A rate that is too high makes the loss jump or grow; here it fell smoothly to zero">Its learning rate was too high for a model of that size</div>
       <div class="opt" data-ok>In training each position could read the token it had to predict</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> Without the mask the answer is in the input: the model learns to copy the next token, which does not exist when it generates.</div>
+    <div class="callout tip why"><b>Why.</b> Without the mask the model learns to copy the next token, which does not exist when it generates.</div>
   </div>
   <aside class="notes"><p>Answer: the last option. Connect to Day 1: a loss that is too good too fast is a fault to investigate, like a loss that does not fall. It is a leak: the answer is in the input (depth on leaks in AE-201).</p></aside>
 </section>
@@ -353,8 +353,8 @@ top = np.argsort(-sims)[:5]</code></pre>
   <div class="cols cols-2">
     <ul class="bullets">
       <li>The shop's team wrote 50 queries and marked the <b>relevant</b> descriptions</li>
-      <li class="frag" data-frag="k">Two products per query, each in two languages: <b>four</b> relevant descriptions</li>
-      <li class="frag" data-frag="k"><dfn data-term="recall at 5|recall at k">Recall at 5</dfn> = relevant in the first five ÷ 4, averaged over queries</li>
+      <li class="frag" data-frag="k">Usually two products per query, each in two languages: <b>four</b> relevant descriptions</li>
+      <li class="frag" data-frag="k"><dfn data-term="recall at 5|recall at k">Recall at 5</dfn> = relevant in the first five ÷ all relevant, averaged over queries</li>
     </ul>
     <div class="trace s frag">
       <div class="ev user"><b>query</b>red wavy table runner</div>
@@ -364,7 +364,7 @@ top = np.argsort(-sims)[:5]</code></pre>
       <div class="ev result"><b>4</b>Wool table runner with a wavy design in white.</div>
     </div>
   </div>
-  <aside class="notes"><p>Recall and precision were recapped on Day 2, with the confusion matrix; for search, the relevant items are descriptions. Press 1: how recall is counted for search. Press 2: the first query of the lab; ask for its recall at 5 before you say it: two of four relevant descriptions found, 0.5. Ask what is missing: the two Arabic descriptions of the same two products. Hold that; it is the subject of session 4. Why five: it is what fits on the first screen of a phone.</p></aside>
+  <aside class="notes"><p>Recall and precision were recapped on Day 2, with the confusion matrix; for search, the relevant items are descriptions. Press 1: how recall is counted for search. Four of the 50 queries have one product, so two relevant descriptions: recall divides by each query's own count. Press 2: the first query of the lab; ask for its recall at 5 before you say it: two of four relevant descriptions found, 0.5. Ask what is missing: the two Arabic descriptions of the same two products. Hold that; it is the subject of session 4. Why five: it is what fits on the first screen of a phone.</p></aside>
 </section>
 
 <section class="slide" id="recall-result" data-lo="LO5">
@@ -435,7 +435,7 @@ top = np.argsort(-sims)[:5]</code></pre>
     <li class="frag" data-frag="w">The best other-language match sits at a median rank of <b>1,988 of 4,000</b></li>
     <li class="frag" data-frag="w">Half the relevant descriptions are behind a wall: recall at 5 cannot pass 0.5</li>
   </ul>
-  <aside class="notes"><p>Ask the room for a guess before each press. Press 1: never. Press 2: what was found on each side. Press 3: the wall. Lab 3.4, task 2, on the 40 English and Arabic queries. The model is multilingual: a sentence and its translation were the closest pair on the six-sentence slide. But in a catalogue where thousands of descriptions differ by one or two words, the language of a text outweighs the attributes it mentions. A model card's "supports 100 languages" did not tell you this; 50 labelled queries did.</p></aside>
+  <aside class="notes"><p>Ask the room for a guess before each press. Press 1: never. Press 2: what was found on each side. Press 3: the wall. Lab 3.4, task 2, on the 40 English and Arabic queries. The model is multilingual: on the similarity slide the Arabic translation was the closest text to the English query. But in a catalogue where thousands of descriptions differ by one or two words, the language of a text outweighs the attributes it mentions. A model card's "supports 100 languages" did not tell you this; 50 labelled queries did.</p></aside>
 </section>
 
 <section class="slide" id="two-fixes" data-lo="LO5">
@@ -498,14 +498,14 @@ top = np.argsort(-sims)[:5]</code></pre>
   <div class="quiz" data-type="single" data-lo="LO5">
     <p class="lead">The shop manager reads "recall at 5: English 0.48, Arabic 0.25" after fix B and proposes to translate every Arabic query to English first. Which reply uses what the lab measured?</p>
     <div class="opts">
-      <div class="opt" data-why="The difference is real, yet 20 queries per group and team-written queries are a reason to test the idea, not to reject it">"No need: the two numbers are within noise of each other"</div>
+      <div class="opt" data-why="Even if the gap is chance, 0.25 is low: a reason to test, not to stop">"No need: the gap may be chance, so Arabic search is fine as it is"</div>
       <div class="opt" data-why="A larger model may help, yet nothing measured so far says that size is the cause">"Better to replace the model by a larger one before anything else"</div>
-      <div class="opt" data-ok>"Worth a test: the Arabic failures were dialect, Arabizi and spelling, which translation may or may not fix"</div>
+      <div class="opt" data-ok>"Worth a test: the Arabic failures were mostly dialect and synonyms, which translation may not fix"</div>
       <div class="opt" data-why="The wall was handled by pairing products; the remaining Arabic failures have other causes">"It will work: the wall between the languages was the whole problem"</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> A fix is a hypothesis about a cause. The failure cases name the causes; the test on the labelled queries decides.</div>
+    <div class="callout tip why"><b>Why.</b> A fix is a hypothesis about a cause. The test on the labelled queries decides.</div>
   </div>
-  <aside class="notes"><p>Answer: the third option. Whether a translation step handles Gulf dialect and Arabizi is itself something to measure; do not let the room decide it by opinion.</p></aside>
+  <aside class="notes"><p>Answer: the third option. After fix B, 11 of the 20 Arabic queries find nothing: four use dialect words, four use synonyms, two use the catalogue's own words and one has another spelling. The Arabizi queries are in the mixed group. Whether a translation step handles Gulf dialect and synonyms is itself something to measure; do not let the room decide it by opinion.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-3-4" data-auto="lab" data-lab="3.4">
@@ -516,7 +516,7 @@ top = np.argsort(-sims)[:5]</code></pre>
   <div class="kicker">Day 3 · wrap-up</div>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal frag"><h4>Count and normalise</h4><p class="small mb0">Window, time and price are paid in tokens; Arabic costs 1.2 to 3 times more. Fold spellings at both ends.</p></div>
+    <div class="card c-teal frag"><h4>Count and normalise</h4><p class="small mb0">Window, time and price are paid in tokens; Arabic costs 1.2 to 3 times as much. Fold spellings at both ends.</p></div>
     <div class="card c-coral frag"><h4>Attention is four lines</h4><p class="small mb0">Scores, mask, softmax, weighted mean. The mask makes a decoder; the position signal gives it order.</p></div>
     <div class="card c-purple frag"><h4>Measure search per language</h4><p class="small mb0">0.23 overall hid a wall between two languages. A baseline, a split and three failure cases found it.</p></div>
   </div>

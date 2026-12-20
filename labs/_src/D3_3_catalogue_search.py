@@ -123,9 +123,9 @@ for i in top:
 # %% [markdown]
 # ## 3 · Recall at 5 on 50 queries
 #
-# Each query has four relevant descriptions: two products, each described in both
-# languages. Recall at 5 is the share of the relevant descriptions that appear among the
-# first five results.
+# Most queries have four relevant descriptions: two products, each described in both
+# languages. Four queries have one product, so two descriptions. Recall at 5 is the share
+# of the relevant descriptions that appear among the first five results.
 #
 # ✏️ **Exercise** · Return recall at k for one query: `found` is the list of retrieved
 # description ids, `relevant` the list of relevant ids.
@@ -204,15 +204,15 @@ assert recalls.mean() > kw.mean(), "on these queries the embedding search should
 # ## Check yourself
 #
 # 1. Two unrelated sentences had a similarity above 0.7. Is the model broken?
-# 2. Why is recall at 5 here at most 1.0 only if both products are found in both languages?
+# 2. Why is recall at 5 here at most 1.0 only if every relevant product is found in both languages?
 # 3. Keywords did well on some English queries. What do those queries have in common?
 #
 # <details><summary>Answers</summary>
 #
 # 1. No. This model's similarities live in a narrow band near the top; only their order
 #    carries meaning. A fixed cut-off copied from another model would be wrong here.
-# 2. A query has four relevant descriptions. Recall counts all four, so a search that only
-#    ever returns the query's language cannot exceed 0.5.
+# 2. Half of a query's relevant descriptions are in each language. Recall counts all of
+#    them, so a search that only ever returns the query's language cannot exceed 0.5.
 # 3. They use the catalogue's own words ("striped", "rug"). Exact words are what keyword
 #    search is good at; it has nothing for a synonym or for the other language.
 # </details>

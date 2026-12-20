@@ -71,7 +71,7 @@ Synthetic and deterministic (fixed seeds); no real organisation and no personal 
 | Catalogue | `data/descriptions.jsonl` | 4,000 descriptions: 2,000 products, each described in Arabic and in English |
 | Queries | `data/queries.jsonl` | 50 labelled queries (20 English, 20 Arabic, 10 mixed) with synonyms, dialect, spelling variants, Arabizi and code-switching |
 | Supplied vectors | `data/embeddings/` | every description and query embedded with multilingual-e5-small (384 numbers each), written by `_tools/make_embeddings.py` |
-| Logged runs | `data/runs/d4_*.jsonl` | 858 generations of Qwen2.5-0.5B and Qwen2.5-0.5B-Instruct, **made by running the models** on a laptop processor with `_tools/make_runs.py`; one saved next-token distribution |
+| Logged runs | `data/runs/d4_*.jsonl` | 830 generations of Qwen2.5-0.5B and Qwen2.5-0.5B-Instruct, **made by running the models** on a laptop processor with `_tools/make_runs.py`; one saved next-token distribution |
 | Day 2 results | `data/runs/day2_*`, `data/checkpoints/` | the supplied results of training from scratch and of frozen features, the fine-tuned model's test probabilities, a warm start for Lab 2.1 |
 | Shortlist and measurements | `data/shortlist.json`, `data/measurements.json` | the models of Lab 4.4 with size, licence and provenance; quality from the labs' reference results and latencies measured one request at a time (`_tools/make_measurements.py`). The hosted entries are generic and their prices are an exercise price list |
 | Reference results | `data/reference/` | what each solution printed in a full run; the slides quote these numbers |

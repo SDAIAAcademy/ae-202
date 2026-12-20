@@ -140,10 +140,10 @@ out[i, j] = (img[i:i+3, j:j+3] * edge).sum()
     <div class="opts">
       <div class="opt" data-why="The fully connected layer has a separate weight for every pixel position, so a shift changes its input to every unit">Both layers give the same output for the two photographs</div>
       <div class="opt" data-why="Convolution is not blind to position: its feature map moves with the rug">The convolution gives the same feature map for the two photographs</div>
-      <div class="opt" data-why="Weight sharing concerns positions within one image; it does not reduce how many photographs are needed in general">The convolution needs both photographs in training to recognise the second</div>
+      <div class="opt" data-why="The same kernel is used at every position, so it needs no second photograph to respond there">The convolution needs both photographs in training to recognise the second</div>
       <div class="opt" data-ok>The convolution's feature map shifts by four pixels; its values stay the same</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> The same kernel is applied everywhere, so a shifted input gives a shifted map. Pooling and the final average then make the result insensitive to where.</div>
+    <div class="callout tip why"><b>Why.</b> The same kernel is applied everywhere, so a shifted input gives a shifted map. Pooling and the final average then remove the "where".</div>
   </div>
   <aside class="notes"><p>Answer: the last option (ignoring the borders). The second option is the common half-truth: convolution alone moves the map; it is the pooling and the average over positions that remove the "where". The lab's stretch item measures it.</p></aside>
 </section>
@@ -200,7 +200,7 @@ with torch.no_grad():
       <li class="frag"><dfn data-term="frozen|freeze|freezing|freezes">Frozen</dfn>: no gradients, nothing trained; the backbone also runs in evaluation mode</li>
     </ul>
   </div>
-  <aside class="notes"><p>The code and the first line are visible: the head is the part a new task replaces. Press 1: what is left. Press 2: the name for leaving it untouched. Tasks 1 and 3 of Lab 2.2. Extracting features for 2,800 photographs took 24 seconds in the reference run, 8.6 milliseconds per photograph on a laptop processor: a number that returns in the model-choice table of Day 4.</p></aside>
+  <aside class="notes"><p>The code and the first line are visible: the head is the part a new task replaces. Press 1: what is left. Press 2: the name for leaving it untouched. Tasks 1 and 3 of Lab 2.2. Extracting features for 2,800 photographs took 24 seconds in the reference run, 8.6 milliseconds per photograph in batches on a laptop processor. One photograph at a time takes about 35 milliseconds: that is the latency in the model-choice table of Day 4.</p></aside>
 </section>
 
 <section class="slide" id="prepare-as-trained" data-lo="LO4">
@@ -365,12 +365,12 @@ for p in m.fc.parameters():
   <div class="quiz" data-type="single" data-lo="LO4">
     <p class="lead">The junior engineer unfreezes the last block of a pretrained backbone and trains it with a new head, one Adam optimiser at a learning rate of 0.01 for everything. After one epoch, validation accuracy is below what frozen features gave. What is the most likely cause?</p>
     <div class="opts">
-      <div class="opt" data-why="Augmentation makes training harder and validation better; it does not push a fine-tuned model below its frozen baseline in one epoch">The augmentation made the training images too different</div>
+      <div class="opt" data-why="Augmentation makes training harder; it does not push a model below its frozen baseline in one epoch">The augmentation made the training images too different</div>
       <div class="opt" data-why="Freezing fewer layers gives more capacity; by itself it cannot make the starting point worse than frozen features">Too few of the backbone's layers were left frozen</div>
       <div class="opt" data-ok>The large steps overwrote the pretrained weights of the block</div>
       <div class="opt" data-why="The head is new in both setups and trains in seconds; it is not what differs from the frozen baseline">The new head had too few weights to use the features</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> Pretrained weights are a good starting point that a large learning rate destroys. Use a small rate for the block and a larger one for the head.</div>
+    <div class="callout tip why"><b>Why.</b> A large learning rate destroys pretrained weights. Use a small rate for the block, a larger one for the head.</div>
   </div>
   <aside class="notes"><p>Answer: the third option. A constructed scenario. If the room chooses the first, ask what augmentation does to the training loss and to the validation loss.</p></aside>
 </section>

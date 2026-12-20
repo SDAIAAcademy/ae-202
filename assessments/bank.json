@@ -1028,7 +1028,7 @@
       "prompt": "The same Arabic sentence is 9 tokens for one tokeniser and 27 tokens for another. What explains the difference?",
       "options": [
         "The second model has more layers",
-        "The second tokeniser counts letters and their marks one by one",
+        "A token is always one letter, and the second tokeniser counts them correctly",
         "One vocabulary was built from text with little Arabic",
         "Arabic sentences get longer inside a model"
       ],
