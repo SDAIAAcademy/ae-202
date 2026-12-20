@@ -1,5 +1,12 @@
 # Changes
 
+## 2027.5.0 (2026-12-20)
+
+Questions in the trainer notes whose answer the room could already read, and one wrong statement.
+
+- Notes: `tolerance-not-equality` (day 1) tells the rule its heading gives instead of asking for it; `split-the-number` (day 3) asks only for the step the session's outcomes do not name; `what-to-write-down` (day 3) asks why the cause is called "likely" instead of asking for parts already seen.
+- Corrected: `what-decides` (day 4) says the best search "misses two relevant descriptions in three", not two searches in three. Recall at 5 of 0.335 is a share of descriptions; 25 of the 50 queries find nothing relevant (Lab 3.4).
+
 ## 2027.4.0 (2026-12-16)
 
 Pacing pass: the course stands on its own, every term is introduced before it is used, and slides reveal in steps.

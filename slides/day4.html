@@ -573,7 +573,7 @@ tags = torch.sigmoid(head(f)) &gt; 0.5</code></pre>
   <table class="t small">
     <tr><th>Use case</th><th>Eligible options and their quality</th><th>What decides</th></tr>
     <tr><td><b>Pattern classifier</b> · test accuracy</td><td>From scratch 0.476 · frozen features 0.774 · fine-tuned 0.788</td><td class="frag">14 of 1,000 photographs separate the top two</td></tr>
-    <tr><td><b>Catalogue search</b> · recall at 5</td><td>Keywords 0.175 · embeddings 0.225 · paired by product 0.335</td><td class="frag">The best misses two searches in three</td></tr>
+    <tr><td><b>Catalogue search</b> · recall at 5</td><td>Keywords 0.175 · embeddings 0.225 · paired by product 0.335</td><td class="frag">The best misses two relevant descriptions in three</td></tr>
     <tr><td><b>Description drafter</b> · drafts breaking no rule</td><td>Template 1.00 · small model 0.56 · strict instruction 0.95</td><td class="frag">Template lines all read alike</td></tr>
   </table>
   <div class="callout tip mt frag"><b>Keep the row without a model:</b> the simpler alternative.</div>

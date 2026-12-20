@@ -272,7 +272,7 @@ with torch.no_grad():
     <li class="frag" data-frag="k">Keep each curve as a file, with its settings</li>
   </ul>
   <div class="callout tip mt frag" data-frag="k"><b>Experiment tracking</b> (MLflow, TensorBoard) keeps one record per run: settings, curves, code version.</div>
-  <aside class="notes"><p>The first line is visible: the seed is the starting number of the random generator, which decides the first weights and the batch order. Ask how two people can then compare their runs. Press 1: the seed for your own run, a tolerance for another's. Press 2: keep every curve with its settings; experiment tracking does it for you. The labs write each run to a JSON file in labs/runs; the capstone rubric gives 20 points to reproducibility, and training logs with the commit history are the authenticity evidence. Tools are examples: any tracker that stores settings with curves will do.</p></aside>
+  <aside class="notes"><p>The first line is visible: the seed is the starting number of the random generator, which decides the first weights and the batch order. The heading gives the rule for two people's runs, so tell it, do not ask: say how far apart the results may be, as Lab 1.2 does with 0.15 on the last validation loss. Press 1: the seed to repeat your own run, a tolerance for another's. Press 2: keep every curve with its settings; experiment tracking does it for you. The labs write each run to a JSON file in labs/runs; the capstone rubric gives 20 points to reproducibility, and training logs with the commit history are the authenticity evidence. Tools are examples: any tracker that stores settings with curves will do.</p></aside>
 </section>
 
 <section class="slide" id="check-zero-grad" data-lo="LO2">
