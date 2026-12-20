@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T09:44:20Z",
-    "version": "2027.6.0",
-    "commit": "b727338"
+    "at": "2026-12-20T13:49:10Z",
+    "version": "2027.7.0",
+    "commit": "778bf04"
   },
   "lang": "en",
   "dir": "ltr",
@@ -1643,23 +1643,14 @@
       "id": "agenda",
       "n": 2,
       "session": 0,
-      "title": "Check, build, publish, defend",
-      "text": "Capstone day Check, build, publish, defend The supervised exit check one hour, on paper, without AI assistance Build and measure your model, the simpler alternative, the same test for both Publish the public repository, with logs and a README from the template Defend eight minutes each, then four minutes of questions with one live change",
+      "title": "Build, publish, defend",
+      "text": "Capstone day Build, publish, defend Build and measure your model, the simpler alternative, the same test for both Publish the public repository, with logs and a README from the template Defend eight minutes each, then four minutes of questions with one live change",
       "href": "../slides/capstone.html#agenda"
     },
     {
       "deck": "capstone",
-      "id": "exit-check",
-      "n": 3,
-      "session": 0,
-      "title": "The supervised check: four things you can do with a pen",
-      "text": "20% of the result The supervised check: four things you can do with a pen Shapes and gradients by hand : a small network, one step of the chain rule Reading a learning curve : what the curve says, and what you would change The transformer diagram : five blanks and two generated outputs to explain Sampling settings : what temperature and the nucleus do to an output Conditions Proctored, on paper, no AI assistance, no notes. To pass the course: at least 60% on this check, at least 60% on the capstone rubric, and 70% overall.",
-      "href": "../slides/capstone.html#exit-check"
-    },
-    {
-      "deck": "capstone",
       "id": "the-brief",
-      "n": 4,
+      "n": 3,
       "session": 0,
       "title": "One small model for one use case of the cooperative",
       "text": "What you build One small model for one use case of the cooperative Task You build The simpler alternative Measured on Pattern classifier Eight patterns, from the 800 labelled photographs The small network trained from scratch The 1,000 test photographs, near-duplicates removed Catalogue search A search over the 4,000 descriptions Keyword search Recall at 5 per language: the 50 queries and 20 of your own Description drafter One product line of at most 20 words from a small open-weight model A sentence template Rule violations and variation on 20 products, and 20 drafts you read yourself Alone, with any assistant. AI assistance is fully allowed. The commit history, the logs and the defence show that the work is yours.",
@@ -1668,7 +1659,7 @@
     {
       "deck": "capstone",
       "id": "readme-reports",
-      "n": 5,
+      "n": 4,
       "session": 0,
       "title": "Five things, each with a number and how it was measured",
       "text": "What the README reports Five things, each with a number and how it was measured Training curves or runs At least two measured runs, and what you read from each. Test results Per class or per language, on a test you can call fair, with three failures and a likely cause each. The simpler alternative The same test for both. The difference in items as well as in points. Latency and size Median time of one request on a laptop processor, and the size of the model file. Licences and limits The licence and provenance of every model and dataset, with its address, and the limits written for the person who reads the output.",
@@ -1677,16 +1668,16 @@
     {
       "deck": "capstone",
       "id": "rubric",
-      "n": 6,
+      "n": 5,
       "session": 0,
       "title": "Five criteria, 100 points",
-      "text": "How the repository is scored Five criteria, 100 points Working model and training 25 points Evaluation against a simpler alternative 25 points Measurement of latency and size 15 points Licence and limits 15 points Reproducibility 20 points The result. The repository is 60%, the live defence 20%, the supervised check 20%.",
+      "text": "How the repository is scored Five criteria, 100 points Working model and training 25 points Evaluation against a simpler alternative 25 points Measurement of latency and size 15 points Licence and limits 15 points Reproducibility 20 points The result. The repository is 75%, the live defence 25%. To pass: 70% overall, with at least 60% on this rubric.",
       "href": "../slides/capstone.html#rubric"
     },
     {
       "deck": "capstone",
       "id": "format",
-      "n": 7,
+      "n": 6,
       "session": 0,
       "title": "8 minutes to present, 4 to answer, one change made live",
       "text": "The defence 8 minutes to present, 4 to answer, one change made live 1 · The task and the model Which use case, what you built, one decision you rejected. 2 · What you measured Against the simpler alternative, on the same test. Latency, size, licences. 3 · Where it fails Three failures with a likely cause, and the limits you wrote. In the questions. The assessor picks one curve or one failure for you to explain, and names one hyperparameter. Say what will happen, change it, run, and explain what came out.",
@@ -1695,7 +1686,7 @@
     {
       "deck": "capstone",
       "id": "running-order",
-      "n": 8,
+      "n": 7,
       "session": 0,
       "title": "Who defends when",
       "text": "Running order Who defends when # Participant Task and repository 1 2 3 4 5 6 7 8",
@@ -1704,7 +1695,7 @@
     {
       "deck": "capstone",
       "id": "final-prep",
-      "n": 9,
+      "n": 8,
       "session": 0,
       "title": "Clone it clean · 15 minutes",
       "text": "Before the first defence Clone it clean · 15 minutes Clone your public repository into a new folder and run one command from its README. If that fails here, it fails for the reviewer.",
@@ -1713,7 +1704,7 @@
     {
       "deck": "capstone",
       "id": "now-presenting",
-      "n": 10,
+      "n": 9,
       "session": 0,
       "title": "Defence",
       "text": "Now defending Defence Questions and the live change",
@@ -1722,7 +1713,7 @@
     {
       "deck": "capstone",
       "id": "review",
-      "n": 11,
+      "n": 10,
       "session": 0,
       "title": "What the room learned",
       "text": "After the defences What the room learned The strongest comparison Whose simpler alternative was hardest to beat, and what did that show? The most common gap Which section of the README was thinnest across the room? One surprise Which live change did not do what its author predicted?",
@@ -1731,7 +1722,7 @@
     {
       "deck": "capstone",
       "id": "what-next",
-      "n": 12,
+      "n": 11,
       "session": 0,
       "title": "The follow-up task, and where this leads",
       "text": "After the course The follow-up task, and where this leads Follow-up task, within two weeks. Run your capstone model again on a second dataset, unchanged first, then with one change, and add both tables to your README Write your expectation before you run. The commit history shows the order Next in the track. AE-203 builds applications on language models: prompts, structured output, grounded answers. AE-205 serves and monitors a model Later, for depth. AE-310 for fine-tuning and small models; AE-408 for multimodal and speech systems",
@@ -1740,7 +1731,7 @@
     {
       "deck": "capstone",
       "id": "thanks",
-      "n": 13,
+      "n": 12,
       "session": 0,
       "title": "Thank you",
       "text": "SDAIA Academy Thank you Deep Learning and Generative AI Fundamentals",

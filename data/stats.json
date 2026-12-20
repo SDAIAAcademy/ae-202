@@ -2,23 +2,23 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T09:44:20Z",
-    "version": "2027.6.0",
-    "commit": "b727338"
+    "at": "2026-12-20T13:49:10Z",
+    "version": "2027.7.0",
+    "commit": "778bf04"
   },
   "lang": "en",
   "dir": "ltr",
   "totals": {
     "decks": 5,
-    "slides": 193,
-    "words": 13429,
-    "notes": 172,
+    "slides": 192,
+    "words": 13327,
+    "notes": 171,
     "notes_ratio": 0.89,
     "activities": 19,
     "styles": 13,
     "slide_minutes": null,
     "components": {
-      "cards": 70,
+      "cards": 69,
       "pills": 0,
       "callouts": 64,
       "tables": 35,
@@ -39,10 +39,10 @@
       "figures": 7,
       "matrices": 0,
       "timers": 3,
-      "columns": 84,
+      "columns": 83,
       "images": 7,
       "drawings": 16,
-      "fragments": 373
+      "fragments": 369
     },
     "minutes": 800
   },
@@ -880,15 +880,15 @@
       "kind": "capstone",
       "label": "Capstone",
       "title": "Capstone: a small model for the cooperative, defended live",
-      "slides": 13,
-      "words": 788,
-      "notes": 12,
+      "slides": 12,
+      "words": 686,
+      "notes": 11,
       "notes_ratio": 0.92,
       "activities": 0,
       "styles": 5,
       "slide_minutes": null,
       "components": {
-        "cards": 12,
+        "cards": 11,
         "pills": 0,
         "callouts": 3,
         "tables": 2,
@@ -909,10 +909,10 @@
         "figures": 0,
         "matrices": 0,
         "timers": 3,
-        "columns": 5,
+        "columns": 4,
         "images": 0,
         "drawings": 0,
-        "fragments": 9
+        "fragments": 5
       },
       "minutes": null,
       "sessions": []
@@ -948,8 +948,7 @@
         "day4#instruction-tuning",
         "day4#when-to-stop",
         "day4#preference-tuning",
-        "day4#reasoning-effort",
-        "capstone#exit-check"
+        "day4#reasoning-effort"
       ],
       "activities": [
         "day3#check-tokens-q1",
@@ -1012,8 +1011,7 @@
         "day1#early-stopping",
         "day1#curve-reading-table",
         "day1#check-curve",
-        "day4#read-the-loss-log",
-        "capstone#exit-check"
+        "day4#read-the-loss-log"
       ],
       "activities": [
         "day1#check-shapes-q1",
@@ -1065,8 +1063,7 @@
         "day1#batches-by-class",
         "day1#batches-by-class-fix",
         "day1#check-one-batch",
-        "day2#review-day1",
-        "capstone#exit-check"
+        "day2#review-day1"
       ],
       "activities": [
         "day1#check-one-batch-q1",
@@ -1235,7 +1232,6 @@
         "day4#few-shot-prompt",
         "day4#when-to-stop",
         "day4#check-base",
-        "capstone#exit-check",
         "capstone#readme-reports"
       ],
       "activities": [

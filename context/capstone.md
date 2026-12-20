@@ -1,7 +1,7 @@
 ---
 course: "Deep Learning and Generative AI Fundamentals"
 code: "AE-202"
-version: "2027.6.0"
+version: "2027.7.0"
 deck: "capstone"
 day: 5
 language: "en"
@@ -23,25 +23,13 @@ Capstone: An image classifier, a bilingual search or a constrained text generato
 
 AI Engineering Track · 4 teaching days + capstone day · 8 min talk and demo · 4 min Q&A · AE-202
 
-#### [capstone#agenda] Check, build, publish, defend
+#### [capstone#agenda] Build, publish, defend
 
 *Capstone day*
 
-- **The supervised exit check**: one hour, on paper, without AI assistance
 - **Build and measure**: your model, the simpler alternative, the same test for both
 - **Publish**: the public repository, with logs and a README from the template
 - **Defend**: eight minutes each, then four minutes of questions with one live change
-
-#### [capstone#exit-check] The supervised check: four things you can do with a pen
-
-*20% of the result*
-
-- **Shapes and gradients by hand**: a small network, one step of the chain rule
-- **Reading a learning curve**: what the curve says, and what you would change
-- **The transformer diagram**: five blanks and two generated outputs to explain
-- **Sampling settings**: what temperature and the nucleus do to an output
-
-- **Conditions.** Proctored, on paper, no AI assistance, no notes. To pass the course: at least 60% on this check, at least 60% on the capstone rubric, and 70% overall.
 
 #### [capstone#the-brief] One small model for one use case of the cooperative
 
@@ -78,7 +66,7 @@ AI Engineering Track · 4 teaching days + capstone day · 8 min talk and demo ·
 | Licence and limits | 15 points |
 | Reproducibility | 20 points |
 
-> **The result.** The repository is 60%, the live defence 20%, the supervised check 20%.
+> **The result.** The repository is 75%, the live defence 25%. To pass: 70% overall, with at least 60% on this rubric.
 
 #### [capstone#format] 8 minutes to present, 4 to answer, one change made live
 

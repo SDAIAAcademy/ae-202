@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T09:44:20Z",
-    "version": "2027.6.0",
-    "commit": "b727338"
+    "at": "2026-12-20T13:49:10Z",
+    "version": "2027.7.0",
+    "commit": "778bf04"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "ae-202",
     "code": "AE-202",
-    "version": "2027.6.0",
+    "version": "2027.7.0",
     "title": "Deep Learning and Generative AI Fundamentals",
     "tagline": "Train, debug, adapt and measure small deep learning and generative models, and choose a model family with evidence",
     "description": "Participants go from tensors to a working generative model and learn what each layer of the stack does. For a fictional crafts cooperative they write a training loop by hand, debug a network that will not learn, adapt a pretrained image model to synthetic textile images, implement attention for a toy sequence, build bilingual semantic search with sentence embeddings, and generate text with a small open-weight model while varying sampling settings. They finish by comparing model families on quality, size, latency, licence and cost for three of the cooperative's use cases.",
@@ -53,7 +53,7 @@
         "id": "LO1",
         "text": "Explain how a transformer turns input tokens into next-token probabilities, naming the role of embeddings, attention, the context window and sampling, given an annotated architecture diagram with five blanks and two generated outputs",
         "level": "Awareness",
-        "evidence": "a completed diagram and a short written explanation scored against a rubric in the supervised check"
+        "evidence": "the completed labs on tokens and the context window (3.1), attention (3.2) and sampling (4.1), with their closing questions answered, and the two checkpoints of Day 3 on tokens and attention"
       },
       {
         "id": "LO2",
