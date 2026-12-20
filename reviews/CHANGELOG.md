@@ -5,7 +5,7 @@
 Corrections from a check of every figure against the lab results, and wording that left a second answer open. No key, outcome tag or lab result changed.
 
 - Corrected: `recall-at-k` (day 3) and Lab 3.3 (section 3, check-yourself 2) said that every query has four relevant descriptions. 46 of the 50 do; four queries have one product, so two descriptions. Recall divides by each query's own count, as the lab code always did.
-- Corrected: `check-wall` (day 3) names the causes the lab shows. After fix B, 11 of the 20 Arabic queries find nothing: four dialect, four synonym, two in the catalogue's own words, one spelling. The Arabizi queries are in the mixed group. The first option no longer rests on the size of the gap, which 20 queries per group leave uncertain.
+- Corrected: `check-wall` (day 3) names the causes the lab shows. After fix B, 11 of the 20 Arabic queries find nothing: four dialect, four synonym, three in the catalogue's own words. The Arabizi queries are in the mixed group. The first option no longer rests on the size of the gap, which 20 queries per group leave uncertain.
 - Corrected: `how-customers-write` (day 3): short vowels cost two to three times the tokens, not three (1.75 times for GPT-2). `wrap-up` (day 3): Arabic costs 1.2 to 3 times as much, not "more".
 - Notes: `remove-head` (day 2) separates 8.6 milliseconds per photograph in batches from the 35 milliseconds, one at a time, of the day 4 table; `language-wall` (day 3) points at the similarity slide correctly.
 - Corrected: `labs/README.md` counts 830 logged generations, not 858.
