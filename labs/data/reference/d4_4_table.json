@@ -92,7 +92,7 @@
   "search": {
    "choice": "search-embeddings-paired",
    "because": "Recall at 5 of 0.335 against 0.175 for keyword search, with an MIT licence, on the shop's server and inside the latency budget.",
-   "but": "Two searches in three still miss, Arabic queries do worse than English ones, and the pairing was designed on the same 50 queries: it is confirmed on new queries before launch."
+   "but": "Two relevant descriptions in three are still missed, Arabic queries do worse than English ones, and the pairing was designed on the same 50 queries: it is confirmed on new queries before launch."
   },
   "drafter": {
    "choice": "drafter-small-strict",

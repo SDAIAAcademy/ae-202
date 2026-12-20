@@ -209,8 +209,8 @@ for name, options in eligible.items():
 #   the gap is 0.788 against 0.774: 14 photographs in 1,000, and 0.779 once the
 #   near-duplicates are out. Latency does not decide either: 35 ms is far inside 200 ms.
 # - **The catalogue search.** Pairing the results by product takes recall at 5 from 0.225 to 0.335 at the
-#   same latency and with the same model. The best row still finds the product in one
-#   search of three, and half as often in Arabic as in English.
+#   same latency and with the same model. The best row still finds only one relevant
+#   description in three, and in Arabic about half the share it finds in English.
 # - **The description drafter.** The template scores 1.000: it cannot break a rule, by construction. The
 #   measure counts rule violations; it does not see that 2,000 product lines read alike. The
 #   small model with the strict instruction is at 0.950 and takes about 6.5 seconds a draft
@@ -236,7 +236,7 @@ def recommend():
                   "but": "The backbone was trained on ImageNet photographs: the licensing officer signs off before the shop uses it, and the small network is the fallback. The accuracy is reported without the near-duplicates."},
         "search": {"choice": "search-embeddings-paired",
                   "because": "Recall at 5 of 0.335 against 0.175 for keyword search, with an MIT licence, on the shop's server and inside the latency budget.",
-                  "but": "Two searches in three still miss, Arabic queries do worse than English ones, and the pairing was designed on the same 50 queries: it is confirmed on new queries before launch."},
+                  "but": "Two relevant descriptions in three are still missed, Arabic queries do worse than English ones, and the pairing was designed on the same 50 queries: it is confirmed on new queries before launch."},
         "drafter": {"choice": "drafter-small-strict",
                  "because": "With the strict instruction 95% of the drafts break no rule, against 56% without it, from a model of 1 GB with an Apache 2.0 licence that runs on the shop's server.",
                  "but": "The checks do not test whether a draft is true to the product, and Arabic was not measured: a member of the team reads every line, a note of these limits goes with it, and the template is the fallback."},

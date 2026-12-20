@@ -6,6 +6,7 @@ Questions in the trainer notes whose answer the room could already read, and one
 
 - Notes: `tolerance-not-equality` (day 1) tells the rule its heading gives instead of asking for it; `split-the-number` (day 3) asks only for the step the session's outcomes do not name; `what-to-write-down` (day 3) asks why the cause is called "likely" instead of asking for parts already seen.
 - Corrected: `what-decides` (day 4) says the best search "misses two relevant descriptions in three", not two searches in three. Recall at 5 of 0.335 is a share of descriptions; 25 of the 50 queries find nothing relevant (Lab 3.4).
+- Corrected: Lab 4.4 reads recall at 5 of 0.335 the same way, in the text before the recommendation, the solution and the stored reference: two relevant descriptions in three are missed, not two searches in three.
 
 ## 2027.4.0 (2026-12-16)
 
