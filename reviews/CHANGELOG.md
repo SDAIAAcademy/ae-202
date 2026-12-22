@@ -1,5 +1,11 @@
 # Changes
 
+## 2027.8.0 (2026-12-22)
+
+Outcome 1 names work that the labs ask for. No slide, data, lab, lab result or answer key changed.
+
+- Outcome 1 said "given an annotated architecture diagram with five blanks and two generated outputs", and no task hands out that diagram. It now says "given the token counts, attention weights and next-token probabilities they compute in Labs 3.1, 3.2 and 4.1". Its evidence stays.
+
 ## 2027.7.0 (2026-12-20)
 
 The course promises only what it holds. No data, lab exercise, lab result or answer key changed.

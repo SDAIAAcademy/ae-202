@@ -3,7 +3,7 @@
   "engine": "1",
   "id": "ae-202",
   "code": "AE-202",
-  "version": "2027.7.0",
+  "version": "2027.8.0",
   "lang": "en",
   "title": {
     "en": "Deep Learning and Generative AI Fundamentals",
@@ -31,7 +31,7 @@
   "outcomes": [
     {
       "id": "LO1",
-      "text": "Explain how a transformer turns input tokens into next-token probabilities, naming the role of embeddings, attention, the context window and sampling, given an annotated architecture diagram with five blanks and two generated outputs",
+      "text": "Explain how a transformer turns input tokens into next-token probabilities, naming the role of embeddings, attention, the context window and sampling, given the token counts, attention weights and next-token probabilities they compute in Labs 3.1, 3.2 and 4.1",
       "level": "Awareness",
       "evidence": "the completed labs on tokens and the context window (3.1), attention (3.2) and sampling (4.1), with their closing questions answered, and the two checkpoints of Day 3 on tokens and attention"
     },
