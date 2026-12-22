@@ -5,6 +5,7 @@
 Outcome 1 names work that the labs ask for. No slide, data, lab, lab result or answer key changed.
 
 - Outcome 1 said "given an annotated architecture diagram with five blanks and two generated outputs", and no task hands out that diagram. It now says "given the token counts, attention weights and next-token probabilities they compute in Labs 3.1, 3.2 and 4.1". Its evidence stays.
+- README: the outcomes table follows course.json again. LO6 names the seed and the constrained-decoding mask, and LO8 (output heads, losses and thresholds) is in the table.
 
 ## 2027.7.0 (2026-12-20)
 
