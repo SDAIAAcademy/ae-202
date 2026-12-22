@@ -1,7 +1,7 @@
 ---
 course: "Deep Learning and Generative AI Fundamentals"
 code: "AE-202"
-version: "2027.7.0"
+version: "2027.8.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -20,7 +20,7 @@ Participants go from tensors to a working generative model and learn what each l
 
 ## Outcomes
 
-- LO1 (Awareness): Explain how a transformer turns input tokens into next-token probabilities, naming the role of embeddings, attention, the context window and sampling, given an annotated architecture diagram with five blanks and two generated outputs
+- LO1 (Awareness): Explain how a transformer turns input tokens into next-token probabilities, naming the role of embeddings, attention, the context window and sampling, given the token counts, attention weights and next-token probabilities they compute in Labs 3.1, 3.2 and 4.1
 - LO2 (Applied): Implement a training loop with a loss, an optimiser, mini-batches and validation checks, and use it to train a small network, given a tensor library, synthetic image tensors and a starter script with no training code
 - LO3 (Applied): Apply a debugging checklist to a network whose loss does not fall and correct each fault found, given a training script with three seeded faults in the loss input, the learning rate and data shuffling
 - LO4 (Applied): Use transfer learning to adapt a pretrained image model to a new label set with little data, and measure the improvement over training from scratch, given 800 labelled textile images in eight classes and a laptop CPU time budget

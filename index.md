@@ -1,7 +1,7 @@
 ---
 course: "Deep Learning and Generative AI Fundamentals"
 code: "AE-202"
-version: "2027.7.0"
+version: "2027.8.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ae-202/index.html"
@@ -148,7 +148,7 @@ A small model for one cooperative use case (image classifier, bilingual search o
 
 ## Outcomes
 
-- **LO1** Explain how a transformer turns input tokens into next-token probabilities, naming the role of embeddings, attention, the context window and sampling, given an annotated architecture diagram with five blanks and two generated outputs (Awareness) Evidence: the completed labs on tokens and the context window (3.1), attention (3.2) and sampling (4.1), with their closing questions answered, and the two checkpoints of Day 3 on tokens and attention
+- **LO1** Explain how a transformer turns input tokens into next-token probabilities, naming the role of embeddings, attention, the context window and sampling, given the token counts, attention weights and next-token probabilities they compute in Labs 3.1, 3.2 and 4.1 (Awareness) Evidence: the completed labs on tokens and the context window (3.1), attention (3.2) and sampling (4.1), with their closing questions answered, and the two checkpoints of Day 3 on tokens and attention
 - **LO2** Implement a training loop with a loss, an optimiser, mini-batches and validation checks, and use it to train a small network, given a tensor library, synthetic image tensors and a starter script with no training code (Applied) Evidence: a script whose loss and validation curves match the reference behaviour within a stated tolerance
 - **LO3** Apply a debugging checklist to a network whose loss does not fall and correct each fault found, given a training script with three seeded faults in the loss input, the learning rate and data shuffling (Applied) Evidence: a log showing the overfit-one-batch test, each fault and the corrected learning curve
 - **LO4** Use transfer learning to adapt a pretrained image model to a new label set with little data, and measure the improvement over training from scratch, given 800 labelled textile images in eight classes and a laptop CPU time budget (Applied) Evidence: a results table comparing frozen features, partial fine-tuning and training from scratch on the same test set
@@ -226,4 +226,4 @@ A small model for one cooperative use case (image classifier, bilingual search o
 
 SDAIA Academy · AI Engineering Track · Deep Learning and Generative AI Fundamentals
 
-Course version 2027.7.0 · engine 1.1.2 · built 2026-12-20 · commit 778bf04
+Course version 2027.8.0 · engine 1.1.2 · built 2026-12-22 · commit 62d590e
