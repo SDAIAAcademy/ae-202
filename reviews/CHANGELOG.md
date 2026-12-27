@@ -1,5 +1,11 @@
 # Changes
 
+## 2027.8.1 (2026-12-27)
+
+No outcome, slide id, lab, data or question changed.
+
+- Capstone: the last slides name the badge in full, then its Assistant level.
+
 ## 2027.8.0 (2026-12-22)
 
 Outcome 1 names work that the labs ask for. No slide, data, lab, lab result or answer key changed.
