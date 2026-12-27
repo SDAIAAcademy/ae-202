@@ -1,7 +1,7 @@
 ---
 course: "Deep Learning and Generative AI Fundamentals"
 code: "AE-202"
-version: "2027.8.0"
+version: "2027.8.1"
 scope: "course"
 language: "en"
 view: "trainee"
